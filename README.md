@@ -52,6 +52,7 @@ npm run deploy     # Cloudflare Pages 배포
 ```
 
 ## 배포 상태
-- **플랫폼**: Cloudflare Pages
-- **상태**: 개발 중
+- **플랫폼**: Cloudflare Workers (Genspark Hosted)
+- **프로덕션 URL**: https://b2ac2425-42e1-4c11-a686-a64b3efd44ed.vip.gensparksite.com
+- **상태**: ✅ 운영 중
 - **마지막 업데이트**: 2026-08-13
