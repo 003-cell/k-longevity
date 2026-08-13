@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-LONGEVITY | Korea Medical &amp; Longevity Platform</title>
+<meta name="description" content="K-LONGEVITY — Korea's premium medical travel & longevity platform by IDEAFIRST. Stem cell, aesthetic dermatology, executive health screening. EN·KO·JA·ZH·MN·VI·AR·TH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16130E;
+  --ivory:#FAF7F1;
+  --paper:#F3EEE5;
+  --clay:#C25A2B;
+  --clay-deep:#9E4318;
+  --stone:#8B8272;
+  --line:#E2DACC;
+  --pine:#2E3B33;
+  --serif:'Cormorant Garamond','Noto Serif KR',serif;
+  --sans:'Figtree','Noto Sans KR',sans-serif;
+}
+html[lang="ja"] body{--sans:'Figtree','Noto Sans JP',sans-serif;--serif:'Cormorant Garamond','Noto Serif KR','Noto Sans JP',serif}
+html[lang="zh"] body{--sans:'Figtree','Noto Sans SC',sans-serif;--serif:'Cormorant Garamond','Noto Serif KR','Noto Sans SC',serif}
+html[lang="mn"] body{--sans:'Noto Sans','Figtree',sans-serif;--serif:'Cormorant Garamond','Noto Sans',serif}
+html[lang="vi"] body{--sans:'Noto Sans','Figtree',sans-serif;--serif:'Cormorant Garamond','Noto Sans',serif}
+html[lang="ar"] body{--sans:'Noto Sans Arabic','Noto Sans',sans-serif;--serif:'Noto Sans Arabic',serif}
+html[lang="th"] body{--sans:'Noto Sans Thai','Noto Sans',sans-serif;--serif:'Noto Sans Thai',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ── Header ── */
+header{position:sticky;top:0;z-index:100;background:rgba(250,247,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:34px;width:auto}
+.brand .bname{font-family:'Figtree',sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;white-space:nowrap}
+.brand .bname span{color:var(--clay)}
+.nav-links{display:flex;gap:26px;font-size:13.5px;font-weight:500;letter-spacing:.04em}
+.nav-links a{opacity:.75;transition:.2s;white-space:nowrap}
+.nav-links a:hover{opacity:1;color:var(--clay)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.langsel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:99px;background:var(--ivory) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M1 1l4 4 4-4" stroke="%238B8272" fill="none" stroke-width="1.5"/></svg>') no-repeat right 14px center;padding:8px 34px 8px 16px;font-family:'Figtree','Noto Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+html[dir="rtl"] .langsel{background-position:left 14px center;padding:8px 16px 8px 34px}
+.cta-s{background:var(--clay);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.04em;transition:.2s;white-space:nowrap}
+.cta-s:hover{background:var(--clay-deep)}
+@media(max-width:980px){.nav-links{display:none}.cta-s{display:none}}
+
+/* ── Hero ── */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--ivory)}
+.hero .wrap{position:relative;z-index:2;padding-top:110px;padding-bottom:120px}
+.rings{position:absolute;right:-180px;top:50%;transform:translateY(-50%);z-index:1;opacity:.9}
+html[dir="rtl"] .rings{right:auto;left:-180px}
+.rings circle{fill:none;stroke:rgba(250,247,241,.10);stroke-width:1}
+.rings .r-clay{stroke:rgba(194,90,43,.45);stroke-width:1.4;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.045);opacity:1}}
+@media(prefers-reduced-motion:reduce){.rings .r-clay{animation:none}}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;color:var(--clay);text-transform:uppercase;margin-bottom:26px}
+html[lang="ar"] .eyebrow, html[lang="th"] .eyebrow{letter-spacing:.08em}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,74px);line-height:1.12;letter-spacing:-0.01em;max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--clay)}
+html[lang="ar"] .hero h1 em, html[lang="th"] .hero h1 em{font-style:normal}
+.hero p.lead{margin-top:28px;max-width:54ch;font-size:17px;font-weight:300;color:rgba(250,247,241,.78)}
+.hero-cta{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 32px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.05em;transition:.2s;text-align:center}
+.btn.solid{background:var(--clay);color:#fff}
+.btn.solid:hover{background:var(--clay-deep)}
+.btn.ghost{border:1px solid rgba(250,247,241,.35);color:var(--ivory)}
+.btn.ghost:hover{border-color:var(--ivory)}
+.hero-langs{margin-top:64px;font-size:12px;letter-spacing:.14em;color:rgba(250,247,241,.45)}
+
+/* ── Stats ── */
+.stats{background:var(--pine);color:var(--ivory)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:44px;padding-bottom:44px}
+.stat{padding:0 28px;border-inline-start:1px solid rgba(250,247,241,.15)}
+.stat:first-child{border-inline-start:0;padding-inline-start:0}
+.stat b{display:block;font-family:var(--serif);font-size:40px;font-weight:500;line-height:1}
+.stat span{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.06em;color:rgba(250,247,241,.65)}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:34px}.stat:nth-child(3){border-inline-start:0;padding-inline-start:0}}
+
+/* ── Sections ── */
+section{padding:104px 0}
+.sec-eyebrow{font-size:12px;font-weight:600;letter-spacing:.3em;color:var(--clay);text-transform:uppercase}
+html[lang="ar"] .sec-eyebrow, html[lang="th"] .sec-eyebrow{letter-spacing:.08em}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,48px);line-height:1.18;margin-top:16px;max-width:24ch}
+.sec-sub{margin-top:18px;max-width:62ch;color:var(--stone);font-size:16px}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:38px 32px;transition:.25s}
+.pillar:hover{border-color:var(--clay);transform:translateY(-4px)}
+.pillar .tag{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--stone);text-transform:uppercase}
+html[lang="ar"] .pillar .tag, html[lang="th"] .pillar .tag{letter-spacing:.06em}
+.pillar h3{font-family:var(--serif);font-size:25px;font-weight:600;margin-top:14px;line-height:1.28}
+.pillar p{margin-top:14px;font-size:14.5px;color:var(--stone)}
+.pillar .more{display:inline-block;margin-top:22px;font-size:13px;font-weight:600;color:var(--clay)}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* Programs */
+.programs-sec{background:var(--paper)}
+.programs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.prog{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:30px 26px}
+.prog .num{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--clay)}
+.prog h4{font-size:16.5px;font-weight:700;margin-top:12px;line-height:1.35}
+.prog p{margin-top:10px;font-size:13.5px;color:var(--stone)}
+@media(max-width:960px){.programs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.programs{grid-template-columns:1fr}}
+
+/* Journey */
+.journey{margin-top:64px;position:relative}
+.journey::before{content:"";position:absolute;inset-inline-start:11px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.step{position:relative;padding-inline-start:52px;margin-bottom:44px}
+.step:last-child{margin-bottom:0}
+.step::before{content:"";position:absolute;inset-inline-start:5px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ivory);border:2px solid var(--clay)}
+.step h4{font-size:17px;font-weight:700}
+.step h4 i{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;color:var(--clay);margin-inline-end:10px}
+.step p{margin-top:6px;max-width:64ch;font-size:14.5px;color:var(--stone)}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
+.svc{background:var(--ivory);padding:36px 30px}
+.svc .ico{font-size:24px}
+.svc h4{font-size:16px;font-weight:700;margin-top:16px}
+.svc p{margin-top:10px;font-size:13.5px;color:var(--stone)}
+@media(max-width:860px){.svc-grid{grid-template-columns:1fr}}
+
+/* Network */
+.net-sec{background:var(--ink);color:var(--ivory)}
+.net-sec .sec-sub{color:rgba(250,247,241,.6)}
+.flags{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
+.flag{border:1px solid rgba(250,247,241,.22);border-radius:99px;padding:11px 22px;font-size:14px;letter-spacing:.03em;transition:.2s}
+.flag:hover{border-color:var(--clay);color:var(--clay)}
+
+/* Consultation */
+.consult{background:var(--paper)}
+.consult .box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:56px;margin-top:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.consult label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);margin-bottom:8px;margin-top:22px}
+.consult label:first-of-type{margin-top:0}
+.consult input,.consult select,.consult textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-family:var(--sans);font-size:14.5px;background:var(--ivory);color:var(--ink)}
+.consult input:focus,.consult select:focus,.consult textarea:focus{outline:2px solid var(--clay);outline-offset:1px;border-color:transparent}
+.consult .submit{margin-top:30px;width:100%;border:0;cursor:pointer}
+.c-info h3{font-family:var(--serif);font-size:29px;font-weight:600;line-height:1.28}
+.c-info p{margin-top:16px;color:var(--stone);font-size:15px}
+.c-info ul{margin-top:26px;list-style:none}
+.c-info li{padding:13px 0;border-top:1px solid var(--line);font-size:14px;display:flex;gap:12px}
+.c-info li b{min-width:96px;color:var(--clay);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:1px}
+@media(max-width:900px){.consult .box{grid-template-columns:1fr;padding:36px 26px}}
+
+/* Footer */
+footer{background:var(--ink);color:rgba(250,247,241,.7);padding:72px 0 44px;font-size:13.5px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(250,247,241,.12)}
+.f-top img{height:60px;width:auto;filter:invert(1) brightness(1.6);margin-bottom:18px}
+.f-top h5{color:var(--ivory);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.f-top a{display:block;padding:5px 0;opacity:.75}
+.f-top a:hover{opacity:1;color:var(--clay)}
+.disclaimer{margin-top:36px;font-size:12px;line-height:1.7;color:rgba(250,247,241,.45);max-width:90ch}
+.copy{margin-top:26px;font-size:12px;color:rgba(250,247,241,.4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.adm-dot{opacity:.35;cursor:pointer}
+.adm-dot:hover{opacity:.9;color:var(--clay)}
+@media(max-width:860px){.f-top{grid-template-columns:1fr 1fr}}
+
+/* ══════════ ADMIN ══════════ */
+#admin{display:none;position:fixed;inset:0;z-index:1000;background:#F5F2EB;overflow-y:auto;font-family:'Figtree','Noto Sans KR',sans-serif}
+#admin.open{display:block}
+.adm-wrap{max-width:1100px;margin:0 auto;padding:36px 28px 80px}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.adm-head h1{font-size:20px;font-weight:700;letter-spacing:.06em}
+.adm-head h1 span{color:var(--clay)}
+.adm-head .x{display:flex;gap:10px}
+.abtn{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.abtn:hover{background:var(--ink);color:#fff}
+.abtn.primary{background:var(--clay);border-color:var(--clay);color:#fff}
+.abtn.primary:hover{background:var(--clay-deep);border-color:var(--clay-deep)}
+.abtn.danger{border-color:#B23A2E;color:#B23A2E}
+.abtn.danger:hover{background:#B23A2E;color:#fff}
+.adm-tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.adm-tabs button{border:1px solid #D9D2C3;background:#fff;border-radius:99px;padding:10px 22px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--stone)}
+.adm-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.adm-panel{display:none}
+.adm-panel.on{display:block}
+.adm-card{background:#fff;border:1px solid #E4DDCE;border-radius:14px;padding:26px;margin-bottom:20px}
+.adm-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.adm-card .hint{font-size:12.5px;color:var(--stone);margin-bottom:16px;line-height:1.6}
+.adm-note{background:#FBF3E4;border:1px solid #EAD9B4;border-radius:12px;padding:16px 20px;font-size:13px;line-height:1.7;color:#6B5A33;margin-bottom:22px}
+.adm-note b{color:#9E4318}
+table.db{width:100%;border-collapse:collapse;font-size:13px}
+table.db th{text-align:left;background:#1F3864;color:#fff;padding:10px 12px;font-weight:600;white-space:nowrap}
+table.db td{padding:10px 12px;border-bottom:1px solid #EEE8DA;vertical-align:top}
+table.db tr:hover td{background:#FAF7F0}
+table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
+.db-empty{padding:40px;text-align:center;color:var(--stone);font-size:14px}
+.adm-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.adm-row select,.adm-row input{border:1px solid #D9D2C3;border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13.5px;background:#fff}
+.kv{margin-bottom:14px}
+.kv label{display:block;font-size:11.5px;font-weight:700;color:var(--stone);letter-spacing:.05em;margin-bottom:5px}
+.kv label em{font-style:normal;color:var(--clay)}
+.kv input,.kv textarea{width:100%;border:1px solid #D9D2C3;border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13.5px;background:#fff;line-height:1.55}
+.kv textarea{min-height:64px;resize:vertical}
+.savebar{position:sticky;bottom:0;background:rgba(245,242,235,.95);backdrop-filter:blur(8px);padding:14px 0;display:flex;gap:10px;border-top:1px solid #E4DDCE}
+#loginBox{max-width:380px;margin:14vh auto 0;background:#fff;border:1px solid #E4DDCE;border-radius:16px;padding:40px 34px;text-align:center}
+#loginBox h2{font-size:17px;font-weight:700;margin-bottom:6px}
+#loginBox p{font-size:12.5px;color:var(--stone);margin-bottom:22px}
+#loginBox input{width:100%;border:1px solid #D9D2C3;border-radius:8px;padding:12px 14px;font-family:inherit;font-size:14px;margin-bottom:12px;text-align:center}
+.stat-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat-mini div{background:#fff;border:1px solid #E4DDCE;border-radius:12px;padding:18px 20px}
+.stat-mini b{display:block;font-size:26px;font-weight:700;color:var(--clay)}
+.stat-mini span{font-size:12px;color:var(--stone)}
+@media(max-width:640px){.stat-mini{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAFsBcwDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK5/xj4vsfBOhf2tqMNzNB5qxbbdVLZbOPvEDHFef/wDDRnhX/oF6z/37i/8AjlAHsFFeP/8ADRnhX/oF6z/37i/+OUf8NGeFf+gXrP8A37i/+OUAewUVS0fU4da0Wx1S3R0hvIEnjWQAMFZQwBwSM81doAKKy/EevW3hnw9eazdxyyQWqB3SEAsckDjJA6n1rzD/AIaN8M/9AnV/++Y//i6APY6K8c/4aN8M/wDQJ1f/AL5j/wDi6P8Aho3wz/0CdX/75j/+LoA9jorx4ftGeFsc6VrAPtHF/wDF0v8Aw0Z4V/6Bes/9+4v/AI5QB7BRXj//AA0Z4V/6Bes/9+4v/jlH/DRnhX/oF6z/AN+4v/jlAHsFFeP/APDRnhX/AKBes/8AfuL/AOOV3Pgjxxp3jzS7jUNNt7qCKCbyWW5VQSdobI2seOaAOnoorzDX/jn4c8Pa9e6Rdafqsk9pIYneKOMqSPTLg4/CgD0+ivH/APhozwr/ANAvWf8Av3F/8co/4aM8K/8AQL1n/v3F/wDHKAPYKK8f/wCGjPCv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mK9Hrzj4U/8AH946/wCxmu/5ivR6ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDyz9oD/kmo/wCv6L+TV8s19TftAf8AJNR/1/RfyavlmgQUUUUAfa/gH/knnhv/ALBlv/6LWuirnfAP/JPPDf8A2DLf/wBFrXRUDOS+J/8AyTLxD/15t/SvjOvsr4pOsfww8QMxwDalfxJAH6mvjWgAooooEfWPwK/5JZY/9d5v/QzXpFeF/Cf4meEPDXgC00zV9X+zXkcsrNH9mlfALEjlUI6e9dt/wur4e/8AQwf+Sdx/8boGd9RXA/8AC6vh7/0MH/kncf8Axuj/AIXV8Pf+hg/8k7j/AON0Ad9RXA/8Lq+Hv/Qwf+Sdx/8AG66Xw54r0XxbZS3mh3v2uCKTynfynjw2AcYcA9CKANmiiuM1T4r+CdG1O403UNa8m7t3KSx/ZZm2sO2QhB/A0AdnRXA/8Lq+Hv8A0MH/AJJ3H/xuj/hdXw9/6GD/AMk7j/43QB31FcD/AMLq+Hv/AEMH/kncf/G6P+F1fD3/AKGD/wAk7j/43QB31FcD/wALq+Hv/Qwf+Sdx/wDG6P8AhdXw9/6GD/yTuP8A43QB31FcD/wur4e/9DB/5J3H/wAbo/4XV8Pf+hg/8k7j/wCN0Ad9RXA/8Lq+Hv8A0MH/AJJ3H/xuj/hdXw9/6GD/AMk7j/43QB31FcD/AMLq+Hv/AEMH/kncf/G6P+F1fD3/AKGD/wAk7j/43QB31FcD/wALq+Hv/Qwf+Sdx/wDG6P8AhdXw9/6GD/yTuP8A43QB31FcD/wur4e/9DB/5J3H/wAbrX8OfEPwt4t1CSw0PVPtVzHEZmT7PKmEBAJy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xnPNa+BvEFxbyvDPFpty8ckbFWRhExBBHIIPevkD/hOfF3/Q063/AODCX/4qgD7aor4l/wCE58Xf9DTrf/gwl/8AiqP+E58Xf9DTrf8A4MJf/iqAPtqkf7jfSvib/hOfF3/Q063/AODCX/4qj/hOfF3/AENOt/8Agwl/+KoAwKKKKBBX0N+zZ/yDPEH/AF2h/wDQXr55r6A/ZqY+R4lXJwGtiB+EtAHvNFFFAz4l8df8lB8S/wDYVuv/AEa1YFb/AI6/5KD4l/7Ct1/6NasCgQV67+zp/wAlBv8A/sFSf+jYq8ir139nT/koN/8A9gqT/wBGxUAfTlFFFAwooooAKKKKACiiigAooooA84+FP/H946/7Ga7/AJivR684+FP/AB/eOv8AsZrv+Yr0egAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA8s/aA/5JqP8Ar+i/k1fLNfU37QH/ACTUf9f0X8mr5ZoEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABX214F/5J94a/7BVr/6KWviWvtrwL/yT7w1/wBgq1/9FLQAeOv+SfeJf+wVdf8Aopq+Ja+2vHX/ACT7xL/2Crr/ANFNXxLQMKKKKBBRRRQAUUUUAFe//s0/6nxN/vW3/tWvAK9//Zp/1Pib/etv/atAHvVFFFAz4l8df8lB8S/9hW6/9GtWBW/46/5KD4l/7Ct1/wCjWrAoEFeu/s6f8lBv/wDsFSf+jYq8ir139nT/AJKDf/8AYKk/9GxUAfTlFFFAwooooAKKKKACiiigAooooAht7S2tPN+zW8UPmyGWTy0C73PVjjqT61NRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAcV8U/CWoeNPB/wDZWmSW6XAuUlzO5VSACDyAeea8T/4Z68Zf8/Gkf+BD/wDxFfUNFAHy9/wz14y/5+NI/wDAh/8A4ij/AIZ68Zf8/Gkf+BD/APxFfUNFAHy9/wAM9eMv+fjSP/Ah/wD4ij/hnrxl/wA/Gkf+BD//ABFfUNFAHy9/wz14y/5+NI/8CH/+Io/4Z68Zf8/Gkf8AgQ//AMRX1DRQB8vf8M9eMv8An40j/wACH/8AiKP+GevGX/PxpH/gQ/8A8RX1DRQB8vf8M9eMv+fjSP8AwIf/AOIo/wCGevGX/PxpH/gQ/wD8RX1DRQB8vf8ADPXjL/n40j/wIf8A+Io/4Z68Zf8APxpH/gQ//wARX1DRQB8vf8M9eMv+fjSP/Ah//iKP+GevGX/PxpH/AIEP/wDEV9Q0UAfL3/DPXjL/AJ+NI/8AAh//AIivo3w1p02keFdH0y5KGezsobeQocqWRApwfTIrUooAzfEWmyaz4Y1bS4XRJb2zmt0d87VZ0KgnHbmvn3/hnHxH/wBBjSvzk/8Aia+lKKAPmv8A4Zx8R/8AQY0r85P/AImj/hnHxH/0GNK/OT/4mvpSigD5r/4Zx8R/9BjSvzk/+Jo/4Zx8R/8AQY0r85P/AImvpSigD5l/4Zz8Wf8AQT0X/v7L/wDG6P8AhnPxZ/0E9F/7+y//ABuvpqigD5l/4Zz8Wf8AQT0X/v7L/wDG69S+Enw51DwBa6r/AGleWs8168e1bbcVVUDclmAOSXPGOMDk549IooAKKKKAPn7xF8A9e1nxPq2qQ6rpqRXt5NcIjmTcqu5YA4XrzWZ/wzj4j/6DGlfnJ/8AE19KUUAfNf8Awzj4j/6DGlfnJ/8AE13Hwt+E2reBPE9zql/f2VxFLZtbhIN+4MXRs8gcfIa9cooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="IDEAFIRST — Engineered for Results">
+      <span class="bname">K-<span>LONGEVITY</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#why" data-i18n="nav_why"></a>
+      <a href="#programs" data-i18n="nav_programs"></a>
+      <a href="#journey" data-i18n="nav_journey"></a>
+      <a href="#network" data-i18n="nav_network"></a>
+    </nav>
+    <div class="nav-right">
+      <select class="langsel" id="langsel" aria-label="Language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+        <option value="mn">Монгол</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="ar">العربية</option>
+        <option value="th">ไทย</option>
+      </select>
+      <a class="cta-s" href="#consult" data-i18n="nav_cta"></a>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <svg class="rings" width="760" height="760" viewBox="0 0 760 760" aria-hidden="true">
+    <circle cx="380" cy="380" r="120"/>
+    <circle cx="380" cy="380" r="190"/>
+    <circle cx="380" cy="380" r="260" class="r-clay" style="transform-origin:380px 380px"/>
+    <circle cx="380" cy="380" r="330"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero_eyebrow"></div>
+    <h1 data-i18n-html="hero_h1"></h1>
+    <p class="lead" data-i18n="hero_lead"></p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#consult" data-i18n="hero_cta1"></a>
+      <a class="btn ghost" href="#programs" data-i18n="hero_cta2"></a>
+    </div>
+    <div class="hero-langs">ENGLISH · 한국어 · 日本語 · 中文 · МОНГОЛ · TIẾNG VIỆT · العربية · ไทย</div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>Seoul</b><span data-i18n="stat1"></span></div>
+    <div class="stat"><b>9+</b><span data-i18n="stat2"></span></div>
+    <div class="stat"><b>8</b><span data-i18n="stat3"></span></div>
+    <div class="stat"><b>1:1</b><span data-i18n="stat4"></span></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="why_eyebrow"></div>
+    <h2 data-i18n="why_h2"></h2>
+    <p class="sec-sub" data-i18n="why_sub"></p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="tag" data-i18n="p1_tag"></div>
+        <h3 data-i18n="p1_h"></h3>
+        <p data-i18n="p1_p"></p>
+        <a class="more" href="#programs" data-i18n="more"></a>
+      </div>
+      <div class="pillar">
+        <div class="tag" data-i18n="p2_tag"></div>
+        <h3 data-i18n="p2_h"></h3>
+        <p data-i18n="p2_p"></p>
+        <a class="more" href="#journey" data-i18n="more"></a>
+      </div>
+      <div class="pillar">
+        <div class="tag" data-i18n="p3_tag"></div>
+        <h3 data-i18n="p3_h"></h3>
+        <p data-i18n="p3_p"></p>
+        <a class="more" href="#consult" data-i18n="more"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="programs-sec" id="programs">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="pr_eyebrow"></div>
+    <h2 data-i18n="pr_h2"></h2>
+    <p class="sec-sub" data-i18n="pr_sub"></p>
+    <div class="programs">
+      <div class="prog"><div class="num">I.</div><h4 data-i18n="pr1_h"></h4><p data-i18n="pr1_p"></p></div>
+      <div class="prog"><div class="num">II.</div><h4 data-i18n="pr2_h"></h4><p data-i18n="pr2_p"></p></div>
+      <div class="prog"><div class="num">III.</div><h4 data-i18n="pr3_h"></h4><p data-i18n="pr3_p"></p></div>
+      <div class="prog"><div class="num">IV.</div><h4 data-i18n="pr4_h"></h4><p data-i18n="pr4_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="j_eyebrow"></div>
+    <h2 data-i18n="j_h2"></h2>
+    <div class="journey">
+      <div class="step"><h4><i>01</i><span data-i18n="j1_h"></span></h4><p data-i18n="j1_p"></p></div>
+      <div class="step"><h4><i>02</i><span data-i18n="j2_h"></span></h4><p data-i18n="j2_p"></p></div>
+      <div class="step"><h4><i>03</i><span data-i18n="j3_h"></span></h4><p data-i18n="j3_p"></p></div>
+      <div class="step"><h4><i>04</i><span data-i18n="j4_h"></span></h4><p data-i18n="j4_p"></p></div>
+      <div class="step"><h4><i>05</i><span data-i18n="j5_h"></span></h4><p data-i18n="j5_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="s_eyebrow"></div>
+    <h2 data-i18n="s_h2"></h2>
+    <div class="svc-grid">
+      <div class="svc"><div class="ico">🏥</div><h4 data-i18n="s1_h"></h4><p data-i18n="s1_p"></p></div>
+      <div class="svc"><div class="ico">🌐</div><h4 data-i18n="s2_h"></h4><p data-i18n="s2_p"></p></div>
+      <div class="svc"><div class="ico">✈️</div><h4 data-i18n="s3_h"></h4><p data-i18n="s3_p"></p></div>
+      <div class="svc"><div class="ico">💬</div><h4 data-i18n="s4_h"></h4><p data-i18n="s4_p"></p></div>
+      <div class="svc"><div class="ico">📄</div><h4 data-i18n="s5_h"></h4><p data-i18n="s5_p"></p></div>
+      <div class="svc"><div class="ico">🤝</div><h4 data-i18n="s6_h"></h4><p data-i18n="s6_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="net-sec" id="network">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="n_eyebrow"></div>
+    <h2 data-i18n="n_h2"></h2>
+    <p class="sec-sub" data-i18n="n_sub"></p>
+    <div class="flags">
+      <span class="flag">🇯🇵 Japan</span>
+      <span class="flag">🇨🇳 China</span>
+      <span class="flag">🇲🇳 Mongolia</span>
+      <span class="flag">🇻🇳 Vietnam</span>
+      <span class="flag">🇹🇭 Thailand</span>
+      <span class="flag">🇦🇪 UAE</span>
+      <span class="flag">🇺🇸 USA</span>
+      <span class="flag">🇸🇬 Singapore</span>
+    </div>
+  </div>
+</section>
+
+<section class="consult" id="consult">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="c_eyebrow"></div>
+    <h2 data-i18n="c_h2"></h2>
+    <div class="box">
+      <form onsubmit="return submitForm(event)">
+        <label data-i18n="f_name"></label>
+        <input type="text" id="f_name" required>
+        <label data-i18n="f_country"></label>
+        <input type="text" id="f_country" required>
+        <label data-i18n="f_email"></label>
+        <input type="email" id="f_email" required>
+        <label data-i18n="f_interest"></label>
+        <select id="f_interest">
+          <option data-i18n="fo1"></option>
+          <option data-i18n="fo2"></option>
+          <option data-i18n="fo3"></option>
+          <option data-i18n="fo4"></option>
+        </select>
+        <label data-i18n="f_msg"></label>
+        <textarea id="f_msg" rows="4"></textarea>
+        <button type="submit" class="btn solid submit" data-i18n="f_submit"></button>
+      </form>
+      <div class="c-info">
+        <h3 data-i18n="ci_h"></h3>
+        <p data-i18n="ci_p"></p>
+        <ul>
+          <li><b>Email</b><span class="cfg-email">ko.longevity@gmail.com</span></li>
+          <li><b data-i18n="ci_loc"></b><span data-i18n="ci_locv"></span></li>
+          <li><b data-i18n="ci_hours"></b><span data-i18n="ci_hoursv"></span></li>
+          <li><b data-i18n="ci_resp"></b><span data-i18n="ci_respv"></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAR8BAwDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCtf39rpenz399OkFrboZJZXPCqOprwtfiT4x+JviptE8FFNJ05MvJeSIGkEYONzE5AzxhV5z3xnGn+0frU1n4Y0rSInKpf3DyS4/iWIKdp9tzqf+Aisn9mia2B8RwnaLo+Q4z1KDeDj6Ej8xQB3lt8L7+OMST/EPxdJej5vMS92xbv+uRB4z/Dn2rL1zVviN8O7dr2Y23ivQ4gDJK0Xk3UKj+9t4Ix1bDdMnFesUhAZSrAEEYIPegDwfwB8UdT8b/GCLzvMstPksZIorBZy8YZfm3ngAtwecdOK95r54PhZPAn7RuitZoI9N1F3kt1HATejoyfgx4HoVr6HoAKKKKAOX13QPEl2ZpdF8Z3enyNkpFLZW00S+gH7sNjr1Ynn2wfnTV/iz8TdE1i80u914Lc2krQyAWduRkHGQfL5HcV9Z18dfGRFT4s68FGB5kR/ExIT+tAHo/wx1z4l/EKW6nk8XfYtOtGVZJBp9u7yMedqjYAOOpPTI4Ne36TYXdhbGO81e61OVsEy3EcSY45CiNFGO/OT715j+zoir8O7xgOW1OTJ9f3cdeu0AFBGQRnHuKKKAPOfGWjfEGw0ma+8L+L7q6mhG5rO6srUvIoHOxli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UAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFclefE3wZYXs9nda/bRXFvI0UsZV8q6nBHTsQaAOtorjP+Fs+BP+hktf++X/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2tXvleB/s0/8zR/26f8AtavfKBhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFfEvjr/AJKD4l/7Ct1/6NavtqviXx1/yUHxL/2Fbr/0a1AGBRRRQIKKKKACiiigAr139nT/AJKDf/8AYKk/9GxV5FXrv7On/JQb/wD7BUn/AKNioA+nKKKKBhRRRQAUUUUAfKnx7/5KdL/16Q/yNeY16d8e/wDkp0v/AF6Q/wAjXmNAgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr6G/Zs/5BfiD/rvD/6C1fPNfQ37Nn/IL8Qf9d4f/QWoA9zooooGFUtY/wCQJf8A/XtJ/wCgmrtUtY/5Al//ANe0n/oJoA+E6KKKBBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB77+zT/wAzR/26f+1q98rwP9mn/maP+3T/ANrV75QMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr4l8df8lB8S/9hW6/9GtX21XxL46/5KD4l/7Ct1/6NagDAooooEFFFFABRRRQAV67+zp/yUG//wCwVJ/6NiryKvXf2dP+Sg3/AP2CpP8A0bFQB9OUUUUDCiiigAooooA+VPj3/wAlOl/69If5GvMa9O+Pf/JTpf8Ar0h/ka8xoEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFfQ37Nn/IL8Qf9d4f/AEFq+ea+hv2bP+QX4g/67w/+gtQB7nRRRQMKpax/yBL/AP69pP8A0E1dqlrH/IEv/wDr2k/9BNAHwnRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAPff2af8AmaP+3T/2tXvleB/s0/8AM0f9un/tavfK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oAK+JfHX/JQfEv8A2Fbr/wBGtX21XxL46/5KD4l/7Ct1/wCjWoAwKKKKBBRRRQAUUUUAFeu/s6f8lBv/APsFSf8Ao2KvIq9d/Z0/5KDf/wDYKk/9GxUAfTlFFFAwooooAKKKKAPlv9oL/kpKf9eEX/oT15VXqv7QX/JSU/68Iv8A0J68qoEFFFFABRRRQAUUUUAdX8Mv+SmeHv8Ar8Svs6vjH4Zf8lM8Pf8AX4lfZ1AwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+JfHX/ACUHxL/2Fbr/ANGtX21XxL46/wCSg+Jf+wrdf+jWoAwKKKKBBRRRQAUUUUAFeu/s6f8AJQb/AP7BUn/o2KvIq9d/Z0/5KDf/APYKk/8ARsVAH05RRRQMKKKKACiiigD5b/aC/wCSkp/14Rf+hPXlVeq/tBf8lJT/AK8Iv/QnryqgQUUUUAFFFFABRRRQB1fwy/5KZ4e/6/Er7Or4x+GX/JTPD3/X4lfZ1AwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+JfHX/JQfEv/YVuv/RrV9tV8S+Ov+Sg+Jf+wrdf+jWoAwKKKKBBRRRQAUUUUAFeu/s6f8lBv/8AsFSf+jYq8ir139nT/koN/wD9gqT/ANGxUAfTlFFFAwooooAKKKKAPlv9oL/kpKf9eEX/AKE9eVV6d8e/+SnS/wDXpD/I15jQIKKKKACiiigAooooA6v4Zf8AJTPD3/X4lfZ1fA1FAH3zRXwNRQM++aK+BqKAPvmivgaigD75or4GooA++aK+BqKAPvmivgavob9mz/kF+IP+u8P/AKC1AHudFFFABRRVLWP+QJf/APXtJ/6CaALtFfA1FAH3zRXwNRQB980V8DUUAffNFfA1FAH3zRXwNRQB980V8DUUAffNFfA1FAH3zRXwNRQB980V8DUUAffNFfA1FAH3zRXwNRQB980V8DUUAffNFfA1FAH3zRXwNRQB980V8DUUAffNFfA1FAH3zRXwNRQB980V8DUUAffNFfA1FAH3zRXwNRQB980V4H+zT/zNH/bp/wC1q98oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr4l8df8AJQfEv/YVuv8A0a1fbVfEvjr/AJKD4l/7Ct1/6NagDAooooEFFFFABRRRQAV67+zp/wAlBv8A/sFSf+jYq8ir139nT/koN/8A9gqT/wBGxUAfTlFFFAwooooAKKKKAPlT49/8lOl/69If5GvMa9O+Pf8AyU6X/r0h/ka8xoEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFfQ37Nn/IL8Qf9d4f/QWr55r6G/Zs/wCQX4g/67w/+gtQB7nRRRQMKpax/wAgS/8A+vaT/wBBNXapax/yBL//AK9pP/QTQB8J0UUUCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD339mn/maP+3T/ANrV75Xgf7NP/M0f9un/ALWr3ygYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXxL46/wCSg+Jf+wrdf+jWr7ar4l8df8lB8S/9hW6/9GtQBgUUUUCCiiigAooooAK9d/Z0/wCSg3//AGCpP/RsVeRV67+zp/yUG/8A+wVJ/wCjYqAPpyiiigYUUUUAFFFFAHyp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mj/t0/8Aa1e+UDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+JfHX/ACUHxL/2Fbr/ANGtX21XxL46/wCSg+Jf+wrdf+jWoAwKKKKBBRRRQAUUUUAFeu/s6f8AJQb/AP7BUn/o2KvIq9d/Z0/5KDf/APYKk/8ARsVAH05RRRQMKKKKACiiigD5b/aC/wCSkp/14Rf+hPXlVeq/tBf8lJT/AK8Iv/QnryqgQUUUUAFFFFABRRRQB1fwy/5KZ4e/6/Er7Or4x+GX/JTPD3/X4lfZ1AwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA4z4s/wDJLdf/AOuA/wDQ1r45r7G+LP8AyS3X/wDrgP8A0Na+OaBBRRRQAUUUUAFFFFABX1n8Df8AklOm/wDXWf8A9GNXyZX1n8Df+SU6b/11n/8ARjUAejUUUUDCiiigAooooA+BqKKKBBRRRQAUUUUAFFFFAHvv7NP/ADNH/bp/7Wr3yvA/2af+Zo/7dP8A2tXvlAwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACviXx1/yUHxL/2Fbr/0a1fbVfEvjr/koPiX/sK3X/o1qAMCiiigQUUUUAFFFFABXrv7On/JQb//ALBUn/o2KvIq9d/Z0/5KDf8A/YKk/wDRsVAH05RRRQMKKKKACiiigD5b/aC/5KSn/XhF/wChPXlVeq/tBf8AJSU/68Iv/QnryqgQUUUUAFFFFABRRRQB1fwy/wCSmeHv+vxK+zq+Mfhl/wAlM8Pf9fiV9nUDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDjPiz/yS3X/APrgP/Q1r45r7G+LP/JLdf8A+uA/9DWvjmgQUUUUAFFFFABRRRQAV9Z/A3/klOm/9dZ//RjV8mV9Z/A3/klOm/8AXWf/ANGNQB6NRRRQMKKKKACiiigD4GooooEFFFFABRRRQAUUUUAe+/s0/wDM0f8Abp/7Wr3yvA/2af8AmaP+3T/2tXvlAwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACviXx1/yUHxL/wBhW6/9GtX21XxL46/5KD4l/wCwrdf+jWoAwKKKKBBRRRQAUUUUAFeu/s6f8lBv/wDsFSf+jYq8ir139nT/AJKDf/8AYKk/9GxUAfTlFFFAwooooAKKKKAPlv8AaC/5KSn/AF4Rf+hPXlVeq/tBf8lJT/rwi/8AQnryqgQUUUUAFFFFABRRRQB1fwy/5KZ4e/6/Er7Or4x+GX/JTPD3/X4lfZ1AwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA4z4s/8kt1//rgP/Q1r45r7G+LP/JLdf/64D/0Na+OaBBRRRQAUUUUAFFFFABX1n8Df+SU6b/11n/8ARjV8mV9Z/A3/AJJTpv8A11n/APRjUAejUUUUDCiiigAooooA+BqKKKBBRRRQAUUUUAFFFFAHvv7NP/M0f9un/tavfK8D/Zp/5mj/ALdP/a1e+UDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+JfHX/JQfEv8A2Fbr/wBGtX21XxL46/5KD4l/7Ct1/wCjWoAwKKKKBBRRRQAUUUUAFeu/s6f8lBv/APsFSf8Ao2KvIq9d/Z0/5KDf/wDYKk/9GxUAfTlFFFAwooooAKKKKAPlv9oL/kpKf9eEX/oT15VXqv7QX/JSU/68Iv8A0J68qoEFFFFABRRRQAUUUUAdX8Mv+SmeHv8Ar8Svs6vjH4Zf8lM8Pf8AX4lfZ1AwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA4z4s/8AJLdf/wCuA/8AQ1r45r7G+LP/ACS3X/8ArgP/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KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr1L4Af8lLH/XlL/7LXltepfAD/kpY/wCvKX/2WgD6nooooGFFFFAHxb8R/wDkpHiL/r/l/wDQjXMV0/xH/wCSkeIv+v8Al/8AQjXMUCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvq74D/wDJLrX/AK+Zv/Qq+Ua+rvgP/wAkutf+vmb/ANCoA9LooooGFFFFABRRRQB8DUUUUCCiiigAooooAKKKKAPff2af+Zo/7dP/AGtXvleB/s0/8zR/26f+1q98oGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV8S+Ov+Sg+Jf+wrdf8Ao1q+2q+JfHX/ACUHxL/2Fbr/ANGtQBgUUUUCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvUvgB/yUsf9eUv/ALLXltepfAD/AJKWP+vKX/2WgD6nooooGFFFFAHxb8R/+SkeIv8Ar/l/9CNcxXT/ABH/AOSkeIv+v+X/ANCNcxQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+rvgP8A8kutf+vmb/0KvlGvq74D/wDJLrX/AK+Zv/QqAPS6KKKBhRRRQAUUUUAfA1FFFAgooooAKKKKACiiigD339mn/maP+3T/ANrV75Xgf7NP/M0f9un/ALWr3ygYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXxL46/wCSg+Jf+wrdf+jWr7ar4l8df8lB8S/9hW6/9GtQBgUUUUCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvUvgB/yUsf8AXlL/AOy15bXqXwA/5KWP+vKX/wBloA+p6KKKBhRRRQB8W/Ef/kpHiL/r/l/9CNcxXT/Ef/kpHiL/AK/5f/QjXMUCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvq74D/8kutf+vmb/wBCr5Rr6u+A/wDyS61/6+Zv/QqAPS6KKKBhRRRQAUUUUAfA1FFFAgooooAKKKKACiiigD339mn/AJmj/t0/9rV75Xgf7NP/ADNH/bp/7Wr3ygYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXM3Xw78IXt3Nd3Ph6xluJ5GklkaPJdmOST7kmumooA5P8A4Vl4J/6FnTv+/VH/AArLwT/0LOnf9+q6yigDk/8AhWXgn/oWdO/79Uf8Ky8E/wDQs6d/36rrKKAOT/4Vl4J/6FnTv+/VH/CsvBP/AELOnf8AfqusooA5P/hWXgn/AKFnTv8Av1Tk+GvgqM5HhjTT/vQA/wA66qigDmf+FdeDP+hX0r/wFX/Cj/hXXgz/AKFfSv8AwFX/AArpqKAOZ/4V14M/6FfSv/AVf8KP+FdeDP8AoV9K/wDAVf8ACumooA5n/hXXgz/oV9K/8BV/wo/4V14M/wChX0r/AMBV/wAK6aigDlX+GvgqQ5PhjTR/uwAfypv/AArLwT/0LOnf9+q6yigDk/8AhWXgn/oWdO/79Uf8Ky8E/wDQs6d/36rrKKAOT/4Vl4J/6FnTv+/VH/CsvBP/AELOnf8AfqusooA5P/hWXgn/AKFnTv8Av1R/wrLwT/0LOnf9+q6yigDlV+GngpGDDwzpuR6wgj9ak/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wo/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wo/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wo/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wo/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wo/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wo/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wo/4V14M/6FfSv/AVf8K6aigDmf8AhXXgz/oV9K/8BV/wq7pfhHw7ol39r0vRLCzuNpTzYYFVsHqMge1bNFABRRRQAUUUUAMaGJ23NGhJ7lRSfZ4f+eMf/fIqSigCP7PD/wA8Y/8AvkUfZ4f+eMf/AHyKkooAj+zw/wDPGP8A75FH2eH/AJ4x/wDfIqSigCP7PD/zxj/75FH2eH/njH/3yKkooAj+zw/88Y/++RR9nh/54x/98ipKKAI/s8P/ADxj/wC+RR9nh/54x/8AfIqSigDiPivDEvwu18rEgIgHIUf31r49r7G+LP8AyS3X/wDrgP8A0Na+OaBBRRRQAUUUUAFFFFABX1n8Df8AklOm/wDXWf8A9GNXyZX1n8Df+SU6b/11n/8ARjUAejUUUUDCiiigAooooA+BqKKKBBRRRQAUUUUAFFFFAHvv7NP/ADNH/bp/7Wr3yvA/2af+Zo/7dP8A2tXvlAwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA4z4s/wDJLdf/AOuA/wDQ1r45r7G+LP8AyS3X/wDrgP8A0Na+OaBBRRRQAUUUUAFFFFABX1n8Df8AklOm/wDXWf8A9GNXyZX1n8Df+SU6b/11n/8ARjUAejUUUUDCiiigAooooA+BqKKKBBRRRQAUUUUAFFFFAHvv7NP/ADNH/bp/7Wr3yvA/2af+Zo/7dP8A2tXvlAwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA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vgP/AMkutf8Ar5m/9Cr5Rr6u+A//ACS61/6+Zv8A0KgD0uiiigYUUUUAFFFFAHwNRRRQIKKKKACiiigAooooA99/Zp/5mj/t0/8Aa1e+V4H+zT/zNH/bp/7Wr3ygYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXxL46/5KD4l/7Ct1/wCjWr7ar4l8df8AJQfEv/YVuv8A0a1AGBRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK9S+AH/JSx/15S/8AsteW16l8AP8AkpY/68pf/ZaAPqeiiigYUUUUAfFvxH/5KR4i/wCv+X/0I1zFdP8AEf8A5KR4i/6/5f8A0I1zFAgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr6u+A/wDyS61/6+Zv/Qq+Ua+rvgP/AMkutf8Ar5m/9CoA9LooooGFFFFABRRRQB8DUUUUCCiiigAooooAKKKKAPff2af+Zo/7dP8A2tXvleB/s0/8zR/26f8AtavfKBhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFfEvjr/AJKD4l/7Ct1/6NavtqviXx1/yUHxL/2Fbr/0a1AGBRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK9S+AH/JSx/wBeUv8A7LXltepfAD/kpY/68pf/AGWgD6nooooGFFFFAHxb8R/+SkeIv+v+X/0I1zFdP8R/+SkeIv8Ar/l/9CNcxQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+rvgP/yS61/6+Zv/AEKvlGvq74D/APJLrX/r5m/9CoA9LooooGFFFFABRRRQB8DUUUUCCiiigAooooAKKKKAPff2af8AmaP+3T/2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AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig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BRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH//Z" alt="IDEAFIRST since 2014">
+        <p data-i18n="ft_about"></p>
+      </div>
+      <div>
+        <h5>Platform</h5>
+        <a href="#why" data-i18n="nav_why"></a>
+        <a href="#programs" data-i18n="nav_programs"></a>
+        <a href="#journey" data-i18n="nav_journey"></a>
+      </div>
+      <div>
+        <h5>Global</h5>
+        <a href="#network" data-i18n="nav_network"></a>
+        <a href="#consult" data-i18n="nav_cta"></a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a class="cfg-email-link" href="mailto:ko.longevity@gmail.com"><span class="cfg-email">ko.longevity@gmail.com</span></a>
+        <a href="https://ideafirst.co.kr" target="_blank" rel="noopener">ideafirst.co.kr</a>
+        <a data-i18n="ci_locv" style="cursor:default"></a>
+      </div>
+    </div>
+    <p class="disclaimer" data-i18n="ft_disclaimer"></p>
+    <div class="copy">
+      <span>© 2026 IDEAFIRST · K-LONGEVITY. All Rights Reserved.</span>
+      <span><span data-i18n="ft_tag"></span> &nbsp;<span class="adm-dot" onclick="openAdmin()" title="Admin">⚙</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ ADMIN PAGE ══════════ -->
+<div id="admin">
+  <div class="adm-wrap">
+
+    <div id="loginBox">
+      <h2>K-LONGEVITY <span style="color:var(--clay)">ADMIN</span></h2>
+      <p>관리자 비밀번호를 입력하세요</p>
+      <input type="password" id="admPw" placeholder="Password" onkeydown="if(event.key==='Enter')admLogin()">
+      <button class="abtn primary" style="width:100%" onclick="admLogin()">로그인</button>
+      <p style="margin-top:14px"><a href="#" onclick="closeAdmin();return false" style="color:var(--stone);text-decoration:underline">← 사이트로 돌아가기</a></p>
+    </div>
+
+    <div id="admBody" style="display:none">
+      <div class="adm-head">
+        <h1>K-LONGEVITY <span>관리자</span></h1>
+        <div class="x">
+          <button class="abtn" onclick="admLogout()">로그아웃</button>
+          <button class="abtn" onclick="closeAdmin()">사이트 보기</button>
+        </div>
+      </div>
+
+      <div class="adm-note">
+        <b>운영 안내:</b> 이 관리자페이지는 서버 없이 동작하는 <b>브라우저 저장(localStorage) 방식</b>입니다.
+        ① 상담 문의는 <b>방문자 브라우저</b>에 기록되며 동시에 ko.longevity@gmail.com 으로 메일이 발송됩니다 — 전체 문의의 공식 수신함은 이메일입니다.
+        ② 콘텐츠 수정은 <b>이 브라우저에서만</b> 적용됩니다. 전체 방문자에게 반영하려면 [내보내기]로 JSON을 받아 개발 담당자에게 전달하거나, 백엔드(Google Sheets/Slack Webhook) 연동으로 전환하세요.
+      </div>
+
+      <div class="adm-tabs">
+        <button class="on" onclick="admTab(0,this)">📥 상담 문의 DB</button>
+        <button onclick="admTab(1,this)">✏️ 콘텐츠 편집</button>
+        <button onclick="admTab(2,this)">📞 연락처 설정</button>
+        <button onclick="admTab(3,this)">💾 백업 / 복원</button>
+      </div>
+
+      <!-- Tab 0: DB -->
+      <div class="adm-panel on" id="tab0">
+        <div class="stat-mini">
+          <div><b id="dbTotal">0</b><span>전체 문의</span></div>
+          <div><b id="dbToday">0</b><span>오늘 문의</span></div>
+          <div><b id="dbWeek">0</b><span>최근 7일</span></div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-row">
+            <h3 style="margin:0;flex:1">상담 문의 목록</h3>
+            <button class="abtn" onclick="exportCSV()">CSV 다운로드</button>
+            <button class="abtn danger" onclick="clearDB()">전체 삭제</button>
+          </div>
+          <div id="dbTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- Tab 1: Content -->
+      <div class="adm-panel" id="tab1">
+        <div class="adm-card">
+          <h3>언어별 문구 편집</h3>
+          <p class="hint">언어를 선택하면 해당 언어의 모든 문구가 표시됩니다. 수정 후 하단 [저장]을 누르세요. <em style="color:var(--clay)">·주황 표시</em>는 기본값에서 수정된 항목입니다.</p>
+          <div class="adm-row">
+            <select id="edLang" onchange="renderEditor()">
+              <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option>
+              <option value="mn">Монгол</option><option value="vi">Tiếng Việt</option><option value="ar">العربية</option><option value="th">ไทย</option>
+            </select>
+            <input type="text" id="edFilter" placeholder="키/내용 검색…" oninput="renderEditor()" style="flex:1;min-width:200px">
+            <button class="abtn danger" onclick="resetLang()">이 언어 초기화</button>
+          </div>
+          <div id="editor"></div>
+          <div class="savebar">
+            <button class="abtn primary" onclick="saveEditor()">저장 (이 브라우저에 적용)</button>
+            <span style="font-size:12px;color:var(--stone);align-self:center" id="saveMsg"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Contact -->
+      <div class="adm-panel" id="tab2">
+        <div class="adm-card">
+          <h3>공통 연락처</h3>
+          <p class="hint">이메일은 사이트 전체(상담 폼 수신 포함)에 즉시 반영됩니다. 주소·운영시간은 언어별 문구이므로 [콘텐츠 편집] 탭에서 ci_locv / ci_hoursv 키로 수정하세요.</p>
+          <div class="kv"><label>수신 이메일</label><input type="email" id="cfgEmail"></div>
+          <div class="savebar"><button class="abtn primary" onclick="saveCfg()">저장</button><span style="font-size:12px;color:var(--stone);align-self:center" id="cfgMsg"></span></div>
+        </div>
+        <div class="adm-card">
+          <h3>관리자 비밀번호 변경</h3>
+          <div class="kv"><label>새 비밀번호</label><input type="password" id="newPw" placeholder="8자 이상 권장"></div>
+          <button class="abtn" onclick="changePw()">비밀번호 변경</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Backup -->
+      <div class="adm-panel" id="tab3">
+        <div class="adm-card">
+          <h3>내보내기</h3>
+          <p class="hint">콘텐츠 수정 내역과 설정을 JSON으로 저장합니다. 이 파일을 개발 담당자에게 전달하면 전체 방문자용 기본값으로 반영할 수 있습니다.</p>
+          <button class="abtn primary" onclick="exportJSON()">설정+수정내역 JSON 다운로드</button>
+        </div>
+        <div class="adm-card">
+          <h3>가져오기</h3>
+          <p class="hint">다른 브라우저/PC에서 내보낸 JSON을 불러와 동일한 수정 상태를 복원합니다.</p>
+          <input type="file" id="impFile" accept=".json">
+          <button class="abtn" onclick="importJSON()" style="margin-top:10px">가져오기 실행</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══ 기본 설정 (배포 전 비밀번호를 반드시 변경하세요) ═══ */
+const DEFAULT_PW = 'kl-admin-2026';
+const DEFAULT_EMAIL = 'ko.longevity@gmail.com';
+const RTL_LANGS = ['ar'];
+
+/* ═══ 번역 데이터 ═══ */
+const T = {
+en:{
+  nav_why:"Why K-Longevity", nav_programs:"Programs", nav_journey:"Your Journey", nav_network:"Global Network", nav_cta:"Free Consultation",
+  hero_eyebrow:"Korea Medical & Longevity Platform",
+  hero_h1:"Your longevity, <em>engineered</em> in Seoul.",
+  hero_lead:"K-LONGEVITY connects global patients with Korea's leading stem cell, aesthetic dermatology, and executive health clinics — with one dedicated coordinator managing every step, in your language.",
+  hero_cta1:"Start Your Journey", hero_cta2:"Explore Programs",
+  stat1:"Gangnam · Cheongdam, Korea", stat2:"Years of medical growth expertise", stat3:"Languages supported", stat4:"Dedicated coordinator per patient",
+  why_eyebrow:"Why K-Longevity", why_h2:"Not an agency. A designed medical journey.",
+  why_sub:"Built by IDEAFIRST, a Korean medical growth company working directly with clinic directors — not through middlemen. We design your entire journey the way we design clinics: around outcomes.",
+  p1_tag:"Direct Access", p1_h:"Partner clinics, directly managed", p1_p:"We work inside our partner clinics as growth and operations partners. You are introduced directly to the medical team — with full transparency on pricing and treatment plans.",
+  p2_tag:"One Coordinator", p2_h:"A single point of contact, end to end", p2_p:"From first inquiry to post-treatment follow-up, one multilingual coordinator owns your case. No handoffs, no repeated explanations.",
+  p3_tag:"Designed for Results", p3_h:"Plans built on your goals, not packages", p3_p:"Your consultation starts with your health goals and medical history. Programs are tailored with the clinic's medical team — never sold as one-size-fits-all packages.",
+  more:"Learn more →",
+  pr_eyebrow:"Programs", pr_h2:"Four pillars of the K-Longevity platform",
+  pr_sub:"All treatments are performed by licensed Korean medical institutions. Program availability is confirmed after medical review.",
+  pr1_h:"Stem Cell & Regenerative Care", pr1_p:"Consultation-based regenerative programs at specialized Korean clinics, following Korean medical regulations.",
+  pr2_h:"Aesthetic Dermatology", pr2_p:"Premium skin treatments at Gangnam and Cheongdam clinics — lifting, tone, texture, and anti-aging protocols.",
+  pr3_h:"Executive Health Screening", pr3_p:"Comprehensive same-week health screening programs with multilingual reporting.",
+  pr4_h:"Longevity & Wellness Protocols", pr4_p:"Physician-guided longevity consultations combining diagnostics, IV therapy options, and lifestyle planning.",
+  j_eyebrow:"Your Journey", j_h2:"Five steps, one coordinator",
+  j1_h:"Online consultation", j1_p:"Share your goals and medical background through a free consultation. We respond within 24 hours in your language.",
+  j2_h:"Medical review & plan", j2_p:"Partner clinic medical teams review your case. You receive a proposed plan with transparent pricing before you decide.",
+  j3_h:"Arrival & concierge", j3_p:"Airport pickup, hotel coordination, and interpretation are arranged before you land in Seoul.",
+  j4_h:"Treatment", j4_p:"Your coordinator accompanies you at the clinic. Every consultation and consent process is interpreted in full.",
+  j5_h:"Aftercare & follow-up", j5_p:"Post-treatment guidance and remote follow-up with the clinic after you return home.",
+  s_eyebrow:"Services", s_h2:"Everything coordinated for you",
+  s1_h:"Clinic Matching", s1_p:"Matched to partner clinics based on your goals, medical history, and physician review.",
+  s2_h:"Multilingual Care", s2_p:"Support in 8 languages across consultation, treatment, and aftercare.",
+  s3_h:"Travel Coordination", s3_p:"Airport transfer, hotel booking near your clinic, and schedule management during your stay.",
+  s4_h:"Interpretation", s4_p:"Professional medical interpretation at every consultation and procedure.",
+  s5_h:"Transparent Estimates", s5_p:"Written estimates from clinics before you travel. No hidden fees, no commissions added to your bill.",
+  s6_h:"Post-Return Follow-up", s6_p:"Structured communication channel with your clinic after returning home.",
+  n_eyebrow:"Global Network", n_h2:"Serving patients across Asia and beyond",
+  n_sub:"Our coordination team supports patients from Japan, China, Mongolia, Vietnam, Thailand, the UAE, and North America.",
+  c_eyebrow:"Free Consultation", c_h2:"Tell us your goal. We'll design the journey.",
+  f_name:"Full Name", f_country:"Country / City", f_email:"Email", f_interest:"Area of Interest", f_msg:"Your message (goals, timing, questions)",
+  fo1:"Stem Cell & Regenerative Care", fo2:"Aesthetic Dermatology", fo3:"Executive Health Screening", fo4:"Longevity & Wellness",
+  f_submit:"Request Free Consultation",
+  ci_h:"A real coordinator replies — not a bot.",
+  ci_p:"Your inquiry goes directly to our Seoul coordination team. We reply within 24 hours with next steps and, where relevant, questions from the clinic's medical team.",
+  ci_loc:"Location", ci_locv:"6F, 602 Yeongdong-daero, Gangnam-gu, Seoul, Korea", ci_hours:"Hours", ci_hoursv:"Mon–Fri 9:00–18:00 (KST)", ci_resp:"Response", ci_respv:"Within 24 hours",
+  ft_about:"K-LONGEVITY is the global medical travel & longevity platform of IDEAFIRST, a Korean medical growth company partnering directly with premium clinics in Seoul since 2014.",
+  ft_disclaimer:"Medical Disclaimer: All medical services are provided by independent, licensed Korean medical institutions. K-LONGEVITY provides coordination, interpretation, and travel support services and does not provide medical advice, diagnosis, or treatment. Treatment eligibility, methods, and outcomes are determined solely by licensed physicians after medical consultation. Individual results may vary. This website complies with the Medical Service Act of the Republic of Korea and does not guarantee treatment outcomes.",
+  ft_tag:"Engineered for Results — 결과를 설계합니다."
+},
+ko:{
+  nav_why:"케이롱제비티", nav_programs:"프로그램", nav_journey:"이용 절차", nav_network:"글로벌 네트워크", nav_cta:"무료 상담",
+  hero_eyebrow:"코리아 메디컬 & 롱제비티 플랫폼",
+  hero_h1:"당신의 건강수명을,<br>서울에서 <em>설계</em>합니다.",
+  hero_lead:"케이롱제비티는 해외 환자와 대한민국의 줄기세포·피부미용·프리미엄 건강검진 클리닉을 연결합니다. 전담 코디네이터 1명이 상담부터 귀국 후 사후관리까지, 고객의 언어로 전 과정을 책임집니다.",
+  hero_cta1:"여정 시작하기", hero_cta2:"프로그램 보기",
+  stat1:"강남 · 청담, 대한민국", stat2:"년 병원 성장 컨설팅 경험", stat3:"개 언어 지원", stat4:"환자별 전담 코디네이터",
+  why_eyebrow:"왜 케이롱제비티인가", why_h2:"에이전시가 아닌, 설계된 의료 여정.",
+  why_sub:"케이롱제비티는 병원 성장 전문기업 아이디어퍼스트가 만들었습니다. 중개인을 거치지 않고 파트너 병원 원장님과 직접 협력하며, 병원을 설계하듯 고객의 여정을 결과 중심으로 설계합니다.",
+  p1_tag:"다이렉트", p1_h:"직접 관리하는 파트너 클리닉", p1_p:"우리는 파트너 병원의 성장·운영 파트너로서 병원 내부에서 함께 일합니다. 고객은 의료진과 직접 연결되며, 비용과 치료계획이 투명하게 공개됩니다.",
+  p2_tag:"원 코디네이터", p2_h:"처음부터 끝까지, 단 한 명의 담당자", p2_p:"첫 문의부터 시술 후 관리까지 다국어 전담 코디네이터 1명이 케이스를 책임집니다. 담당자가 바뀌거나 같은 설명을 반복할 일이 없습니다.",
+  p3_tag:"결과 중심 설계", p3_h:"패키지가 아닌, 목표 기반 플랜", p3_p:"상담은 고객의 건강 목표와 병력에서 시작됩니다. 프로그램은 병원 의료진과 함께 맞춤 설계되며, 획일적인 패키지로 판매하지 않습니다.",
+  more:"자세히 보기 →",
+  pr_eyebrow:"프로그램", pr_h2:"케이롱제비티 플랫폼의 4대 프로그램",
+  pr_sub:"모든 의료행위는 대한민국의 허가받은 의료기관에서 이루어지며, 프로그램 적용 여부는 의료진 검토 후 확정됩니다.",
+  pr1_h:"줄기세포·재생의료 케어", pr1_p:"국내 의료법 기준을 준수하는 전문 클리닉에서 상담 기반의 재생의료 프로그램을 안내합니다.",
+  pr2_h:"피부미용·에스테틱", pr2_p:"강남·청담 프리미엄 클리닉의 리프팅, 톤·결 개선, 안티에이징 프로토콜.",
+  pr3_h:"프리미엄 건강검진", pr3_p:"다국어 리포트를 제공하는 원스톱 정밀 건강검진 프로그램.",
+  pr4_h:"롱제비티·웰니스 프로토콜", pr4_p:"검사·수액치료 옵션·라이프스타일 플랜을 결합한 의료진 주도 롱제비티 상담.",
+  j_eyebrow:"이용 절차", j_h2:"5단계, 1명의 전담 코디네이터",
+  j1_h:"온라인 상담", j1_p:"무료 상담으로 목표와 병력을 알려주세요. 24시간 이내 고객의 언어로 답변드립니다.",
+  j2_h:"의료진 검토·플랜 제안", j2_p:"파트너 병원 의료진이 케이스를 검토하고, 결정 전에 투명한 견적과 플랜을 제안드립니다.",
+  j3_h:"입국·컨시어지", j3_p:"공항 픽업, 호텔, 통역이 서울 도착 전에 모두 준비됩니다.",
+  j4_h:"치료·시술", j4_p:"코디네이터가 병원에 동행하며, 모든 상담과 동의 절차를 빠짐없이 통역합니다.",
+  j5_h:"사후관리·팔로업", j5_p:"귀국 후에도 병원과 연결된 원격 팔로업과 관리 가이드를 제공합니다.",
+  s_eyebrow:"서비스", s_h2:"모든 것을 대신 조율해드립니다",
+  s1_h:"클리닉 매칭", s1_p:"목표·병력·의료진 검토를 기반으로 최적의 파트너 클리닉을 매칭합니다.",
+  s2_h:"다국어 케어", s2_p:"상담·치료·사후관리 전 과정에서 8개 언어를 지원합니다.",
+  s3_h:"여행 코디네이션", s3_p:"공항 이동, 병원 인근 호텔 예약, 체류 일정 관리까지 지원합니다.",
+  s4_h:"의료 통역", s4_p:"모든 상담과 시술 현장에 전문 의료 통역이 함께합니다.",
+  s5_h:"투명한 견적", s5_p:"출국 전 병원의 서면 견적을 제공합니다. 숨은 비용과 추가 수수료가 없습니다.",
+  s6_h:"귀국 후 팔로업", s6_p:"귀국 후에도 병원과의 소통 채널을 체계적으로 유지합니다.",
+  n_eyebrow:"글로벌 네트워크", n_h2:"아시아를 넘어 전 세계 환자와 함께합니다",
+  n_sub:"일본, 중국, 몽골, 베트남, 태국, UAE, 북미 환자를 위한 전담 코디네이션 팀이 운영됩니다.",
+  c_eyebrow:"무료 상담", c_h2:"목표를 알려주세요. 여정은 저희가 설계합니다.",
+  f_name:"성함", f_country:"국가 / 도시", f_email:"이메일", f_interest:"관심 분야", f_msg:"문의 내용 (목표, 일정, 궁금한 점)",
+  fo1:"줄기세포·재생의료", fo2:"피부미용·에스테틱", fo3:"프리미엄 건강검진", fo4:"롱제비티·웰니스",
+  f_submit:"무료 상담 신청",
+  ci_h:"챗봇이 아닌, 전담 코디네이터가 답변합니다.",
+  ci_p:"문의는 서울 코디네이션 팀에 바로 전달됩니다. 24시간 이내 다음 단계와 함께, 필요 시 병원 의료진의 확인 질문을 안내드립니다.",
+  ci_loc:"위치", ci_locv:"서울 강남구 영동대로 602, 6층", ci_hours:"운영시간", ci_hoursv:"월–금 9:00–18:00 (KST)", ci_resp:"응답", ci_respv:"24시간 이내",
+  ft_about:"케이롱제비티는 2014년부터 서울의 프리미엄 클리닉과 직접 파트너십을 맺어온 병원 성장 전문기업 아이디어퍼스트의 글로벌 의료관광·롱제비티 플랫폼입니다.",
+  ft_disclaimer:"의료 안내: 모든 의료서비스는 대한민국의 허가받은 독립 의료기관이 제공합니다. 케이롱제비티는 코디네이션·통역·여행 지원 서비스를 제공하며, 의학적 진단·처방·치료를 제공하지 않습니다. 치료 가능 여부와 방법, 결과는 의료진의 진료 후 결정되며 개인에 따라 다를 수 있습니다. 본 웹사이트는 대한민국 의료법을 준수하며 치료 결과를 보장하지 않습니다.",
+  ft_tag:"Engineered for Results — 결과를 설계합니다."
+},
+ja:{
+  nav_why:"K-Longevityとは", nav_programs:"プログラム", nav_journey:"ご利用の流れ", nav_network:"グローバルネットワーク", nav_cta:"無料相談",
+  hero_eyebrow:"韓国メディカル＆ロンジェビティ・プラットフォーム",
+  hero_h1:"あなたの健康寿命を、<br>ソウルで<em>設計</em>する。",
+  hero_lead:"K-LONGEVITYは、海外の患者様と韓国の幹細胞・美容皮膚科・プレミアム健診クリニックをつなぐプラットフォームです。専任コーディネーター1名が、ご相談から帰国後のフォローまで、お客様の言語で全行程をサポートします。",
+  hero_cta1:"相談をはじめる", hero_cta2:"プログラムを見る",
+  stat1:"江南・清潭、韓国ソウル", stat2:"年のクリニック成長支援の実績", stat3:"ヶ国語対応", stat4:"患者様ごとの専任担当",
+  why_eyebrow:"K-Longevityが選ばれる理由", why_h2:"仲介ではなく、設計された医療の旅。",
+  why_sub:"K-LONGEVITYは、韓国のクリニック成長企業IDEAFIRSTが運営しています。仲介業者を介さず提携クリニックの院長と直接連携し、結果を軸にお客様の旅全体を設計します。",
+  p1_tag:"ダイレクト", p1_h:"直接運営に関わる提携クリニック", p1_p:"私たちは提携クリニックの成長・運営パートナーとして院内で共に働いています。患者様は医療チームと直接つながり、費用と治療計画は透明に開示されます。",
+  p2_tag:"専任担当制", p2_h:"最初から最後まで、担当は1名", p2_p:"初回のお問い合わせから施術後のフォローまで、多言語対応の専任コーディネーター1名が担当します。担当変更や同じ説明の繰り返しはありません。",
+  p3_tag:"結果重視の設計", p3_h:"パッケージではなく、目標起点のプラン", p3_p:"カウンセリングはお客様の健康目標と既往歴から始まります。プログラムはクリニックの医療チームと共にオーダーメイドで設計します。",
+  more:"詳しく見る →",
+  pr_eyebrow:"プログラム", pr_h2:"K-Longevityの4つの柱",
+  pr_sub:"すべての医療行為は韓国の認可医療機関が行い、プログラムの適用可否は医師の診察後に確定します。",
+  pr1_h:"幹細胞・再生医療ケア", pr1_p:"韓国の医療法に準拠した専門クリニックでの、カウンセリングに基づく再生医療プログラム。",
+  pr2_h:"美容皮膚科・エステティック", pr2_p:"江南・清潭のプレミアムクリニックによるリフトアップ、肌質改善、アンチエイジング。",
+  pr3_h:"プレミアム健康診断", pr3_p:"日本語レポート対応のワンストップ精密健診プログラム。",
+  pr4_h:"ロンジェビティ・ウェルネス", pr4_p:"検査・点滴療法・ライフスタイル設計を組み合わせた、医師主導のロンジェビティ相談。",
+  j_eyebrow:"ご利用の流れ", j_h2:"5つのステップ、1名の専任担当",
+  j1_h:"オンライン相談", j1_p:"無料相談で目標と既往歴をお聞かせください。24時間以内に日本語でご返信します。",
+  j2_h:"医師の検討・プラン提案", j2_p:"提携クリニックの医療チームがケースを検討し、ご決定前に明確なお見積りとプランをご提案します。",
+  j3_h:"到着・コンシェルジュ", j3_p:"空港送迎、ホテル、通訳はソウル到着前にすべて手配済みです。",
+  j4_h:"治療・施術", j4_p:"コーディネーターがクリニックに同行し、すべての診察と同意手続きを漏れなく通訳します。",
+  j5_h:"アフターケア", j5_p:"帰国後もクリニックと連携した遠隔フォローとケアガイドを提供します。",
+  s_eyebrow:"サービス", s_h2:"すべてをまとめてコーディネート",
+  s1_h:"クリニックマッチング", s1_p:"目標・既往歴・医師の検討に基づき最適な提携クリニックをご案内。",
+  s2_h:"多言語ケア", s2_p:"相談・治療・アフターケアの全過程で8ヶ国語に対応。",
+  s3_h:"渡航コーディネート", s3_p:"空港送迎、クリニック近隣のホテル手配、滞在スケジュール管理。",
+  s4_h:"医療通訳", s4_p:"すべての診察・施術に専門の医療通訳が同席します。",
+  s5_h:"明確なお見積り", s5_p:"渡航前にクリニックの書面見積りをご提供。隠れた費用や追加手数料はありません。",
+  s6_h:"帰国後フォロー", s6_p:"帰国後もクリニックとの連絡チャネルを体系的に維持します。",
+  n_eyebrow:"グローバルネットワーク", n_h2:"アジアから世界へ",
+  n_sub:"日本、中国、モンゴル、ベトナム、タイ、UAE、北米の患者様のための専任チームが対応します。",
+  c_eyebrow:"無料相談", c_h2:"目標をお聞かせください。旅は私たちが設計します。",
+  f_name:"お名前", f_country:"国 / 都市", f_email:"メールアドレス", f_interest:"ご関心の分野", f_msg:"ご相談内容（目標・時期・ご質問）",
+  fo1:"幹細胞・再生医療", fo2:"美容皮膚科", fo3:"プレミアム健診", fo4:"ロンジェビティ・ウェルネス",
+  f_submit:"無料相談を申し込む",
+  ci_h:"ボットではなく、専任担当者がご返信します。",
+  ci_p:"お問い合わせはソウルのコーディネーションチームに直接届きます。24時間以内に次のステップと、必要に応じて医療チームからの確認事項をご案内します。",
+  ci_loc:"所在地", ci_locv:"韓国ソウル市江南区永東大路602 6F", ci_hours:"営業時間", ci_hoursv:"月–金 9:00–18:00 (KST)", ci_resp:"返信", ci_respv:"24時間以内",
+  ft_about:"K-LONGEVITYは、2014年よりソウルのプレミアムクリニックと直接提携してきたクリニック成長企業IDEAFIRSTが運営する、グローバル医療渡航・ロンジェビティプラットフォームです。",
+  ft_disclaimer:"医療に関するご案内：すべての医療サービスは韓国の認可を受けた独立の医療機関が提供します。K-LONGEVITYはコーディネーション・通訳・渡航支援サービスを提供するものであり、医学的な診断・処方・治療は行いません。治療の可否・方法・結果は医師の診察後に決定され、個人差があります。本ウェブサイトは大韓民国医療法を遵守し、治療結果を保証するものではありません。",
+  ft_tag:"Engineered for Results — 結果を設計します。"
+},
+zh:{
+  nav_why:"为何选择我们", nav_programs:"项目", nav_journey:"服务流程", nav_network:"全球网络", nav_cta:"免费咨询",
+  hero_eyebrow:"韩国医疗与长寿健康平台",
+  hero_h1:"您的健康寿命，<br>在首尔精心<em>设计</em>。",
+  hero_lead:"K-LONGEVITY 连接全球客户与韩国领先的干细胞、皮肤美容及高端体检机构。一名专属协调员以您的语言，全程负责从咨询到回国后随访的每一个环节。",
+  hero_cta1:"开启您的旅程", hero_cta2:"浏览项目",
+  stat1:"韩国首尔 江南·清潭", stat2:"年医疗机构增长咨询经验", stat3:"种语言支持", stat4:"每位客户的专属协调员",
+  why_eyebrow:"为何选择 K-Longevity", why_h2:"不是中介，而是精心设计的医疗之旅。",
+  why_sub:"K-LONGEVITY 由韩国医疗增长企业 IDEAFIRST 打造。我们不经中间商，直接与合作医院院长协作，像设计医院一样，以结果为导向设计您的整个旅程。",
+  p1_tag:"直接对接", p1_h:"深度合作、直接管理的合作诊所", p1_p:"我们作为增长与运营伙伴深入合作诊所内部工作。客户直接对接医疗团队，费用与治疗方案完全透明。",
+  p2_tag:"专属协调员", p2_h:"从始至终，只有一位负责人", p2_p:"从首次咨询到术后随访，一名多语种专属协调员全程负责您的案例。无需反复更换对接人或重复说明。",
+  p3_tag:"结果导向", p3_h:"基于目标定制，而非套餐推销", p3_p:"咨询从您的健康目标和病史开始。方案由诊所医疗团队共同定制，绝不以千篇一律的套餐出售。",
+  more:"了解更多 →",
+  pr_eyebrow:"项目", pr_h2:"K-Longevity 平台四大核心项目",
+  pr_sub:"所有医疗行为均由韩国持牌医疗机构实施，项目适用与否需经医生评估后确定。",
+  pr1_h:"干细胞与再生医疗", pr1_p:"在符合韩国医疗法规的专业诊所，提供以问诊为基础的再生医疗项目。",
+  pr2_h:"皮肤美容", pr2_p:"江南·清潭高端诊所的提升、肤质改善与抗衰老方案。",
+  pr3_h:"高端精密体检", pr3_p:"提供中文报告的一站式精密体检项目。",
+  pr4_h:"长寿健康管理", pr4_p:"结合检测、静脉营养疗法与生活方式规划的医生主导型长寿健康咨询。",
+  j_eyebrow:"服务流程", j_h2:"五个步骤，一位专属协调员",
+  j1_h:"在线咨询", j1_p:"通过免费咨询告诉我们您的目标与病史，我们将在24小时内以中文回复。",
+  j2_h:"医生评估与方案", j2_p:"合作诊所医疗团队评估您的情况，在您决定前提供透明报价与方案建议。",
+  j3_h:"抵达与礼宾服务", j3_p:"机场接机、酒店安排与翻译服务，在您抵达首尔前全部就绪。",
+  j4_h:"治疗", j4_p:"协调员全程陪同就诊，所有问诊与知情同意环节均有完整翻译。",
+  j5_h:"术后随访", j5_p:"回国后提供与诊所对接的远程随访与护理指导。",
+  s_eyebrow:"服务内容", s_h2:"一切为您统筹安排",
+  s1_h:"诊所匹配", s1_p:"基于您的目标、病史与医生评估，匹配最合适的合作诊所。",
+  s2_h:"多语言服务", s2_p:"咨询、治疗、随访全程支持8种语言。",
+  s3_h:"行程统筹", s3_p:"机场接送、诊所周边酒店预订及在韩日程管理。",
+  s4_h:"医疗翻译", s4_p:"所有问诊与治疗现场均配备专业医疗翻译。",
+  s5_h:"透明报价", s5_p:"出行前提供诊所书面报价，无隐藏费用，账单不加收佣金。",
+  s6_h:"回国后随访", s6_p:"回国后与诊所保持系统化的沟通渠道。",
+  n_eyebrow:"全球网络", n_h2:"服务亚洲及全球客户",
+  n_sub:"我们的协调团队服务来自日本、中国、蒙古、越南、泰国、阿联酋及北美的客户。",
+  c_eyebrow:"免费咨询", c_h2:"告诉我们您的目标，旅程由我们设计。",
+  f_name:"姓名", f_country:"国家 / 城市", f_email:"电子邮箱", f_interest:"关注领域", f_msg:"咨询内容（目标、时间、疑问）",
+  fo1:"干细胞与再生医疗", fo2:"皮肤美容", fo3:"高端体检", fo4:"长寿健康管理",
+  f_submit:"申请免费咨询",
+  ci_h:"由专属协调员回复，而非机器人。",
+  ci_p:"您的咨询将直接送达我们的首尔协调团队。我们将在24小时内回复后续步骤，并在需要时转达诊所医疗团队的确认问题。",
+  ci_loc:"地址", ci_locv:"韩国首尔市江南区永东大路602 6层", ci_hours:"工作时间", ci_hoursv:"周一至周五 9:00–18:00 (KST)", ci_resp:"回复时间", ci_respv:"24小时内",
+  ft_about:"K-LONGEVITY 是韩国医疗增长企业 IDEAFIRST 旗下的全球医疗旅行与长寿健康平台。IDEAFIRST 自2014年起与首尔高端诊所建立直接合作关系。",
+  ft_disclaimer:"医疗声明：所有医疗服务均由韩国持牌独立医疗机构提供。K-LONGEVITY 提供协调、翻译及旅行支持服务，不提供医学诊断、处方或治疗。治疗的可行性、方式及效果由持牌医生问诊后决定，因人而异。本网站遵守大韩民国《医疗法》，不对治疗效果作任何保证。",
+  ft_tag:"Engineered for Results — 设计结果。"
+},
+mn:{
+  nav_why:"Яагаад K-Longevity", nav_programs:"Хөтөлбөр", nav_journey:"Үйлчилгээний дараалал", nav_network:"Олон улсын сүлжээ", nav_cta:"Үнэгүй зөвлөгөө",
+  hero_eyebrow:"Солонгосын эмнэлэг ба урт наслалтын платформ",
+  hero_h1:"Таны эрүүл урт наслалтыг<br>Сөүлд <em>төлөвлөнө</em>.",
+  hero_lead:"K-LONGEVITY нь олон улсын үйлчлүүлэгчдийг Солонгосын тэргүүлэх үүдэл эс, арьс гоо сайхан, дээд зэрэглэлийн эрүүл мэндийн үзлэгийн эмнэлгүүдтэй холбодог. Нэг тусгай зохицуулагч эхний зөвлөгөөнөөс эх орондоо буцсаны дараах хяналт хүртэл бүх үе шатыг таны хэлээр хариуцна.",
+  hero_cta1:"Аяллаа эхлүүлэх", hero_cta2:"Хөтөлбөр үзэх",
+  stat1:"Каннам · Чондам, БНСУ", stat2:"жилийн эмнэлгийн өсөлтийн туршлага", stat3:"хэл дэмждэг", stat4:"үйлчлүүлэгч бүрд тусгай зохицуулагч",
+  why_eyebrow:"Яагаад K-Longevity вэ", why_h2:"Зуучлагч биш. Төлөвлөгдсөн эмчилгээний аялал.",
+  why_sub:"K-LONGEVITY-г Солонгосын эмнэлгийн өсөлтийн компани IDEAFIRST бүтээсэн. Бид зуучлагчгүйгээр түнш эмнэлгийн захирлуудтай шууд хамтран ажиллаж, таны аяллыг үр дүнд чиглүүлэн бүхэлд нь төлөвлөдөг.",
+  p1_tag:"Шууд холбоо", p1_h:"Шууд удирддаг түнш эмнэлгүүд", p1_p:"Бид түнш эмнэлгүүдийн өсөлт, үйл ажиллагааны түнш болж дотор нь ажилладаг. Та эмч нартай шууд танилцаж, үнэ болон эмчилгээний төлөвлөгөө бүрэн ил тод байна.",
+  p2_tag:"Нэг зохицуулагч", p2_h:"Эхнээс нь дуустал ганц хариуцагч", p2_p:"Эхний хүсэлтээс эмчилгээний дараах хяналт хүртэл олон хэлтэй нэг зохицуулагч таны асуудлыг бүрэн хариуцна. Хариуцагч солигдох, дахин тайлбарлах шаардлагагүй.",
+  p3_tag:"Үр дүнд чиглэсэн", p3_h:"Багц биш, зорилгод суурилсан төлөвлөгөө", p3_p:"Зөвлөгөө таны эрүүл мэндийн зорилго болон өвчний түүхээс эхэлнэ. Хөтөлбөрийг эмнэлгийн багтай хамт тусгайлан боловсруулна.",
+  more:"Дэлгэрэнгүй →",
+  pr_eyebrow:"Хөтөлбөр", pr_h2:"K-Longevity платформын 4 үндсэн хөтөлбөр",
+  pr_sub:"Бүх эмчилгээг БНСУ-ын тусгай зөвшөөрөлтэй эмнэлгийн байгууллагууд гүйцэтгэх бөгөөд хөтөлбөрт хамрагдах эсэхийг эмчийн үзлэгийн дараа баталгаажуулна.",
+  pr1_h:"Үүдэл эс, нөхөн сэргээх эмчилгээ", pr1_p:"Солонгосын эмнэлгийн хууль журамд нийцсэн мэргэшсэн эмнэлгүүд дэх зөвлөгөөнд суурилсан нөхөн сэргээх хөтөлбөрүүд.",
+  pr2_h:"Арьс гоо сайхан", pr2_p:"Каннам, Чондамын дээд зэрэглэлийн эмнэлгүүдийн өргөлт, арьсны өнгө, бүтэц сайжруулах, хөгшрөлтийн эсрэг эмчилгээ.",
+  pr3_h:"Дээд зэрэглэлийн эрүүл мэндийн үзлэг", pr3_p:"Олон хэл дээрх тайлантай, нэг дороос иж бүрэн нарийвчилсан үзлэгийн хөтөлбөр.",
+  pr4_h:"Урт наслалт, сайн сайхан байдал", pr4_p:"Оношилгоо, судсаар тарих эмчилгээ, амьдралын хэв маягийн төлөвлөгөөг хослуулсан, эмчийн удирдлагатай зөвлөгөө.",
+  j_eyebrow:"Үйлчилгээний дараалал", j_h2:"5 алхам, 1 тусгай зохицуулагч",
+  j1_h:"Онлайн зөвлөгөө", j1_p:"Үнэгүй зөвлөгөөгөөр зорилго, өвчний түүхээ хуваалцаарай. 24 цагийн дотор таны хэлээр хариулна.",
+  j2_h:"Эмчийн үнэлгээ, төлөвлөгөө", j2_p:"Түнш эмнэлгийн эмч нар таны асуудлыг судалж, шийдвэр гаргахаас өмнө ил тод үнийн санал бүхий төлөвлөгөө хүргэнэ.",
+  j3_h:"Ирэлт, консьерж үйлчилгээ", j3_p:"Онгоцны буудлын тосолт, зочид буудал, орчуулга — Сөүлд газардахаас өмнө бүгд бэлэн болно.",
+  j4_h:"Эмчилгээ", j4_p:"Зохицуулагч эмнэлэгт хамт явж, бүх үзлэг, зөвшөөрлийн процессыг бүрэн орчуулна.",
+  j5_h:"Дараах хяналт", j5_p:"Эх орондоо буцсаны дараа ч эмнэлэгтэй холбоотой зайн хяналт, зөвлөмж үргэлжилнэ.",
+  s_eyebrow:"Үйлчилгээ", s_h2:"Бүгдийг таны өмнөөс зохицуулна",
+  s1_h:"Эмнэлэг сонголт", s1_p:"Таны зорилго, өвчний түүх, эмчийн үнэлгээнд үндэслэн хамгийн тохиромжтой түнш эмнэлгийг санал болгоно.",
+  s2_h:"Олон хэлний үйлчилгээ", s2_p:"Зөвлөгөө, эмчилгээ, дараах хяналтын бүх шатанд 8 хэлээр үйлчилнэ.",
+  s3_h:"Аяллын зохицуулалт", s3_p:"Онгоцны буудлын шилжүүлэг, эмнэлгийн ойролцоох зочид буудал, байх хугацааны хуваарийн менежмент.",
+  s4_h:"Эмнэлгийн орчуулга", s4_p:"Бүх үзлэг, эмчилгээнд мэргэжлийн эмнэлгийн орчуулагч байлцана.",
+  s5_h:"Ил тод үнийн санал", s5_p:"Аялахаас өмнө эмнэлгийн бичгээр гаргасан үнийн санал. Далд төлбөр, нэмэлт шимтгэл байхгүй.",
+  s6_h:"Буцсаны дараах хяналт", s6_p:"Эх орондоо буцсаны дараа ч эмнэлэгтэй тогтмол холбоотой байх суваг ажиллана.",
+  n_eyebrow:"Олон улсын сүлжээ", n_h2:"Ази болон дэлхийн үйлчлүүлэгчдэд",
+  n_sub:"Манай баг Монгол, Япон, Хятад, Вьетнам, Тайланд, АНЭУ, Хойд Америкийн үйлчлүүлэгчдэд үйлчилдэг.",
+  c_eyebrow:"Үнэгүй зөвлөгөө", c_h2:"Зорилгоо хэлээрэй. Аяллыг бид төлөвлөнө.",
+  f_name:"Овог нэр", f_country:"Улс / Хот", f_email:"И-мэйл", f_interest:"Сонирхож буй чиглэл", f_msg:"Мессеж (зорилго, хугацаа, асуулт)",
+  fo1:"Үүдэл эс, нөхөн сэргээх эмчилгээ", fo2:"Арьс гоо сайхан", fo3:"Эрүүл мэндийн үзлэг", fo4:"Урт наслалт, сайн сайхан",
+  f_submit:"Үнэгүй зөвлөгөө авах",
+  ci_h:"Робот биш, жинхэнэ зохицуулагч хариулна.",
+  ci_p:"Таны хүсэлт Сөүл дэх манай багт шууд очно. 24 цагийн дотор дараагийн алхам, шаардлагатай бол эмчийн багийн асуултын хамт хариу өгнө.",
+  ci_loc:"Хаяг", ci_locv:"БНСУ, Сөүл, Каннам дүүрэг, Ёндун-дэро 602, 6 давхар", ci_hours:"Цагийн хуваарь", ci_hoursv:"Да–Ба 9:00–18:00 (KST)", ci_resp:"Хариу", ci_respv:"24 цагийн дотор",
+  ft_about:"K-LONGEVITY нь 2014 оноос хойш Сөүлийн дээд зэрэглэлийн эмнэлгүүдтэй шууд түншилж ирсэн эмнэлгийн өсөлтийн компани IDEAFIRST-ийн олон улсын эмчилгээний аялал, урт наслалтын платформ юм.",
+  ft_disclaimer:"Эмнэлгийн мэдэгдэл: Бүх эмнэлгийн үйлчилгээг БНСУ-ын тусгай зөвшөөрөлтэй, бие даасан эмнэлгийн байгууллагууд үзүүлнэ. K-LONGEVITY нь зохицуулалт, орчуулга, аяллын дэмжлэг үзүүлэх бөгөөд эмнэлгийн оношилгоо, жор, эмчилгээ хийдэггүй. Эмчилгээний боломж, арга, үр дүнг эмчийн үзлэгийн дараа тогтоох ба хүн бүрд өөр байж болно. Энэхүү вэбсайт БНСУ-ын Эмнэлгийн тухай хуулийг дагаж мөрдөх бөгөөд эмчилгээний үр дүнг баталгаажуулахгүй.",
+  ft_tag:"Engineered for Results — Үр дүнг төлөвлөнө."
+},
+vi:{
+  nav_why:"Vì sao K-Longevity", nav_programs:"Chương trình", nav_journey:"Quy trình", nav_network:"Mạng lưới toàn cầu", nav_cta:"Tư vấn miễn phí",
+  hero_eyebrow:"Nền tảng Y tế & Trường thọ Hàn Quốc",
+  hero_h1:"Tuổi thọ khỏe mạnh của bạn,<br>được <em>thiết kế</em> tại Seoul.",
+  hero_lead:"K-LONGEVITY kết nối khách hàng quốc tế với các phòng khám hàng đầu Hàn Quốc về tế bào gốc, da liễu thẩm mỹ và tầm soát sức khỏe cao cấp. Một điều phối viên chuyên trách đồng hành cùng bạn ở mọi bước, bằng ngôn ngữ của bạn.",
+  hero_cta1:"Bắt đầu hành trình", hero_cta2:"Xem chương trình",
+  stat1:"Gangnam · Cheongdam, Hàn Quốc", stat2:"năm kinh nghiệm phát triển phòng khám", stat3:"ngôn ngữ được hỗ trợ", stat4:"điều phối viên riêng cho mỗi khách hàng",
+  why_eyebrow:"Vì sao chọn K-Longevity", why_h2:"Không phải môi giới. Một hành trình y tế được thiết kế.",
+  why_sub:"K-LONGEVITY được xây dựng bởi IDEAFIRST — công ty phát triển phòng khám của Hàn Quốc, hợp tác trực tiếp với các giám đốc phòng khám, không qua trung gian. Chúng tôi thiết kế hành trình của bạn như cách chúng tôi thiết kế phòng khám: hướng đến kết quả.",
+  p1_tag:"Kết nối trực tiếp", p1_h:"Phòng khám đối tác, quản lý trực tiếp", p1_p:"Chúng tôi làm việc ngay bên trong các phòng khám đối tác với vai trò đối tác vận hành và tăng trưởng. Bạn được kết nối trực tiếp với đội ngũ y tế — chi phí và phác đồ hoàn toàn minh bạch.",
+  p2_tag:"Một điều phối viên", p2_h:"Một đầu mối duy nhất, từ đầu đến cuối", p2_p:"Từ lần liên hệ đầu tiên đến theo dõi sau điều trị, một điều phối viên đa ngôn ngữ phụ trách toàn bộ hồ sơ của bạn. Không đổi người, không phải giải thích lại.",
+  p3_tag:"Hướng đến kết quả", p3_h:"Kế hoạch theo mục tiêu, không bán gói cố định", p3_p:"Buổi tư vấn bắt đầu từ mục tiêu sức khỏe và tiền sử bệnh của bạn. Chương trình được thiết kế riêng cùng đội ngũ y tế của phòng khám.",
+  more:"Tìm hiểu thêm →",
+  pr_eyebrow:"Chương trình", pr_h2:"Bốn trụ cột của nền tảng K-Longevity",
+  pr_sub:"Mọi điều trị đều do các cơ sở y tế được cấp phép tại Hàn Quốc thực hiện. Khả năng áp dụng chương trình được xác nhận sau khi bác sĩ thăm khám.",
+  pr1_h:"Tế bào gốc & Y học tái tạo", pr1_p:"Các chương trình y học tái tạo dựa trên tư vấn tại phòng khám chuyên khoa, tuân thủ quy định y tế Hàn Quốc.",
+  pr2_h:"Da liễu thẩm mỹ", pr2_p:"Liệu trình chăm sóc da cao cấp tại các phòng khám Gangnam, Cheongdam — nâng cơ, cải thiện sắc tố, chống lão hóa.",
+  pr3_h:"Tầm soát sức khỏe cao cấp", pr3_p:"Chương trình khám tổng quát chuyên sâu trọn gói với báo cáo đa ngôn ngữ.",
+  pr4_h:"Trường thọ & Wellness", pr4_p:"Tư vấn trường thọ do bác sĩ dẫn dắt, kết hợp chẩn đoán, liệu pháp truyền tĩnh mạch và kế hoạch lối sống.",
+  j_eyebrow:"Quy trình", j_h2:"Năm bước, một điều phối viên",
+  j1_h:"Tư vấn trực tuyến", j1_p:"Chia sẻ mục tiêu và tiền sử bệnh qua buổi tư vấn miễn phí. Chúng tôi phản hồi trong vòng 24 giờ bằng ngôn ngữ của bạn.",
+  j2_h:"Bác sĩ đánh giá & lên kế hoạch", j2_p:"Đội ngũ y tế của phòng khám đối tác xem xét hồ sơ. Bạn nhận được kế hoạch đề xuất với báo giá minh bạch trước khi quyết định.",
+  j3_h:"Đón tiếp & concierge", j3_p:"Đón sân bay, đặt khách sạn và phiên dịch được sắp xếp trước khi bạn hạ cánh tại Seoul.",
+  j4_h:"Điều trị", j4_p:"Điều phối viên đồng hành tại phòng khám. Mọi buổi khám và quy trình đồng thuận đều được phiên dịch đầy đủ.",
+  j5_h:"Chăm sóc sau điều trị", j5_p:"Hướng dẫn hậu phẫu và theo dõi từ xa cùng phòng khám sau khi bạn về nước.",
+  s_eyebrow:"Dịch vụ", s_h2:"Mọi thứ được sắp xếp cho bạn",
+  s1_h:"Kết nối phòng khám", s1_p:"Ghép nối với phòng khám đối tác dựa trên mục tiêu, tiền sử bệnh và đánh giá của bác sĩ.",
+  s2_h:"Chăm sóc đa ngôn ngữ", s2_p:"Hỗ trợ 8 ngôn ngữ xuyên suốt tư vấn, điều trị và chăm sóc sau điều trị.",
+  s3_h:"Sắp xếp chuyến đi", s3_p:"Đưa đón sân bay, đặt khách sạn gần phòng khám và quản lý lịch trình trong thời gian lưu trú.",
+  s4_h:"Phiên dịch y tế", s4_p:"Phiên dịch y tế chuyên nghiệp trong mọi buổi khám và thủ thuật.",
+  s5_h:"Báo giá minh bạch", s5_p:"Báo giá bằng văn bản từ phòng khám trước khi bạn khởi hành. Không phí ẩn, không cộng hoa hồng vào hóa đơn.",
+  s6_h:"Theo dõi sau khi về nước", s6_p:"Kênh liên lạc có hệ thống với phòng khám sau khi bạn trở về.",
+  n_eyebrow:"Mạng lưới toàn cầu", n_h2:"Phục vụ khách hàng khắp châu Á và hơn thế nữa",
+  n_sub:"Đội ngũ điều phối của chúng tôi hỗ trợ khách hàng từ Việt Nam, Nhật Bản, Trung Quốc, Mông Cổ, Thái Lan, UAE và Bắc Mỹ.",
+  c_eyebrow:"Tư vấn miễn phí", c_h2:"Cho chúng tôi biết mục tiêu. Hành trình để chúng tôi thiết kế.",
+  f_name:"Họ và tên", f_country:"Quốc gia / Thành phố", f_email:"Email", f_interest:"Lĩnh vực quan tâm", f_msg:"Nội dung (mục tiêu, thời gian, câu hỏi)",
+  fo1:"Tế bào gốc & Y học tái tạo", fo2:"Da liễu thẩm mỹ", fo3:"Tầm soát sức khỏe cao cấp", fo4:"Trường thọ & Wellness",
+  f_submit:"Yêu cầu tư vấn miễn phí",
+  ci_h:"Điều phối viên thật trả lời — không phải bot.",
+  ci_p:"Yêu cầu của bạn được gửi thẳng đến đội ngũ điều phối tại Seoul. Chúng tôi phản hồi trong 24 giờ với các bước tiếp theo, kèm câu hỏi từ đội ngũ y tế nếu cần.",
+  ci_loc:"Địa chỉ", ci_locv:"Tầng 6, 602 Yeongdong-daero, Gangnam-gu, Seoul, Hàn Quốc", ci_hours:"Giờ làm việc", ci_hoursv:"Thứ 2–6, 9:00–18:00 (KST)", ci_resp:"Phản hồi", ci_respv:"Trong vòng 24 giờ",
+  ft_about:"K-LONGEVITY là nền tảng du lịch y tế & trường thọ toàn cầu của IDEAFIRST — công ty phát triển phòng khám Hàn Quốc hợp tác trực tiếp với các phòng khám cao cấp tại Seoul từ năm 2014.",
+  ft_disclaimer:"Tuyên bố y tế: Mọi dịch vụ y tế đều do các cơ sở y tế độc lập được cấp phép tại Hàn Quốc cung cấp. K-LONGEVITY cung cấp dịch vụ điều phối, phiên dịch và hỗ trợ chuyến đi; không cung cấp chẩn đoán, kê đơn hay điều trị y khoa. Khả năng, phương pháp và kết quả điều trị do bác sĩ được cấp phép quyết định sau khi thăm khám và có thể khác nhau ở mỗi người. Trang web này tuân thủ Luật Y tế Hàn Quốc và không bảo đảm kết quả điều trị.",
+  ft_tag:"Engineered for Results — Thiết kế nên kết quả."
+},
+ar:{
+  nav_why:"لماذا K-Longevity", nav_programs:"البرامج", nav_journey:"رحلتك", nav_network:"الشبكة العالمية", nav_cta:"استشارة مجانية",
+  hero_eyebrow:"منصة كوريا للرعاية الطبية وطول العمر",
+  hero_h1:"صحتك وطول عمرك،<br><em>يُصمَّمان</em> في سول.",
+  hero_lead:"تربط K-LONGEVITY العملاء الدوليين بأفضل عيادات كوريا في الخلايا الجذعية والجلدية التجميلية والفحوصات الصحية الشاملة الراقية — مع منسّق مخصص واحد يتولى كل خطوة بلغتك.",
+  hero_cta1:"ابدأ رحلتك", hero_cta2:"استعرض البرامج",
+  stat1:"كانغنام · تشونغدام، كوريا", stat2:"سنوات من خبرة تطوير العيادات", stat3:"لغات مدعومة", stat4:"منسّق مخصص لكل عميل",
+  why_eyebrow:"لماذا K-Longevity", why_h2:"لسنا وسيطًا، بل رحلة طبية مُصمَّمة.",
+  why_sub:"أُنشئت K-LONGEVITY من قِبل IDEAFIRST، شركة كورية متخصصة في تنمية العيادات وتعمل مباشرة مع مدراء العيادات دون وسطاء. نصمم رحلتك كما نصمم العيادات: على أساس النتائج.",
+  p1_tag:"تواصل مباشر", p1_h:"عيادات شريكة تُدار مباشرة", p1_p:"نعمل داخل عياداتنا الشريكة كشركاء تشغيل ونمو. يتم توصيلك مباشرة بالفريق الطبي — مع شفافية كاملة في الأسعار وخطط العلاج.",
+  p2_tag:"منسّق واحد", p2_h:"جهة اتصال واحدة من البداية إلى النهاية", p2_p:"من أول استفسار حتى المتابعة بعد العلاج، يتولى منسّق واحد متعدد اللغات ملفك بالكامل. لا تبديل للمسؤولين ولا تكرار للشرح.",
+  p3_tag:"مصمم للنتائج", p3_h:"خطط مبنية على أهدافك، لا باقات جاهزة", p3_p:"تبدأ الاستشارة من أهدافك الصحية وتاريخك الطبي. تُصمَّم البرامج خصيصًا مع الفريق الطبي للعيادة، ولا تُباع كباقات موحّدة.",
+  more:"اعرف المزيد ←",
+  pr_eyebrow:"البرامج", pr_h2:"الركائز الأربع لمنصة K-Longevity",
+  pr_sub:"تُجرى جميع العلاجات في مؤسسات طبية كورية مرخّصة، ويُؤكَّد مدى ملاءمة البرنامج بعد التقييم الطبي.",
+  pr1_h:"الخلايا الجذعية والطب التجديدي", pr1_p:"برامج طب تجديدي قائمة على الاستشارة في عيادات كورية متخصصة، وفق اللوائح الطبية الكورية.",
+  pr2_h:"الجلدية التجميلية", pr2_p:"علاجات بشرة راقية في عيادات كانغنام وتشونغدام — شد، توحيد لون، تحسين ملمس، وبروتوكولات مكافحة الشيخوخة.",
+  pr3_h:"الفحص الصحي الشامل الراقي", pr3_p:"برامج فحص طبي دقيق ومتكامل مع تقارير متعددة اللغات.",
+  pr4_h:"بروتوكولات طول العمر والعافية", pr4_p:"استشارات طول عمر بإشراف الأطباء تجمع بين التشخيص وخيارات العلاج الوريدي وتخطيط نمط الحياة.",
+  j_eyebrow:"رحلتك", j_h2:"خمس خطوات، منسّق واحد",
+  j1_h:"استشارة عبر الإنترنت", j1_p:"شاركنا أهدافك وتاريخك الطبي عبر استشارة مجانية. نرد خلال 24 ساعة بلغتك.",
+  j2_h:"تقييم طبي وخطة", j2_p:"يراجع الفريق الطبي للعيادة الشريكة حالتك، وتتلقى خطة مقترحة بأسعار شفافة قبل اتخاذ قرارك.",
+  j3_h:"الوصول وخدمة الكونسيرج", j3_p:"الاستقبال في المطار وترتيبات الفندق والترجمة — كلها جاهزة قبل هبوطك في سول.",
+  j4_h:"العلاج", j4_p:"يرافقك المنسّق في العيادة، مع ترجمة كاملة لكل استشارة وإجراءات الموافقة.",
+  j5_h:"الرعاية والمتابعة", j5_p:"إرشادات ما بعد العلاج ومتابعة عن بُعد مع العيادة بعد عودتك إلى وطنك.",
+  s_eyebrow:"الخدمات", s_h2:"كل شيء منسَّق من أجلك",
+  s1_h:"اختيار العيادة المناسبة", s1_p:"نطابقك مع العيادات الشريكة بناءً على أهدافك وتاريخك الطبي وتقييم الأطباء.",
+  s2_h:"رعاية متعددة اللغات", s2_p:"دعم بثماني لغات عبر الاستشارة والعلاج والرعاية اللاحقة.",
+  s3_h:"تنسيق السفر", s3_p:"نقل من المطار، وحجز فندق قرب العيادة، وإدارة جدولك أثناء الإقامة.",
+  s4_h:"الترجمة الطبية", s4_p:"ترجمة طبية احترافية في كل استشارة وإجراء.",
+  s5_h:"عروض أسعار شفافة", s5_p:"عروض أسعار خطية من العيادات قبل سفرك. لا رسوم خفية ولا عمولات تُضاف إلى فاتورتك.",
+  s6_h:"متابعة بعد العودة", s6_p:"قناة تواصل منظّمة مع العيادة بعد عودتك إلى وطنك.",
+  n_eyebrow:"الشبكة العالمية", n_h2:"نخدم العملاء في آسيا والشرق الأوسط والعالم",
+  n_sub:"يدعم فريق التنسيق لدينا العملاء من الإمارات ودول الخليج واليابان والصين ومنغوليا وفيتنام وتايلاند وأمريكا الشمالية.",
+  c_eyebrow:"استشارة مجانية", c_h2:"أخبرنا بهدفك، ونحن نصمم الرحلة.",
+  f_name:"الاسم الكامل", f_country:"الدولة / المدينة", f_email:"البريد الإلكتروني", f_interest:"مجال الاهتمام", f_msg:"رسالتك (الأهداف، التوقيت، الأسئلة)",
+  fo1:"الخلايا الجذعية والطب التجديدي", fo2:"الجلدية التجميلية", fo3:"الفحص الصحي الشامل", fo4:"طول العمر والعافية",
+  f_submit:"اطلب استشارة مجانية",
+  ci_h:"منسّق حقيقي يرد عليك — وليس روبوتًا.",
+  ci_p:"يصل استفسارك مباشرة إلى فريق التنسيق لدينا في سول. نرد خلال 24 ساعة بالخطوات التالية، ومعها أسئلة الفريق الطبي إن لزم.",
+  ci_loc:"العنوان", ci_locv:"الطابق السادس، 602 يونغدونغ-دايرو، كانغنام-غو، سول، كوريا", ci_hours:"ساعات العمل", ci_hoursv:"الاثنين–الجمعة 9:00–18:00 (بتوقيت كوريا)", ci_resp:"الرد", ci_respv:"خلال 24 ساعة",
+  ft_about:"K-LONGEVITY هي منصة السفر الطبي وطول العمر العالمية التابعة لـ IDEAFIRST، الشركة الكورية المتخصصة في تنمية العيادات والشريكة مباشرةً لأرقى عيادات سول منذ عام 2014.",
+  ft_disclaimer:"إخلاء مسؤولية طبي: تُقدَّم جميع الخدمات الطبية من مؤسسات طبية كورية مستقلة ومرخّصة. تقدم K-LONGEVITY خدمات التنسيق والترجمة ودعم السفر، ولا تقدم تشخيصًا أو وصفات أو علاجًا طبيًا. تُحدَّد أهلية العلاج وطرقه ونتائجه حصريًا من قِبل أطباء مرخّصين بعد الاستشارة الطبية، وقد تختلف النتائج من شخص لآخر. يلتزم هذا الموقع بقانون الخدمات الطبية في جمهورية كوريا ولا يضمن نتائج العلاج.",
+  ft_tag:"Engineered for Results — نُصمِّم النتائج."
+},
+th:{
+  nav_why:"ทำไมต้อง K-Longevity", nav_programs:"โปรแกรม", nav_journey:"ขั้นตอนการใช้บริการ", nav_network:"เครือข่ายทั่วโลก", nav_cta:"ปรึกษาฟรี",
+  hero_eyebrow:"แพลตฟอร์มการแพทย์และการมีอายุยืนแห่งเกาหลี",
+  hero_h1:"สุขภาพและอายุยืนของคุณ<br><em>ออกแบบ</em>ที่โซล",
+  hero_lead:"K-LONGEVITY เชื่อมโยงลูกค้าทั่วโลกกับคลินิกชั้นนำของเกาหลีด้านสเต็มเซลล์ ผิวหนังความงาม และการตรวจสุขภาพระดับพรีเมียม โดยมีผู้ประสานงานส่วนตัวหนึ่งคนดูแลทุกขั้นตอนในภาษาของคุณ",
+  hero_cta1:"เริ่มต้นการเดินทาง", hero_cta2:"ดูโปรแกรม",
+  stat1:"คังนัม · ชองดัม เกาหลีใต้", stat2:"ปีของประสบการณ์พัฒนาคลินิก", stat3:"ภาษาที่รองรับ", stat4:"ผู้ประสานงานส่วนตัวต่อลูกค้า",
+  why_eyebrow:"ทำไมต้อง K-Longevity", why_h2:"ไม่ใช่เอเจนซี่ แต่คือการเดินทางทางการแพทย์ที่ถูกออกแบบ",
+  why_sub:"K-LONGEVITY สร้างโดย IDEAFIRST บริษัทพัฒนาการเติบโตของคลินิกในเกาหลี ซึ่งทำงานร่วมกับผู้อำนวยการคลินิกโดยตรง ไม่ผ่านคนกลาง เราออกแบบการเดินทางของคุณเหมือนที่เราออกแบบคลินิก: โดยยึดผลลัพธ์เป็นหลัก",
+  p1_tag:"เชื่อมต่อโดยตรง", p1_h:"คลินิกพันธมิตรที่เราบริหารร่วมโดยตรง", p1_p:"เราทำงานอยู่ภายในคลินิกพันธมิตรในฐานะพาร์ทเนอร์ด้านการเติบโตและการดำเนินงาน คุณจะได้พบทีมแพทย์โดยตรง พร้อมความโปร่งใสเต็มที่ในเรื่องค่าใช้จ่ายและแผนการรักษา",
+  p2_tag:"ผู้ประสานงานคนเดียว", p2_h:"ผู้ดูแลคนเดียว ตั้งแต่ต้นจนจบ", p2_p:"ตั้งแต่การติดต่อครั้งแรกจนถึงการติดตามผลหลังการรักษา ผู้ประสานงานหลายภาษาหนึ่งคนจะดูแลเคสของคุณทั้งหมด ไม่มีการเปลี่ยนผู้ดูแล ไม่ต้องอธิบายซ้ำ",
+  p3_tag:"ออกแบบเพื่อผลลัพธ์", p3_h:"แผนที่สร้างจากเป้าหมายของคุณ ไม่ใช่แพ็กเกจสำเร็จรูป", p3_p:"การปรึกษาเริ่มจากเป้าหมายสุขภาพและประวัติการรักษาของคุณ โปรแกรมถูกออกแบบเฉพาะบุคคลร่วมกับทีมแพทย์ของคลินิก",
+  more:"ดูเพิ่มเติม →",
+  pr_eyebrow:"โปรแกรม", pr_h2:"สี่เสาหลักของแพลตฟอร์ม K-Longevity",
+  pr_sub:"การรักษาทั้งหมดดำเนินการโดยสถานพยาบาลที่ได้รับอนุญาตของเกาหลี และการเข้าร่วมโปรแกรมจะได้รับการยืนยันหลังการประเมินโดยแพทย์",
+  pr1_h:"สเต็มเซลล์และเวชศาสตร์ฟื้นฟู", pr1_p:"โปรแกรมเวชศาสตร์ฟื้นฟูบนพื้นฐานการปรึกษาแพทย์ ณ คลินิกเฉพาะทางที่ปฏิบัติตามกฎหมายการแพทย์ของเกาหลี",
+  pr2_h:"ผิวหนังความงาม", pr2_p:"ทรีตเมนต์ผิวระดับพรีเมียมที่คลินิกย่านคังนัมและชองดัม — ยกกระชับ ปรับสีผิว ฟื้นฟูผิว และโปรแกรมชะลอวัย",
+  pr3_h:"ตรวจสุขภาพระดับพรีเมียม", pr3_p:"โปรแกรมตรวจสุขภาพเชิงลึกแบบครบวงจร พร้อมรายงานหลายภาษา",
+  pr4_h:"โปรแกรมอายุยืนและเวลเนส", pr4_p:"การปรึกษาด้านอายุยืนภายใต้การดูแลของแพทย์ ผสานการตรวจวินิจฉัย ทางเลือกการให้สารอาหารทางหลอดเลือด และการวางแผนไลฟ์สไตล์",
+  j_eyebrow:"ขั้นตอนการใช้บริการ", j_h2:"ห้าขั้นตอน ผู้ประสานงานหนึ่งคน",
+  j1_h:"ปรึกษาออนไลน์", j1_p:"บอกเป้าหมายและประวัติสุขภาพของคุณผ่านการปรึกษาฟรี เราตอบกลับภายใน 24 ชั่วโมงในภาษาของคุณ",
+  j2_h:"แพทย์ประเมินและเสนอแผน", j2_p:"ทีมแพทย์ของคลินิกพันธมิตรพิจารณาเคสของคุณ คุณจะได้รับแผนพร้อมราคาที่โปร่งใสก่อนตัดสินใจ",
+  j3_h:"เดินทางถึงและบริการคอนเซียร์จ", j3_p:"รถรับจากสนามบิน โรงแรม และล่าม ถูกจัดเตรียมไว้ก่อนคุณถึงโซล",
+  j4_h:"การรักษา", j4_p:"ผู้ประสานงานไปคลินิกพร้อมคุณ ทุกการปรึกษาและขั้นตอนการยินยอมมีการแปลอย่างครบถ้วน",
+  j5_h:"ดูแลหลังการรักษา", j5_p:"คำแนะนำหลังการรักษาและการติดตามผลทางไกลร่วมกับคลินิกหลังคุณกลับประเทศ",
+  s_eyebrow:"บริการ", s_h2:"ทุกอย่างถูกจัดการให้คุณ",
+  s1_h:"จับคู่คลินิก", s1_p:"จับคู่คลินิกพันธมิตรที่เหมาะสมตามเป้าหมาย ประวัติสุขภาพ และการประเมินของแพทย์",
+  s2_h:"ดูแลหลายภาษา", s2_p:"รองรับ 8 ภาษาตลอดการปรึกษา การรักษา และการดูแลหลังการรักษา",
+  s3_h:"จัดการการเดินทาง", s3_p:"รับส่งสนามบิน จองโรงแรมใกล้คลินิก และจัดการตารางระหว่างพำนัก",
+  s4_h:"ล่ามทางการแพทย์", s4_p:"ล่ามการแพทย์มืออาชีพในทุกการปรึกษาและหัตถการ",
+  s5_h:"ใบเสนอราคาโปร่งใส", s5_p:"ใบเสนอราคาเป็นลายลักษณ์อักษรจากคลินิกก่อนเดินทาง ไม่มีค่าใช้จ่ายแอบแฝง ไม่บวกค่านายหน้าในบิลของคุณ",
+  s6_h:"ติดตามผลหลังกลับประเทศ", s6_p:"ช่องทางสื่อสารกับคลินิกอย่างเป็นระบบหลังคุณเดินทางกลับ",
+  n_eyebrow:"เครือข่ายทั่วโลก", n_h2:"ดูแลลูกค้าทั่วเอเชียและทั่วโลก",
+  n_sub:"ทีมประสานงานของเราดูแลลูกค้าจากไทย ญี่ปุ่น จีน มองโกเลีย เวียดนาม สหรัฐอาหรับเอมิเรตส์ และอเมริกาเหนือ",
+  c_eyebrow:"ปรึกษาฟรี", c_h2:"บอกเป้าหมายของคุณ แล้วให้เราออกแบบการเดินทาง",
+  f_name:"ชื่อ-นามสกุล", f_country:"ประเทศ / เมือง", f_email:"อีเมล", f_interest:"ด้านที่สนใจ", f_msg:"ข้อความ (เป้าหมาย ช่วงเวลา คำถาม)",
+  fo1:"สเต็มเซลล์และเวชศาสตร์ฟื้นฟู", fo2:"ผิวหนังความงาม", fo3:"ตรวจสุขภาพพรีเมียม", fo4:"อายุยืนและเวลเนส",
+  f_submit:"ขอรับคำปรึกษาฟรี",
+  ci_h:"ผู้ประสานงานตัวจริงตอบกลับ ไม่ใช่บอท",
+  ci_p:"ข้อความของคุณส่งตรงถึงทีมประสานงานที่โซล เราตอบกลับภายใน 24 ชั่วโมงพร้อมขั้นตอนถัดไป และคำถามจากทีมแพทย์หากจำเป็น",
+  ci_loc:"ที่ตั้ง", ci_locv:"ชั้น 6, 602 ยองดง-แดโร เขตคังนัม โซล เกาหลีใต้", ci_hours:"เวลาทำการ", ci_hoursv:"จันทร์–ศุกร์ 9:00–18:00 (เวลาเกาหลี)", ci_resp:"ตอบกลับ", ci_respv:"ภายใน 24 ชั่วโมง",
+  ft_about:"K-LONGEVITY คือแพลตฟอร์มท่องเที่ยวเชิงการแพทย์และการมีอายุยืนระดับโลกของ IDEAFIRST บริษัทพัฒนาการเติบโตของคลินิกในเกาหลีที่เป็นพันธมิตรโดยตรงกับคลินิกพรีเมียมในโซลตั้งแต่ปี 2014",
+  ft_disclaimer:"ประกาศทางการแพทย์: บริการทางการแพทย์ทั้งหมดให้บริการโดยสถานพยาบาลอิสระที่ได้รับอนุญาตของเกาหลี K-LONGEVITY ให้บริการประสานงาน ล่าม และสนับสนุนการเดินทาง ไม่ได้ให้การวินิจฉัย สั่งยา หรือรักษาทางการแพทย์ ความเหมาะสม วิธีการ และผลของการรักษาจะพิจารณาโดยแพทย์ผู้ได้รับอนุญาตหลังการตรวจ และผลลัพธ์อาจแตกต่างกันในแต่ละบุคคล เว็บไซต์นี้ปฏิบัติตามกฎหมายบริการทางการแพทย์แห่งสาธารณรัฐเกาหลี และไม่รับประกันผลการรักษา",
+  ft_tag:"Engineered for Results — ออกแบบผลลัพธ์"
+}
+};
+
+/* ═══ 저장소 유틸 (Claude.ai 미리보기 등 localStorage 불가 환경 대비 메모리 폴백) ═══ */
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]||null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){ delete mem[k]; } }
+};
+function getOverrides(){ try{ return JSON.parse(store.get('kl_overrides')||'{}'); }catch(e){ return {}; } }
+function getCfg(){ try{ return JSON.parse(store.get('kl_cfg')||'{}'); }catch(e){ return {}; } }
+function getDB(){ try{ return JSON.parse(store.get('kl_inquiries')||'[]'); }catch(e){ return []; } }
+function setDB(a){ store.set('kl_inquiries', JSON.stringify(a)); }
+
+function tr(lang){ // 기본값 + 관리자 수정 병합
+  const ov = getOverrides()[lang]||{};
+  return Object.assign({}, T[lang], ov);
+}
+function cfgEmail(){ return getCfg().email || DEFAULT_EMAIL; }
+
+/* ═══ 언어 적용 ═══ */
+function setLang(l){
+  if(!T[l]) l='en';
+  document.documentElement.lang = l;
+  document.documentElement.dir = RTL_LANGS.includes(l) ? 'rtl' : 'ltr';
+  document.getElementById('langsel').value = l;
+  const d = tr(l);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.dataset.i18n;
+    if(d[k]!==undefined) el.textContent = d[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k = el.dataset.i18nHtml;
+    if(d[k]!==undefined) el.innerHTML = d[k];
+  });
+  applyCfg();
+  store.set('kl_lang', l);
+}
+function applyCfg(){
+  const em = cfgEmail();
+  document.querySelectorAll('.cfg-email').forEach(el=>el.textContent=em);
+  document.querySelectorAll('.cfg-email-link').forEach(el=>el.href='mailto:'+em);
+}
+document.getElementById('langsel').addEventListener('change', e=>setLang(e.target.value));
+let initial = store.get('kl_lang') || (navigator.language||'ko').slice(0,2);
+setLang(T[initial]?initial:'en');
+
+/* ═══ 상담 폼 → DB 저장 + 메일 발송 ═══ */
+function submitForm(e){
+  e.preventDefault();
+  const l = document.documentElement.lang;
+  const rec = {
+    ts: new Date().toISOString(),
+    name: document.getElementById('f_name').value,
+    country: document.getElementById('f_country').value,
+    email: document.getElementById('f_email').value,
+    interest: document.getElementById('f_interest').value,
+    msg: document.getElementById('f_msg').value,
+    lang: l
+  };
+  const db = getDB(); db.unshift(rec); setDB(db);
+  const msgs = {en:'Thank you. Our coordinator will reply within 24 hours.', ko:'감사합니다. 전담 코디네이터가 24시간 이내에 답변드립니다.', ja:'ありがとうございます。専任担当者が24時間以内にご返信します。', zh:'感谢您的咨询。专属协调员将在24小时内回复您。', mn:'Баярлалаа. Манай зохицуулагч 24 цагийн дотор хариулна.', vi:'Cảm ơn bạn. Điều phối viên của chúng tôi sẽ phản hồi trong 24 giờ.', ar:'شكرًا لك. سيرد منسّقنا خلال 24 ساعة.', th:'ขอบคุณค่ะ ผู้ประสานงานจะตอบกลับภายใน 24 ชั่วโมง'};
+  const body = encodeURIComponent('Name: '+rec.name+'\nCountry: '+rec.country+'\nEmail: '+rec.email+'\nInterest: '+rec.interest+'\nLang: '+rec.lang+'\nMessage: '+rec.msg);
+  window.location.href = 'mailto:'+cfgEmail()+'?subject=K-LONGEVITY%20Consultation&body='+body;
+  alert(msgs[l]||msgs.en);
+  e.target.reset();
+  return false;
+}
+
+/* ═══════════ ADMIN ═══════════ */
+function admPass(){ return getCfg().pw || DEFAULT_PW; }
+function openAdmin(){
+  document.getElementById('admin').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(sessionStorage_get('kl_auth')==='1'){ showAdmBody(); } else { document.getElementById('loginBox').style.display='block'; document.getElementById('admBody').style.display='none'; }
+}
+function sessionStorage_get(k){ try{return sessionStorage.getItem(k);}catch(e){return mem['ss_'+k]||null;} }
+function sessionStorage_set(k,v){ try{sessionStorage.setItem(k,v);}catch(e){mem['ss_'+k]=v;} }
+function closeAdmin(){
+  document.getElementById('admin').classList.remove('open');
+  document.body.style.overflow='';
+  if(location.hash==='#admin') history.replaceState(null,'',location.pathname+location.search);
+  setLang(document.documentElement.lang); // 수정사항 즉시 반영
+}
+function admLogin(){
+  if(document.getElementById('admPw').value === admPass()){
+    sessionStorage_set('kl_auth','1'); showAdmBody();
+  } else alert('비밀번호가 올바르지 않습니다.');
+}
+function admLogout(){ sessionStorage_set('kl_auth','0'); closeAdmin(); }
+function showAdmBody(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('admBody').style.display='block';
+  renderDB(); renderEditor();
+  document.getElementById('cfgEmail').value = cfgEmail();
+}
+function admTab(i,btn){
+  document.querySelectorAll('.adm-tabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.adm-panel').forEach((p,j)=>p.classList.toggle('on', i===j));
+  if(i===0) renderDB();
+}
+if(location.hash==='#admin') openAdmin();
+window.addEventListener('hashchange',()=>{ if(location.hash==='#admin') openAdmin(); });
+
+/* ── Tab 0: DB ── */
+function esc(s){ return String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function renderDB(){
+  const db = getDB();
+  const now = new Date(); const today = now.toISOString().slice(0,10);
+  const week = new Date(now-7*864e5);
+  document.getElementById('dbTotal').textContent = db.length;
+  document.getElementById('dbToday').textContent = db.filter(r=>r.ts.slice(0,10)===today).length;
+  document.getElementById('dbWeek').textContent = db.filter(r=>new Date(r.ts)>=week).length;
+  const w = document.getElementById('dbTableWrap');
+  if(!db.length){ w.innerHTML = '<div class="db-empty">아직 문의가 없습니다. 상담 폼이 제출되면 이곳에 기록됩니다.<br><span style="font-size:12px">(브라우저 저장 방식 — 이 브라우저에서 제출된 문의만 표시. 전체 문의는 이메일 수신함 확인)</span></div>'; return; }
+  let h = '<div style="overflow-x:auto"><table class="db"><tr><th>일시</th><th>이름</th><th>국가/도시</th><th>이메일</th><th>관심분야</th><th>언어</th><th>내용</th><th></th></tr>';
+  db.forEach((r,i)=>{
+    h += '<tr><td style="white-space:nowrap">'+esc(r.ts.slice(0,16).replace('T',' '))+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.country)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.interest)+'</td><td>'+esc(r.lang)+'</td><td style="max-width:260px">'+esc(r.msg)+'</td><td class="del" onclick="delRec('+i+')">✕</td></tr>';
+  });
+  w.innerHTML = h+'</table></div>';
+}
+function delRec(i){ if(!confirm('이 문의를 삭제할까요?'))return; const db=getDB(); db.splice(i,1); setDB(db); renderDB(); }
+function clearDB(){ if(!confirm('모든 문의 기록을 삭제할까요? 되돌릴 수 없습니다.'))return; setDB([]); renderDB(); }
+function exportCSV(){
+  const db = getDB();
+  const rows = [['datetime','name','country','email','interest','lang','message']].concat(
+    db.map(r=>[r.ts,r.name,r.country,r.email,r.interest,r.lang,r.msg]));
+  const csv = '\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  dl(csv,'k-longevity_inquiries.csv','text/csv');
+}
+function dl(content,name,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ── Tab 1: Content editor ── */
+function renderEditor(){
+  const lang = document.getElementById('edLang').value;
+  const f = (document.getElementById('edFilter').value||'').toLowerCase();
+  const base = T[lang]; const ov = getOverrides()[lang]||{};
+  let h='';
+  Object.keys(base).forEach(k=>{
+    const val = ov[k]!==undefined?ov[k]:base[k];
+    if(f && !(k.toLowerCase().includes(f)||String(val).toLowerCase().includes(f))) return;
+    const mod = ov[k]!==undefined ? ' <em>· 수정됨</em>' : '';
+    const long = String(base[k]).length>70;
+    h += '<div class="kv"><label>'+k+mod+'</label>'+
+      (long?'<textarea data-key="'+k+'">'+esc(val)+'</textarea>':'<input type="text" data-key="'+k+'" value="'+esc(val)+'">')+'</div>';
+  });
+  document.getElementById('editor').innerHTML = h || '<p style="color:var(--stone);font-size:13px">검색 결과가 없습니다.</p>';
+}
+function saveEditor(){
+  const lang = document.getElementById('edLang').value;
+  const all = getOverrides(); const ov = {};
+  document.querySelectorAll('#editor [data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    if(el.value !== T[lang][k]) ov[k]=el.value;
+  });
+  // 필터로 숨겨진 기존 수정값 유지
+  const prev = all[lang]||{};
+  Object.keys(prev).forEach(k=>{ if(!document.querySelector('#editor [data-key="'+k+'"]') && ov[k]===undefined) ov[k]=prev[k]; });
+  all[lang]=ov; store.set('kl_overrides', JSON.stringify(all));
+  document.getElementById('saveMsg').textContent='저장됨 ('+new Date().toLocaleTimeString()+')';
+  renderEditor();
+}
+function resetLang(){
+  const lang = document.getElementById('edLang').value;
+  if(!confirm(lang+' 언어의 모든 수정을 기본값으로 되돌릴까요?'))return;
+  const all=getOverrides(); delete all[lang]; store.set('kl_overrides', JSON.stringify(all)); renderEditor();
+}
+
+/* ── Tab 2: Config ── */
+function saveCfg(){
+  const c = getCfg(); c.email = document.getElementById('cfgEmail').value.trim() || DEFAULT_EMAIL;
+  store.set('kl_cfg', JSON.stringify(c)); applyCfg();
+  document.getElementById('cfgMsg').textContent='저장됨';
+}
+function changePw(){
+  const p = document.getElementById('newPw').value;
+  if(p.length<4){ alert('비밀번호가 너무 짧습니다.'); return; }
+  const c = getCfg(); c.pw = p; store.set('kl_cfg', JSON.stringify(c));
+  document.getElementById('newPw').value=''; alert('비밀번호가 변경되었습니다. (이 브라우저 기준)');
+}
+
+/* ── Tab 3: Backup ── */
+function exportJSON(){
+  dl(JSON.stringify({overrides:getOverrides(), cfg:getCfg(), exported:new Date().toISOString()},null,2),'k-longevity_settings.json','application/json');
+}
+function importJSON(){
+  const f = document.getElementById('impFile').files[0];
+  if(!f){ alert('JSON 파일을 선택하세요.'); return; }
+  const r = new FileReader();
+  r.onload = ()=>{ try{
+    const d = JSON.parse(r.result);
+    if(d.overrides) store.set('kl_overrides', JSON.stringify(d.overrides));
+    if(d.cfg) store.set('kl_cfg', JSON.stringify(d.cfg));
+    alert('가져오기 완료.'); renderEditor(); applyCfg();
+  }catch(e){ alert('파일 형식이 올바르지 않습니다.'); } };
+  r.readAsText(f);
+}
+</script>
+</body>
+</html>

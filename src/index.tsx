@@ -1,12 +1,14 @@
 import { Hono } from 'hono'
-import { renderer } from './renderer'
+
+// Import the HTML file as a raw string at build time
+// @ts-ignore
+import indexHtml from '../public/index.html?raw'
 
 const app = new Hono()
 
-app.use(renderer)
-
-app.get('/', (c) => {
-  return c.render(<h1>Hello!</h1>)
+// Serve K-LONGEVITY platform for all routes
+app.get('/*', (c) => {
+  return c.html(indexHtml)
 })
 
 export default app
