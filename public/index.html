@@ -211,6 +211,35 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
 .stat-mini b{display:block;font-size:26px;font-weight:700;color:var(--clay)}
 .stat-mini span{font-size:12px;color:var(--stone)}
 @media(max-width:640px){.stat-mini{grid-template-columns:1fr}}
+
+/* ── Reddit News Section ── */
+.reddit-news-sec{background:var(--ivory);padding:88px 0 72px}
+.reddit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media(max-width:900px){.reddit-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.reddit-grid{grid-template-columns:1fr}}
+
+.reddit-card{background:#fff;border:1px solid #E4DDCE;border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s,transform .2s;cursor:pointer;text-decoration:none;color:inherit}
+.reddit-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.10);transform:translateY(-3px)}
+.reddit-card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reddit-subreddit{font-size:11px;font-weight:600;color:var(--pine);background:rgba(44,95,71,.08);padding:3px 9px;border-radius:20px;letter-spacing:.3px}
+.reddit-time{font-size:11px;color:var(--stone)}
+.reddit-card-title{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.reddit-card-excerpt{font-size:12.5px;color:var(--stone);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reddit-card-footer{display:flex;align-items:center;gap:12px;margin-top:4px;padding-top:10px;border-top:1px solid #F0EBE1}
+.reddit-votes{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--stone)}
+.reddit-votes svg{color:#FF4500}
+.reddit-comments{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--stone)}
+.reddit-author{font-size:11px;color:var(--stone);margin-left:auto}
+
+.reddit-skeleton{background:linear-gradient(90deg,#f0ebe1 25%,#e8e1d5 50%,#f0ebe1 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:14px;height:170px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.reddit-meta{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:13px;color:var(--stone);flex-wrap:wrap}
+.reddit-refresh-btn{cursor:pointer;color:var(--pine);font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:opacity .2s}
+.reddit-refresh-btn:hover{opacity:.7}
+.reddit-updated{font-size:12px;color:#aaa;margin-left:auto}
+.reddit-empty{grid-column:1/-1;text-align:center;padding:48px 0;color:var(--stone);font-size:15px}
+.reddit-error{grid-column:1/-1;text-align:center;padding:40px 0;color:#c0392b;font-size:14px}
 </style>
 </head>
 <body>
@@ -226,6 +255,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
       <a href="#programs" data-i18n="nav_programs"></a>
       <a href="#journey" data-i18n="nav_journey"></a>
       <a href="#network" data-i18n="nav_network"></a>
+      <a href="#news" data-i18n="nav_news"></a>
     </nav>
     <div class="nav-right">
       <select class="langsel" id="langsel" aria-label="Language">
@@ -360,6 +390,35 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
   </div>
 </section>
 
+<!-- ══════════ REDDIT NEWS SECTION ══════════ -->
+<section class="reddit-news-sec" id="news">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="news_eyebrow"></div>
+    <h2 data-i18n="news_h2"></h2>
+    <p class="sec-sub" data-i18n="news_sub"></p>
+    <div class="reddit-grid" id="reddit-grid">
+      <!-- 로딩 스켈레톤 -->
+      <div class="reddit-skeleton"></div>
+      <div class="reddit-skeleton"></div>
+      <div class="reddit-skeleton"></div>
+      <div class="reddit-skeleton"></div>
+      <div class="reddit-skeleton"></div>
+      <div class="reddit-skeleton"></div>
+    </div>
+    <div class="reddit-meta">
+      <span class="reddit-logo">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:5px">
+          <circle cx="10" cy="10" r="10" fill="#FF4500"/>
+          <path d="M16.67 10a1.46 1.46 0 0 0-2.47-1 7.12 7.12 0 0 0-3.85-1.23l.65-3.08 2.13.45a1 1 0 1 0 1.07-1 1 1 0 0 0-.96.68l-2.38-.5a.17.17 0 0 0-.2.13l-.73 3.44a7.14 7.14 0 0 0-3.89 1.23 1.46 1.46 0 1 0-1.61 2.39 2.9 2.9 0 0 0 0 .4c0 2 2.34 3.63 5.22 3.63s5.22-1.63 5.22-3.63a2.9 2.9 0 0 0 0-.4 1.46 1.46 0 0 0 .7-1.51zm-9.34 1.21a1 1 0 1 1 1 1 1 1 0 0 1-1-1zm5.56 2.6a3.47 3.47 0 0 1-3.89 0 .22.22 0 0 1 .25-.36 3 3 0 0 0 3.39 0 .22.22 0 0 1 .25.36zm-.17-1.6a1 1 0 1 1 1-1 1 1 0 0 1-1 1z" fill="white"/>
+        </svg>
+      </span>
+      <span data-i18n="news_source"></span>
+      <span class="reddit-refresh-btn" onclick="loadRedditNews()" data-i18n="news_refresh"></span>
+      <span class="reddit-updated" id="reddit-updated"></span>
+    </div>
+  </div>
+</section>
+
 <section class="consult" id="consult">
   <div class="wrap">
     <div class="sec-eyebrow" data-i18n="c_eyebrow"></div>
@@ -413,6 +472,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
       <div>
         <h5>Global</h5>
         <a href="#network" data-i18n="nav_network"></a>
+        <a href="#news" data-i18n="nav_news"></a>
         <a href="#consult" data-i18n="nav_cta"></a>
       </div>
       <div>
@@ -578,6 +638,7 @@ en:{
   s6_h:"Post-Return Follow-up", s6_p:"Structured communication channel with your clinic after returning home.",
   n_eyebrow:"Global Network", n_h2:"Serving patients across Asia and beyond",
   n_sub:"Our coordination team supports patients from Japan, China, Mongolia, Vietnam, Thailand, the UAE, and North America.",
+  nav_news:"Patient News", news_eyebrow:"Live from Reddit", news_h2:"International patients visiting Korea — real stories", news_sub:"Latest discussions from global patients about Korea medical travel, shared on Reddit in real time.", news_source:"Sourced from Reddit communities", news_refresh:"Refresh", news_loading:"Loading news...", news_empty:"No posts found. Try refreshing.", news_error:"Failed to load. Please try again.",
   c_eyebrow:"Free Consultation", c_h2:"Tell us your goal. We'll design the journey.",
   f_name:"Full Name", f_country:"Country / City", f_email:"Email", f_interest:"Area of Interest", f_msg:"Your message (goals, timing, questions)",
   fo1:"Stem Cell & Regenerative Care", fo2:"Aesthetic Dermatology", fo3:"Executive Health Screening", fo4:"Longevity & Wellness",
@@ -623,6 +684,7 @@ ko:{
   s6_h:"귀국 후 팔로업", s6_p:"귀국 후에도 병원과의 소통 채널을 체계적으로 유지합니다.",
   n_eyebrow:"글로벌 네트워크", n_h2:"아시아를 넘어 전 세계 환자와 함께합니다",
   n_sub:"일본, 중국, 몽골, 베트남, 태국, UAE, 북미 환자를 위한 전담 코디네이션 팀이 운영됩니다.",
+  nav_news:"환자 소식", news_eyebrow:"Reddit 실시간", news_h2:"매일 한국을 찾는 해외 환자들의 이야기", news_sub:"한국 의료관광에 관심 있는 전 세계 환자들이 Reddit에 공유하는 최신 경험담과 소식을 실시간으로 전합니다.", news_source:"Reddit 커뮤니티에서 수집", news_refresh:"새로고침", news_loading:"뉴스를 불러오는 중...", news_empty:"게시물이 없습니다. 새로고침을 시도해 보세요.", news_error:"불러오기 실패. 다시 시도해 주세요.",
   c_eyebrow:"무료 상담", c_h2:"목표를 알려주세요. 여정은 저희가 설계합니다.",
   f_name:"성함", f_country:"국가 / 도시", f_email:"이메일", f_interest:"관심 분야", f_msg:"문의 내용 (목표, 일정, 궁금한 점)",
   fo1:"줄기세포·재생의료", fo2:"피부미용·에스테틱", fo3:"프리미엄 건강검진", fo4:"롱제비티·웰니스",
@@ -668,6 +730,7 @@ ja:{
   s6_h:"帰国後フォロー", s6_p:"帰国後もクリニックとの連絡チャネルを体系的に維持します。",
   n_eyebrow:"グローバルネットワーク", n_h2:"アジアから世界へ",
   n_sub:"日本、中国、モンゴル、ベトナム、タイ、UAE、北米の患者様のための専任チームが対応します。",
+  nav_news:"患者ニュース", news_eyebrow:"Redditリアルタイム", news_h2:"毎日韓国を訪れる海外患者の声", news_sub:"韓国医療ツーリズムに関心を持つ世界中の患者がRedditにリアルタイムでシェアする体験談や最新情報をお届けします。", news_source:"Redditコミュニティより収集", news_refresh:"更新", news_loading:"読み込み中...", news_empty:"投稿が見つかりません。更新をお試しください。", news_error:"読み込みに失敗しました。再試行してください。",
   c_eyebrow:"無料相談", c_h2:"目標をお聞かせください。旅は私たちが設計します。",
   f_name:"お名前", f_country:"国 / 都市", f_email:"メールアドレス", f_interest:"ご関心の分野", f_msg:"ご相談内容（目標・時期・ご質問）",
   fo1:"幹細胞・再生医療", fo2:"美容皮膚科", fo3:"プレミアム健診", fo4:"ロンジェビティ・ウェルネス",
@@ -713,6 +776,7 @@ zh:{
   s6_h:"回国后随访", s6_p:"回国后与诊所保持系统化的沟通渠道。",
   n_eyebrow:"全球网络", n_h2:"服务亚洲及全球客户",
   n_sub:"我们的协调团队服务来自日本、中国、蒙古、越南、泰国、阿联酋及北美的客户。",
+  nav_news:"患者动态", news_eyebrow:"Reddit实时", news_h2:"每天赴韩就医的海外患者真实故事", news_sub:"全球患者在Reddit上实时分享的韩国医疗旅游体验与最新资讯。", news_source:"来自Reddit社区", news_refresh:"刷新", news_loading:"加载中...", news_empty:"未找到帖子，请尝试刷新。", news_error:"加载失败，请重试。",
   c_eyebrow:"免费咨询", c_h2:"告诉我们您的目标，旅程由我们设计。",
   f_name:"姓名", f_country:"国家 / 城市", f_email:"电子邮箱", f_interest:"关注领域", f_msg:"咨询内容（目标、时间、疑问）",
   fo1:"干细胞与再生医疗", fo2:"皮肤美容", fo3:"高端体检", fo4:"长寿健康管理",
@@ -758,6 +822,7 @@ mn:{
   s6_h:"Буцсаны дараах хяналт", s6_p:"Эх орондоо буцсаны дараа ч эмнэлэгтэй тогтмол холбоотой байх суваг ажиллана.",
   n_eyebrow:"Олон улсын сүлжээ", n_h2:"Ази болон дэлхийн үйлчлүүлэгчдэд",
   n_sub:"Манай баг Монгол, Япон, Хятад, Вьетнам, Тайланд, АНЭУ, Хойд Америкийн үйлчлүүлэгчдэд үйлчилдэг.",
+  nav_news:"Өвчтөний мэдээ", news_eyebrow:"Reddit шууд", news_h2:"Өдөр бүр Солонгост ирдэг гадаадын өвчтөдийн түүхүүд", news_sub:"Дэлхий даяар Солонгосын эмнэлгийн аялалд сонирхолтой өвчтөд Reddit дээр бодит туршлагаа хуваалцдаг.", news_source:"Reddit хамтлагуудаас", news_refresh:"Шинэчлэх", news_loading:"Уншиж байна...", news_empty:"Нийтлэл олдсонгүй. Шинэчлэх.", news_error:"Уншиж чадсангүй. Дахин оролдоно уу.",
   c_eyebrow:"Үнэгүй зөвлөгөө", c_h2:"Зорилгоо хэлээрэй. Аяллыг бид төлөвлөнө.",
   f_name:"Овог нэр", f_country:"Улс / Хот", f_email:"И-мэйл", f_interest:"Сонирхож буй чиглэл", f_msg:"Мессеж (зорилго, хугацаа, асуулт)",
   fo1:"Үүдэл эс, нөхөн сэргээх эмчилгээ", fo2:"Арьс гоо сайхан", fo3:"Эрүүл мэндийн үзлэг", fo4:"Урт наслалт, сайн сайхан",
@@ -803,6 +868,7 @@ vi:{
   s6_h:"Theo dõi sau khi về nước", s6_p:"Kênh liên lạc có hệ thống với phòng khám sau khi bạn trở về.",
   n_eyebrow:"Mạng lưới toàn cầu", n_h2:"Phục vụ khách hàng khắp châu Á và hơn thế nữa",
   n_sub:"Đội ngũ điều phối của chúng tôi hỗ trợ khách hàng từ Việt Nam, Nhật Bản, Trung Quốc, Mông Cổ, Thái Lan, UAE và Bắc Mỹ.",
+  nav_news:"Tin bệnh nhân", news_eyebrow:"Reddit trực tiếp", news_h2:"Câu chuyện bệnh nhân quốc tế đến Hàn Quốc mỗi ngày", news_sub:"Kinh nghiệm và tin tức mới nhất từ bệnh nhân khắp thế giới chia sẻ trên Reddit về du lịch y tế Hàn Quốc.", news_source:"Từ cộng đồng Reddit", news_refresh:"Làm mới", news_loading:"Đang tải...", news_empty:"Không tìm thấy bài đăng. Thử làm mới.", news_error:"Tải thất bại. Vui lòng thử lại.",
   c_eyebrow:"Tư vấn miễn phí", c_h2:"Cho chúng tôi biết mục tiêu. Hành trình để chúng tôi thiết kế.",
   f_name:"Họ và tên", f_country:"Quốc gia / Thành phố", f_email:"Email", f_interest:"Lĩnh vực quan tâm", f_msg:"Nội dung (mục tiêu, thời gian, câu hỏi)",
   fo1:"Tế bào gốc & Y học tái tạo", fo2:"Da liễu thẩm mỹ", fo3:"Tầm soát sức khỏe cao cấp", fo4:"Trường thọ & Wellness",
@@ -848,6 +914,7 @@ ar:{
   s6_h:"متابعة بعد العودة", s6_p:"قناة تواصل منظّمة مع العيادة بعد عودتك إلى وطنك.",
   n_eyebrow:"الشبكة العالمية", n_h2:"نخدم العملاء في آسيا والشرق الأوسط والعالم",
   n_sub:"يدعم فريق التنسيق لدينا العملاء من الإمارات ودول الخليج واليابان والصين ومنغوليا وفيتنام وتايلاند وأمريكا الشمالية.",
+  nav_news:"أخبار المرضى", news_eyebrow:"مباشر من Reddit", news_h2:"قصص المرضى الدوليين الزائرين لكوريا يومياً", news_sub:"أحدث التجارب والأخبار التي يشاركها المرضى حول العالم على Reddit حول السياحة الطبية في كوريا.", news_source:"من مجتمعات Reddit", news_refresh:"تحديث", news_loading:"جارٍ التحميل...", news_empty:"لا توجد منشورات. حاول التحديث.", news_error:"فشل التحميل. يرجى المحاولة مرة أخرى.",
   c_eyebrow:"استشارة مجانية", c_h2:"أخبرنا بهدفك، ونحن نصمم الرحلة.",
   f_name:"الاسم الكامل", f_country:"الدولة / المدينة", f_email:"البريد الإلكتروني", f_interest:"مجال الاهتمام", f_msg:"رسالتك (الأهداف، التوقيت، الأسئلة)",
   fo1:"الخلايا الجذعية والطب التجديدي", fo2:"الجلدية التجميلية", fo3:"الفحص الصحي الشامل", fo4:"طول العمر والعافية",
@@ -893,6 +960,7 @@ th:{
   s6_h:"ติดตามผลหลังกลับประเทศ", s6_p:"ช่องทางสื่อสารกับคลินิกอย่างเป็นระบบหลังคุณเดินทางกลับ",
   n_eyebrow:"เครือข่ายทั่วโลก", n_h2:"ดูแลลูกค้าทั่วเอเชียและทั่วโลก",
   n_sub:"ทีมประสานงานของเราดูแลลูกค้าจากไทย ญี่ปุ่น จีน มองโกเลีย เวียดนาม สหรัฐอาหรับเอมิเรตส์ และอเมริกาเหนือ",
+  nav_news:"ข่าวผู้ป่วย", news_eyebrow:"Reddit สดๆ", news_h2:"เรื่องราวผู้ป่วยต่างชาติที่มาเกาหลีทุกวัน", news_sub:"ประสบการณ์และข่าวล่าสุดจากผู้ป่วยทั่วโลกที่แชร์บน Reddit เกี่ยวกับการท่องเที่ยวเชิงการแพทย์ในเกาหลี", news_source:"รวบรวมจากชุมชน Reddit", news_refresh:"รีเฟรช", news_loading:"กำลังโหลด...", news_empty:"ไม่พบโพสต์ ลองรีเฟรชดู", news_error:"โหลดไม่สำเร็จ กรุณาลองใหม่",
   c_eyebrow:"ปรึกษาฟรี", c_h2:"บอกเป้าหมายของคุณ แล้วให้เราออกแบบการเดินทาง",
   f_name:"ชื่อ-นามสกุล", f_country:"ประเทศ / เมือง", f_email:"อีเมล", f_interest:"ด้านที่สนใจ", f_msg:"ข้อความ (เป้าหมาย ช่วงเวลา คำถาม)",
   fo1:"สเต็มเซลล์และเวชศาสตร์ฟื้นฟู", fo2:"ผิวหนังความงาม", fo3:"ตรวจสุขภาพพรีเมียม", fo4:"อายุยืนและเวลเนส",
@@ -1106,6 +1174,110 @@ function importJSON(){
   }catch(e){ alert('파일 형식이 올바르지 않습니다.'); } };
   r.readAsText(f);
 }
+</script>
+
+<!-- ══════════ REDDIT NEWS SCRIPT ══════════ -->
+<script>
+(function() {
+  // 시간 포맷 (언어별)
+  function timeAgo(utc) {
+    const diff = Math.floor(Date.now() / 1000) - utc;
+    if (diff < 60) return diff + 's ago';
+    if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+    return Math.floor(diff/86400) + 'd ago';
+  }
+
+  function formatVotes(n) {
+    if (n >= 1000) return (n/1000).toFixed(1) + 'k';
+    return String(n);
+  }
+
+  function sanitize(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function renderCards(posts) {
+    const grid = document.getElementById('reddit-grid');
+    if (!grid) return;
+    if (!posts || posts.length === 0) {
+      const lang = (typeof curLang !== 'undefined') ? curLang : 'en';
+      const t = (typeof T !== 'undefined' && T[lang]) ? T[lang] : {};
+      grid.innerHTML = '<div class="reddit-empty">' + (t.news_empty || 'No posts found.') + '</div>';
+      return;
+    }
+    grid.innerHTML = posts.map(p => {
+      const sub = sanitize(p.subreddit);
+      const title = sanitize(p.title);
+      const excerpt = p.selftext ? sanitize(p.selftext.slice(0, 120)) + '...' : '';
+      const t = timeAgo(p.created_utc);
+      const votes = formatVotes(p.score);
+      return `<a class="reddit-card" href="${p.permalink}" target="_blank" rel="noopener noreferrer">
+        <div class="reddit-card-meta">
+          <span class="reddit-subreddit">r/${sub}</span>
+          <span class="reddit-time">${t}</span>
+        </div>
+        <div class="reddit-card-title">${title}</div>
+        ${excerpt ? '<div class="reddit-card-excerpt">' + excerpt + '</div>' : ''}
+        <div class="reddit-card-footer">
+          <span class="reddit-votes">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#FF4500"><path d="M12 4l8 8H4z"/></svg>
+            ${votes}
+          </span>
+          <span class="reddit-comments">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            ${p.num_comments}
+          </span>
+          <span class="reddit-author">u/${sanitize(p.author)}</span>
+        </div>
+      </a>`;
+    }).join('');
+  }
+
+  window.loadRedditNews = async function() {
+    const grid = document.getElementById('reddit-grid');
+    const updEl = document.getElementById('reddit-updated');
+    if (!grid) return;
+
+    // 스켈레톤 표시
+    grid.innerHTML = Array(6).fill('<div class="reddit-skeleton"></div>').join('');
+
+    try {
+      const res = await fetch('/api/reddit-news');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      renderCards(data.posts);
+      if (updEl) {
+        const now = new Date();
+        updEl.textContent = 'Updated ' + now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+      }
+    } catch(e) {
+      const lang = (typeof curLang !== 'undefined') ? curLang : 'en';
+      const t = (typeof T !== 'undefined' && T[lang]) ? T[lang] : {};
+      if (grid) grid.innerHTML = '<div class="reddit-error">' + (t.news_error || 'Failed to load.') + '<br><small>' + e.message + '</small></div>';
+    }
+  };
+
+  // 페이지 로드 시 자동 실행
+  // IntersectionObserver로 #news 섹션이 뷰포트에 들어올 때 로드
+  const newsSection = document.getElementById('news');
+  if (newsSection && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          loadRedditNews();
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+    obs.observe(newsSection);
+  } else {
+    // fallback: 2초 후 로드
+    setTimeout(loadRedditNews, 2000);
+  }
+})();
 </script>
 </body>
 </html>
