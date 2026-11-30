@@ -3,6 +3,8 @@ import { cors } from 'hono/cors'
 
 // @ts-ignore
 import indexHtml from '../public/index.html?raw'
+import { publishedArticles } from './content'
+import { articlePage, listPage, notFoundPage, homeBlock, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
@@ -130,9 +132,37 @@ app.get('/naverfc7fc983d5795dbe9fac3db667e4de87.html', (c) => {
   })
 })
 
-// 메인 HTML 서빙
-app.get('/*', (c) => {
-  return c.html(indexHtml)
+const CACHE = 'public, max-age=300, s-maxage=600'
+
+// ── SEO / GEO ──
+app.get('/robots.txt', (c) => c.body(robotsTxt, 200, { 'Content-Type': 'text/plain; charset=UTF-8', 'Cache-Control': CACHE }))
+
+app.get('/sitemap.xml', (c) =>
+  c.body(sitemapXml(publishedArticles(), '2026-11-30'), 200, { 'Content-Type': 'application/xml; charset=UTF-8', 'Cache-Control': CACHE }),
+)
+
+app.get('/feed.xml', (c) =>
+  c.body(rssXml(publishedArticles()), 200, { 'Content-Type': 'application/rss+xml; charset=UTF-8', 'Cache-Control': CACHE }),
+)
+
+app.get('/llms.txt', (c) => c.body(llmsTxt(publishedArticles()), 200, { 'Content-Type': 'text/plain; charset=UTF-8', 'Cache-Control': CACHE }))
+
+app.get('/articles', (c) => c.html(listPage(publishedArticles()), 200, { 'Cache-Control': CACHE }))
+
+app.get('/articles/:slug', (c) => {
+  const list = publishedArticles()
+  const a = list.find((x) => x.slug === c.req.param('slug'))
+  if (!a) return c.html(notFoundPage(), 404)
+  const others = list.filter((x) => x.slug !== a.slug).slice(0, 3)
+  return c.html(articlePage(a, others), 200, { 'Cache-Control': CACHE })
 })
+
+// 메인 HTML 서빙 (최신 글 블록을 서버에서 삽입)
+const home = (c: any) => c.html(indexHtml.replace('<!--LATEST_ARTICLES-->', homeBlock(publishedArticles())), 200, { 'Cache-Control': 'public, max-age=120' })
+app.get('/', home)
+app.get('/index.html', home)
+
+// 알 수 없는 경로는 404 (soft-404 방지)
+app.all('*', (c) => c.html(notFoundPage(), 404))
 
 export default app

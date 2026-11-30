@@ -33,6 +33,14 @@
 - **연 1회 갱신**: `public/index.html`의 `DATA` 객체(스크립트 상단)와 출처 링크를 수정 후 재배포
 - 출처: 보건복지부 보도자료(2026-04-24), KHIDI 외국인환자 통계 보고서
 
+## 아티클 (SEO/GEO)
+- 위치: `src/content/*.ts` (글 1편 = 파일 1개), 등록: `src/content/index.ts`의 `ALL_ARTICLES`
+- `date`가 미래(KST 기준)이면 해당 날짜가 되기 전까지 `/articles`, 사이트맵, RSS, 홈에 노출되지 않음 (예약 공개)
+- 서버 렌더링 HTML + JSON-LD(Article/FAQPage/BreadcrumbList), 핵심요약(Key takeaways), FAQ, 출처 목록
+- 경로: `/articles`, `/articles/:slug`, `/sitemap.xml`, `/feed.xml`, `/robots.txt`(AI 크롤러 허용), `/llms.txt`
+- 알 수 없는 경로는 404 반환
+- 새 글 추가 → 빌드 → `gsk hosted deploy` (크론 미지원이므로 글은 배포로 추가, 공개 시점만 날짜로 제어)
+
 ## URL 구조
 | 경로 | 설명 |
 |------|------|

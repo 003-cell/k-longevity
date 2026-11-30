@@ -1,0 +1,18 @@
+import type { Article } from '../types'
+import { visa } from './visa'
+import { vat } from './vat'
+import { regen } from './regen'
+import { kahf } from './kahf'
+
+// 새 아티클은 여기에 추가하세요. date가 미래이면 해당 날짜(KST)가 되기 전까지 노출되지 않습니다.
+export const ALL_ARTICLES: Article[] = [visa, vat, regen, kahf]
+
+// 한국시간(KST) 기준 오늘 날짜 YYYY-MM-DD
+export const todayKST = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
+
+export const publishedArticles = (): Article[] => {
+  const today = todayKST()
+  return ALL_ARTICLES.filter((a) => a.date <= today).sort((a, b) =>
+    a.date === b.date ? a.slug.localeCompare(b.slug) : b.date.localeCompare(a.date),
+  )
+}
