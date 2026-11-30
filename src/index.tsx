@@ -134,6 +134,13 @@ app.get('/api/reddit-news', async (c) => {
   })
 })
 
+// 네이버 서치어드바이저 사이트 소유 확인 파일
+app.get('/naverfc7fc983d5795dbe9fac3db667e4de87.html', (c) => {
+  return c.text('naver-site-verification: naverfc7fc983d5795dbe9fac3db667e4de87.html', 200, {
+    'Content-Type': 'text/html; charset=UTF-8',
+  })
+})
+
 // 메인 HTML 서빙
 app.get('/*', (c) => {
   return c.html(indexHtml)
