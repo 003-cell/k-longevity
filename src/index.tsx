@@ -110,20 +110,9 @@ app.get('/api/reddit-news', async (c) => {
   unique.sort((a, b) => b.created_utc - a.created_utc)
   const top = unique.slice(0, 12)
 
-  // 실제 데이터가 없으면 fallback 샘플 반환 (개발/차단 환경용)
+  // 실제 데이터를 가져오지 못하면 가짜 데이터를 만들지 않고 빈 결과를 반환한다
   if (top.length === 0) {
-    const now = Math.floor(Date.now() / 1000)
-    const fallback: RedditPost[] = [
-      { id: 'f1', title: 'Just got back from Seoul — stem cell therapy experience at a Gangnam clinic', subreddit: 'koreatravel', score: 234, num_comments: 47, created_utc: now - 3600, selftext: 'Had an amazing experience with the medical team. The coordinator spoke perfect English and arranged everything from airport pickup to clinic visits.', permalink: 'https://www.reddit.com/r/koreatravel', thumbnail: '', author: 'traveler_uk', url: 'https://reddit.com' },
-      { id: 'f2', title: 'Korea medical tourism — executive health screening review (2025)', subreddit: 'medicaltravel', score: 189, num_comments: 32, created_utc: now - 7200, selftext: 'Booked a full-body checkup at a Seoul clinic. Results were detailed and the English report was ready same day.', permalink: 'https://www.reddit.com/r/medicaltravel', thumbnail: '', author: 'healthtraveler_jp', url: 'https://reddit.com' },
-      { id: 'f3', title: 'Planning my first trip to Korea for aesthetic dermatology — tips?', subreddit: 'PlasticSurgery', score: 156, num_comments: 28, created_utc: now - 10800, selftext: 'Looking to visit Seoul for skin treatments. Any clinic recommendations in Cheongdam or Gangnam area?', permalink: 'https://www.reddit.com/r/PlasticSurgery', thumbnail: '', author: 'skintraveler_sg', url: 'https://reddit.com' },
-      { id: 'f4', title: 'Mongolia to Seoul for medical visit — whole journey documented', subreddit: 'korea', score: 312, num_comments: 61, created_utc: now - 14400, selftext: 'Flew from Ulaanbaatar specifically for longevity treatment. The Korean medical system exceeded all expectations.', permalink: 'https://www.reddit.com/r/korea', thumbnail: '', author: 'mn_patient_2025', url: 'https://reddit.com' },
-      { id: 'f5', title: 'UAE patient experience: Korean stem cell regenerative therapy review', subreddit: 'medicaltravel', score: 278, num_comments: 54, created_utc: now - 18000, selftext: 'Came to Korea from Dubai for regenerative medicine. Outstanding coordination and aftercare.', permalink: 'https://www.reddit.com/r/medicaltravel', thumbnail: '', author: 'gulf_patient_88', url: 'https://reddit.com' },
-      { id: 'f6', title: 'How many international patients visit Korea each year for medical tourism?', subreddit: 'korea', score: 445, num_comments: 89, created_utc: now - 21600, selftext: 'According to recent statistics, over 600,000 foreign patients visited Korea in 2024 for medical services.', permalink: 'https://www.reddit.com/r/korea', thumbnail: '', author: 'koreastats_fan', url: 'https://reddit.com' },
-      { id: 'f7', title: 'Vietnamese patients finding it easier to access Seoul hospitals now', subreddit: 'koreatravel', score: 167, num_comments: 23, created_utc: now - 25200, selftext: 'More Korean clinics are offering Vietnamese-language support and direct flight coordination.', permalink: 'https://www.reddit.com/r/koreatravel', thumbnail: '', author: 'vn_healthtravel', url: 'https://reddit.com' },
-      { id: 'f8', title: 'Anti-aging longevity treatments in Seoul — what to expect', subreddit: 'medicaltravel', score: 203, num_comments: 41, created_utc: now - 28800, selftext: 'Comprehensive guide to longevity clinics in Gangnam. What treatments are available and typical costs.', permalink: 'https://www.reddit.com/r/medicaltravel', thumbnail: '', author: 'longevity_seeker', url: 'https://reddit.com' },
-    ]
-    return c.json({ posts: fallback, fetched_at: new Date().toISOString(), total: fallback.length, source: 'fallback' })
+    return c.json({ posts: [], fetched_at: new Date().toISOString(), total: 0, source: 'unavailable' })
   }
 
   return c.json({

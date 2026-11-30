@@ -240,6 +240,29 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
 .reddit-updated{font-size:12px;color:#aaa;margin-left:auto}
 .reddit-empty{grid-column:1/-1;text-align:center;padding:48px 0;color:var(--stone);font-size:15px}
 .reddit-error{grid-column:1/-1;text-align:center;padding:40px 0;color:#c0392b;font-size:14px}
+
+/* ── Official Patient Statistics ── */
+[hidden]{display:none!important}
+.stats-sec .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:36px}
+.kpi{background:#fff;border:1px solid #E4DDCE;border-radius:14px;padding:20px 22px}
+.kpi b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--clay);line-height:1.1}
+.kpi span{display:block;margin-top:6px;font-size:12.5px;color:var(--stone);line-height:1.45}
+.chart-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
+@media(max-width:820px){.chart-grid{grid-template-columns:1fr}}
+.chart-card{background:#fff;border:1px solid #E4DDCE;border-radius:14px;padding:22px 24px}
+.chart-card h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.chart-callout{font-size:13px;color:var(--pine);background:rgba(44,95,71,.08);border-radius:10px;padding:10px 12px;margin:0 0 12px;line-height:1.5}
+.bar-row{display:grid;grid-template-columns:minmax(84px,30%) 1fr minmax(78px,auto);align-items:center;gap:10px;margin:9px 0;font-size:12.5px}
+.bar-label{color:var(--ink)}
+.bar-track{background:#F0EBE1;border-radius:99px;height:14px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--pine),#4f8a6e);border-radius:99px;min-width:3px}
+.bar-val{font-size:11.5px;font-weight:600;color:var(--ink);text-align:end;white-space:nowrap}
+.stats-note{margin-top:22px;font-size:12px;color:var(--stone);line-height:1.65}
+.stats-src{margin-top:8px;font-size:12.5px;color:var(--stone);display:flex;flex-wrap:wrap;gap:6px 14px}
+.stats-src a{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+.reddit-block{margin-top:56px;padding-top:34px;border-top:1px solid #E4DDCE}
+.reddit-block h3{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+
 </style>
 </head>
 <body>
@@ -391,30 +414,51 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
 </section>
 
 <!-- ══════════ REDDIT NEWS SECTION ══════════ -->
-<section class="reddit-news-sec" id="news">
+<!-- ══════════ OFFICIAL PATIENT STATISTICS SECTION ══════════ -->
+<section class="reddit-news-sec stats-sec" id="news">
   <div class="wrap">
     <div class="sec-eyebrow" data-i18n="news_eyebrow"></div>
     <h2 data-i18n="news_h2"></h2>
     <p class="sec-sub" data-i18n="news_sub"></p>
-    <div class="reddit-grid" id="reddit-grid">
-      <!-- 로딩 스켈레톤 -->
-      <div class="reddit-skeleton"></div>
-      <div class="reddit-skeleton"></div>
-      <div class="reddit-skeleton"></div>
-      <div class="reddit-skeleton"></div>
-      <div class="reddit-skeleton"></div>
-      <div class="reddit-skeleton"></div>
+
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="chart-grid">
+      <article class="chart-card" id="chart-year">
+        <h3 data-i18n="ch_year"></h3>
+        <div class="bars" id="bars-year"></div>
+      </article>
+      <article class="chart-card" id="chart-nat">
+        <h3 data-i18n="ch_nat"></h3>
+        <p class="chart-callout" data-i18n="nat_callout"></p>
+        <div class="bars" id="bars-nat"></div>
+      </article>
+      <article class="chart-card" id="chart-dept">
+        <h3 data-i18n="ch_dept"></h3>
+        <div class="bars" id="bars-dept"></div>
+      </article>
+      <article class="chart-card" id="chart-reg">
+        <h3 data-i18n="ch_reg"></h3>
+        <div class="bars" id="bars-reg"></div>
+      </article>
     </div>
-    <div class="reddit-meta">
-      <span class="reddit-logo">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:5px">
-          <circle cx="10" cy="10" r="10" fill="#FF4500"/>
-          <path d="M16.67 10a1.46 1.46 0 0 0-2.47-1 7.12 7.12 0 0 0-3.85-1.23l.65-3.08 2.13.45a1 1 0 1 0 1.07-1 1 1 0 0 0-.96.68l-2.38-.5a.17.17 0 0 0-.2.13l-.73 3.44a7.14 7.14 0 0 0-3.89 1.23 1.46 1.46 0 1 0-1.61 2.39 2.9 2.9 0 0 0 0 .4c0 2 2.34 3.63 5.22 3.63s5.22-1.63 5.22-3.63a2.9 2.9 0 0 0 0-.4 1.46 1.46 0 0 0 .7-1.51zm-9.34 1.21a1 1 0 1 1 1 1 1 1 0 0 1-1-1zm5.56 2.6a3.47 3.47 0 0 1-3.89 0 .22.22 0 0 1 .25-.36 3 3 0 0 0 3.39 0 .22.22 0 0 1 .25.36zm-.17-1.6a1 1 0 1 1 1-1 1 1 0 0 1-1 1z" fill="white"/>
-        </svg>
-      </span>
-      <span data-i18n="news_source"></span>
-      <span class="reddit-refresh-btn" onclick="loadRedditNews()" data-i18n="news_refresh"></span>
-      <span class="reddit-updated" id="reddit-updated"></span>
+
+    <p class="stats-note" data-i18n="news_note"></p>
+    <p class="stats-src">
+      <b data-i18n="news_src_h"></b>
+      <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1490280" target="_blank" rel="noopener noreferrer" data-i18n="news_src_mohw"></a>
+      <a href="https://www.khidi.or.kr/board/view?linkId=48949509&amp;menuId=MENU00093" target="_blank" rel="noopener noreferrer" data-i18n="news_src_khidi"></a>
+    </p>
+
+    <!-- Reddit: 실제 글을 가져왔을 때만 표시됩니다 (가짜 데이터 없음) -->
+    <div class="reddit-block" id="reddit-block" hidden>
+      <h3 data-i18n="news_reddit_h"></h3>
+      <div class="reddit-grid" id="reddit-grid"></div>
+      <div class="reddit-meta">
+        <span data-i18n="news_source"></span>
+        <span class="reddit-refresh-btn" onclick="loadRedditNews()" data-i18n="news_refresh"></span>
+        <span class="reddit-updated" id="reddit-updated"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -638,7 +682,7 @@ en:{
   s6_h:"Post-Return Follow-up", s6_p:"Structured communication channel with your clinic after returning home.",
   n_eyebrow:"Global Network", n_h2:"Serving patients across Asia and beyond",
   n_sub:"Our coordination team supports patients from Japan, China, Mongolia, Vietnam, Thailand, the UAE, and North America.",
-  nav_news:"Patient News", news_eyebrow:"Live from Reddit", news_h2:"International patients visiting Korea — real stories", news_sub:"Latest discussions from global patients about Korea medical travel, shared on Reddit in real time.", news_source:"Sourced from Reddit communities", news_refresh:"Refresh", news_loading:"Loading news...", news_empty:"No posts found. Try refreshing.", news_error:"Failed to load. Please try again.",
+  nav_news:"Patient Stats", news_eyebrow:"Official Statistics · 2025", news_h2:"How many international patients choose Korea", news_sub:"Official figures from Korea's Ministry of Health and Welfare and KHIDI. Korea publishes these once a year, so this section shows the latest annual data rather than live daily arrivals.", st_total:"Foreign patients in 2025", st_growth:"Change vs. 2024", st_daily:"Daily average (calculated)", st_cum:"Cumulative since 2009", st_countries:"Countries of origin", ch_year:"Foreign patients per year", ch_nat:"By nationality (published figures)", ch_dept:"By specialty", ch_reg:"By region", nat_callout:"China and Japan together account for 60.6% of all foreign patients (about 1.219 million).", c_tw:"Taiwan", c_us:"USA", c_th:"Thailand", c_sg:"Singapore", c_ca:"Canada", c_id:"Indonesia", c_ru:"Russia", c_kz:"Kazakhstan", c_my:"Malaysia", d_derm:"Dermatology", d_plastic:"Plastic surgery", d_im:"Internal medicine", d_screen:"Health screening", r_seoul:"Seoul", r_busan:"Busan", r_gg:"Gyeonggi", r_jeju:"Jeju", r_incheon:"Incheon", news_note:"≈ marks figures published only in units of 10,000 (rounded). The daily average is our own calculation (annual patients ÷ 365), not an official daily count. Figures count patients treated at registered medical institutions, not tourist arrivals.", news_src_h:"Sources", news_src_mohw:"Ministry of Health and Welfare press release (2026-04-24)", news_src_khidi:"KHIDI — 2025 Foreign Patient Statistics Report", news_reddit_h:"Community discussions", news_source:"Sourced from Reddit communities", news_refresh:"Refresh", news_loading:"Loading news...", news_empty:"No posts found. Try refreshing.", news_error:"Failed to load. Please try again.",
   c_eyebrow:"Free Consultation", c_h2:"Tell us your goal. We'll design the journey.",
   f_name:"Full Name", f_country:"Country / City", f_email:"Email", f_interest:"Area of Interest", f_msg:"Your message (goals, timing, questions)",
   fo1:"Stem Cell & Regenerative Care", fo2:"Aesthetic Dermatology", fo3:"Executive Health Screening", fo4:"Longevity & Wellness",
@@ -684,7 +728,7 @@ ko:{
   s6_h:"귀국 후 팔로업", s6_p:"귀국 후에도 병원과의 소통 채널을 체계적으로 유지합니다.",
   n_eyebrow:"글로벌 네트워크", n_h2:"아시아를 넘어 전 세계 환자와 함께합니다",
   n_sub:"일본, 중국, 몽골, 베트남, 태국, UAE, 북미 환자를 위한 전담 코디네이션 팀이 운영됩니다.",
-  nav_news:"환자 소식", news_eyebrow:"Reddit 실시간", news_h2:"매일 한국을 찾는 해외 환자들의 이야기", news_sub:"한국 의료관광에 관심 있는 전 세계 환자들이 Reddit에 공유하는 최신 경험담과 소식을 실시간으로 전합니다.", news_source:"Reddit 커뮤니티에서 수집", news_refresh:"새로고침", news_loading:"뉴스를 불러오는 중...", news_empty:"게시물이 없습니다. 새로고침을 시도해 보세요.", news_error:"불러오기 실패. 다시 시도해 주세요.",
+  nav_news:"환자 통계", news_eyebrow:"공식 통계 · 2025", news_h2:"한국을 찾는 해외 환자는 얼마나 될까요", news_sub:"보건복지부와 한국보건산업진흥원(KHIDI)이 발표한 공식 수치입니다. 이 통계는 연 1회 공개되므로 실시간 일일 입국 현황이 아니라 가장 최근 연간 데이터를 보여드립니다.", st_total:"2025년 외국인 환자", st_growth:"전년(2024) 대비", st_daily:"일 평균(산출치)", st_cum:"2009년 이후 누적", st_countries:"방문 국가 수", ch_year:"연도별 외국인 환자", ch_nat:"국적별(발표된 수치)", ch_dept:"진료과별", ch_reg:"지역별", nat_callout:"중국·일본이 전체 외국인 환자의 60.6%(약 121.9만 명)를 차지합니다.", c_tw:"대만", c_us:"미국", c_th:"태국", c_sg:"싱가포르", c_ca:"캐나다", c_id:"인도네시아", c_ru:"러시아", c_kz:"카자흐스탄", c_my:"말레이시아", d_derm:"피부과", d_plastic:"성형외과", d_im:"내과통합", d_screen:"검진센터", r_seoul:"서울", r_busan:"부산", r_gg:"경기", r_jeju:"제주", r_incheon:"인천", news_note:"≈ 표시는 만 명 단위로만 발표된 반올림 수치입니다. 일 평균은 공식 일별 집계가 아니라 연간 환자 수 ÷ 365로 직접 계산한 값입니다. 수치는 유치 등록 의료기관을 이용한 환자 수이며 관광객 입국자 수가 아닙니다.", news_src_h:"출처", news_src_mohw:"보건복지부 보도자료 (2026-04-24)", news_src_khidi:"한국보건산업진흥원 — 2025년 외국인환자 유치실적 통계분석 보고서", news_reddit_h:"커뮤니티 이야기", news_source:"Reddit 커뮤니티에서 수집", news_refresh:"새로고침", news_loading:"뉴스를 불러오는 중...", news_empty:"게시물이 없습니다. 새로고침을 시도해 보세요.", news_error:"불러오기 실패. 다시 시도해 주세요.",
   c_eyebrow:"무료 상담", c_h2:"목표를 알려주세요. 여정은 저희가 설계합니다.",
   f_name:"성함", f_country:"국가 / 도시", f_email:"이메일", f_interest:"관심 분야", f_msg:"문의 내용 (목표, 일정, 궁금한 점)",
   fo1:"줄기세포·재생의료", fo2:"피부미용·에스테틱", fo3:"프리미엄 건강검진", fo4:"롱제비티·웰니스",
@@ -730,7 +774,7 @@ ja:{
   s6_h:"帰国後フォロー", s6_p:"帰国後もクリニックとの連絡チャネルを体系的に維持します。",
   n_eyebrow:"グローバルネットワーク", n_h2:"アジアから世界へ",
   n_sub:"日本、中国、モンゴル、ベトナム、タイ、UAE、北米の患者様のための専任チームが対応します。",
-  nav_news:"患者ニュース", news_eyebrow:"Redditリアルタイム", news_h2:"毎日韓国を訪れる海外患者の声", news_sub:"韓国医療ツーリズムに関心を持つ世界中の患者がRedditにリアルタイムでシェアする体験談や最新情報をお届けします。", news_source:"Redditコミュニティより収集", news_refresh:"更新", news_loading:"読み込み中...", news_empty:"投稿が見つかりません。更新をお試しください。", news_error:"読み込みに失敗しました。再試行してください。",
+  nav_news:"患者統計", news_eyebrow:"公式統計 · 2025", news_h2:"韓国を選ぶ海外患者はどれくらいか", news_sub:"保健福祉部と韓国保健産業振興院(KHIDI)が発表した公式数値です。年1回の公表のため、リアルタイムの日次入国数ではなく最新の年間データを掲載しています。", st_total:"2025年の外国人患者数", st_growth:"前年(2024年)比", st_daily:"1日平均(算出値)", st_cum:"2009年からの累計", st_countries:"患者の出身国数", ch_year:"年別外国人患者数", ch_nat:"国籍別(公表数値)", ch_dept:"診療科別", ch_reg:"地域別", nat_callout:"中国と日本で外国人患者全体の60.6%(約121.9万人)を占めます。", c_tw:"台湾", c_us:"米国", c_th:"タイ", c_sg:"シンガポール", c_ca:"カナダ", c_id:"インドネシア", c_ru:"ロシア", c_kz:"カザフスタン", c_my:"マレーシア", d_derm:"皮膚科", d_plastic:"形成外科", d_im:"内科", d_screen:"健診センター", r_seoul:"ソウル", r_busan:"釜山", r_gg:"京畿", r_jeju:"済州", r_incheon:"仁川", news_note:"≈は万人単位でのみ公表された概数です。1日平均は公式の日次集計ではなく、年間患者数÷365で当社が算出した値です。数値は登録医療機関を利用した患者数であり、観光客の入国者数ではありません。", news_src_h:"出典", news_src_mohw:"保健福祉部 報道資料(2026-04-24)", news_src_khidi:"韓国保健産業振興院 — 2025年外国人患者誘致実績統計分析報告書", news_reddit_h:"コミュニティの声", news_source:"Redditコミュニティより収集", news_refresh:"更新", news_loading:"読み込み中...", news_empty:"投稿が見つかりません。更新をお試しください。", news_error:"読み込みに失敗しました。再試行してください。",
   c_eyebrow:"無料相談", c_h2:"目標をお聞かせください。旅は私たちが設計します。",
   f_name:"お名前", f_country:"国 / 都市", f_email:"メールアドレス", f_interest:"ご関心の分野", f_msg:"ご相談内容（目標・時期・ご質問）",
   fo1:"幹細胞・再生医療", fo2:"美容皮膚科", fo3:"プレミアム健診", fo4:"ロンジェビティ・ウェルネス",
@@ -776,7 +820,7 @@ zh:{
   s6_h:"回国后随访", s6_p:"回国后与诊所保持系统化的沟通渠道。",
   n_eyebrow:"全球网络", n_h2:"服务亚洲及全球客户",
   n_sub:"我们的协调团队服务来自日本、中国、蒙古、越南、泰国、阿联酋及北美的客户。",
-  nav_news:"患者动态", news_eyebrow:"Reddit实时", news_h2:"每天赴韩就医的海外患者真实故事", news_sub:"全球患者在Reddit上实时分享的韩国医疗旅游体验与最新资讯。", news_source:"来自Reddit社区", news_refresh:"刷新", news_loading:"加载中...", news_empty:"未找到帖子，请尝试刷新。", news_error:"加载失败，请重试。",
+  nav_news:"患者统计", news_eyebrow:"官方统计 · 2025", news_h2:"有多少海外患者选择韩国", news_sub:"数据来自韩国保健福祉部与韩国保健产业振兴院(KHIDI)的官方发布。该统计每年公布一次,因此本栏展示的是最新年度数据,而非实时的每日入境人数。", st_total:"2025年外国患者人数", st_growth:"较2024年变化", st_daily:"日均人数(推算)", st_cum:"2009年以来累计", st_countries:"患者来源国家数", ch_year:"历年外国患者人数", ch_nat:"按国籍(已公布数据)", ch_dept:"按科室", ch_reg:"按地区", nat_callout:"中国和日本合计占外国患者总数的60.6%(约121.9万人)。", c_tw:"台湾", c_us:"美国", c_th:"泰国", c_sg:"新加坡", c_ca:"加拿大", c_id:"印度尼西亚", c_ru:"俄罗斯", c_kz:"哈萨克斯坦", c_my:"马来西亚", d_derm:"皮肤科", d_plastic:"整形外科", d_im:"内科", d_screen:"体检中心", r_seoul:"首尔", r_busan:"釜山", r_gg:"京畿", r_jeju:"济州", r_incheon:"仁川", news_note:"≈表示仅以万人为单位公布的四舍五入数值。日均人数为我们按年度患者数÷365自行推算,并非官方的每日统计。数据统计的是在注册医疗机构就诊的患者,而非旅游入境人数。", news_src_h:"来源", news_src_mohw:"保健福祉部新闻稿(2026-04-24)", news_src_khidi:"韩国保健产业振兴院 — 2025年外国患者引进实绩统计分析报告", news_reddit_h:"社区讨论", news_source:"来自Reddit社区", news_refresh:"刷新", news_loading:"加载中...", news_empty:"未找到帖子，请尝试刷新。", news_error:"加载失败，请重试。",
   c_eyebrow:"免费咨询", c_h2:"告诉我们您的目标，旅程由我们设计。",
   f_name:"姓名", f_country:"国家 / 城市", f_email:"电子邮箱", f_interest:"关注领域", f_msg:"咨询内容（目标、时间、疑问）",
   fo1:"干细胞与再生医疗", fo2:"皮肤美容", fo3:"高端体检", fo4:"长寿健康管理",
@@ -822,7 +866,7 @@ mn:{
   s6_h:"Буцсаны дараах хяналт", s6_p:"Эх орондоо буцсаны дараа ч эмнэлэгтэй тогтмол холбоотой байх суваг ажиллана.",
   n_eyebrow:"Олон улсын сүлжээ", n_h2:"Ази болон дэлхийн үйлчлүүлэгчдэд",
   n_sub:"Манай баг Монгол, Япон, Хятад, Вьетнам, Тайланд, АНЭУ, Хойд Америкийн үйлчлүүлэгчдэд үйлчилдэг.",
-  nav_news:"Өвчтөний мэдээ", news_eyebrow:"Reddit шууд", news_h2:"Өдөр бүр Солонгост ирдэг гадаадын өвчтөдийн түүхүүд", news_sub:"Дэлхий даяар Солонгосын эмнэлгийн аялалд сонирхолтой өвчтөд Reddit дээр бодит туршлагаа хуваалцдаг.", news_source:"Reddit хамтлагуудаас", news_refresh:"Шинэчлэх", news_loading:"Уншиж байна...", news_empty:"Нийтлэл олдсонгүй. Шинэчлэх.", news_error:"Уншиж чадсангүй. Дахин оролдоно уу.",
+  nav_news:"Өвчтөний статистик", news_eyebrow:"Албан ёсны статистик · 2025", news_h2:"Солонгосыг сонгож буй гадаад өвчтөн хэд вэ", news_sub:"Эрүүл мэнд, нийгмийн хамгааллын яам болон KHIDI-ийн албан ёсны тоо. Энэ статистик жилд нэг удаа гардаг тул бодит цагийн өдөр тутмын ирэлт биш, хамгийн сүүлийн жилийн мэдээллийг харуулж байна.", st_total:"2025 онд гадаад өвчтөн", st_growth:"2024 онтой харьцуулбал", st_daily:"Өдрийн дундаж (тооцоолсон)", st_cum:"2009 оноос хойших нийт", st_countries:"Өвчтөний гарал үүслийн улс", ch_year:"Жилээр гадаад өвчтөн", ch_nat:"Иргэншлээр (нийтлэгдсэн тоо)", ch_dept:"Мэргэжлээр", ch_reg:"Бүс нутгаар", nat_callout:"Хятад, Япон хоёр нийт гадаад өвчтөний 60.6%-ийг (ойролцоогоор 1.219 сая) эзэлдэг.", c_tw:"Тайвань", c_us:"АНУ", c_th:"Тайланд", c_sg:"Сингапур", c_ca:"Канад", c_id:"Индонез", c_ru:"Орос", c_kz:"Казахстан", c_my:"Малайз", d_derm:"Арьс судлал", d_plastic:"Гоо сайхны мэс засал", d_im:"Дотрын өвчин", d_screen:"Үзлэг шинжилгээний төв", r_seoul:"Сөүл", r_busan:"Пусан", r_gg:"Кёнги", r_jeju:"Жэжү", r_incheon:"Инчон", news_note:"≈ тэмдэг нь зөвхөн 10 мянгаар нийтлэгдсэн дугуйруулсан тоог заана. Өдрийн дундаж нь албан ёсны өдрийн тоо биш, жилийн өвчтөн ÷ 365 гэж бидний тооцоолсон утга. Тоо нь бүртгэлтэй эмнэлэгт үйлчлүүлсэн өвчтөнийг илэрхийлэх бөгөөд жуулчдын ирэлт биш.", news_src_h:"Эх сурвалж", news_src_mohw:"Эрүүл мэндийн яамны мэдээлэл (2026-04-24)", news_src_khidi:"KHIDI — 2025 оны гадаад өвчтөний статистикийн тайлан", news_reddit_h:"Нийгэмлэгийн яриа", news_source:"Reddit хамтлагуудаас", news_refresh:"Шинэчлэх", news_loading:"Уншиж байна...", news_empty:"Нийтлэл олдсонгүй. Шинэчлэх.", news_error:"Уншиж чадсангүй. Дахин оролдоно уу.",
   c_eyebrow:"Үнэгүй зөвлөгөө", c_h2:"Зорилгоо хэлээрэй. Аяллыг бид төлөвлөнө.",
   f_name:"Овог нэр", f_country:"Улс / Хот", f_email:"И-мэйл", f_interest:"Сонирхож буй чиглэл", f_msg:"Мессеж (зорилго, хугацаа, асуулт)",
   fo1:"Үүдэл эс, нөхөн сэргээх эмчилгээ", fo2:"Арьс гоо сайхан", fo3:"Эрүүл мэндийн үзлэг", fo4:"Урт наслалт, сайн сайхан",
@@ -868,7 +912,7 @@ vi:{
   s6_h:"Theo dõi sau khi về nước", s6_p:"Kênh liên lạc có hệ thống với phòng khám sau khi bạn trở về.",
   n_eyebrow:"Mạng lưới toàn cầu", n_h2:"Phục vụ khách hàng khắp châu Á và hơn thế nữa",
   n_sub:"Đội ngũ điều phối của chúng tôi hỗ trợ khách hàng từ Việt Nam, Nhật Bản, Trung Quốc, Mông Cổ, Thái Lan, UAE và Bắc Mỹ.",
-  nav_news:"Tin bệnh nhân", news_eyebrow:"Reddit trực tiếp", news_h2:"Câu chuyện bệnh nhân quốc tế đến Hàn Quốc mỗi ngày", news_sub:"Kinh nghiệm và tin tức mới nhất từ bệnh nhân khắp thế giới chia sẻ trên Reddit về du lịch y tế Hàn Quốc.", news_source:"Từ cộng đồng Reddit", news_refresh:"Làm mới", news_loading:"Đang tải...", news_empty:"Không tìm thấy bài đăng. Thử làm mới.", news_error:"Tải thất bại. Vui lòng thử lại.",
+  nav_news:"Thống kê bệnh nhân", news_eyebrow:"Thống kê chính thức · 2025", news_h2:"Có bao nhiêu bệnh nhân quốc tế chọn Hàn Quốc", news_sub:"Số liệu chính thức từ Bộ Y tế và Phúc lợi Hàn Quốc cùng KHIDI. Thống kê này chỉ công bố mỗi năm một lần, nên mục này hiển thị dữ liệu năm gần nhất chứ không phải lượt nhập cảnh theo ngày theo thời gian thực.", st_total:"Bệnh nhân nước ngoài năm 2025", st_growth:"So với năm 2024", st_daily:"Trung bình mỗi ngày (tính toán)", st_cum:"Tích lũy từ 2009", st_countries:"Quốc gia xuất xứ", ch_year:"Bệnh nhân nước ngoài theo năm", ch_nat:"Theo quốc tịch (số liệu đã công bố)", ch_dept:"Theo chuyên khoa", ch_reg:"Theo khu vực", nat_callout:"Trung Quốc và Nhật Bản cộng lại chiếm 60,6% tổng bệnh nhân nước ngoài (khoảng 1,219 triệu người).", c_tw:"Đài Loan", c_us:"Hoa Kỳ", c_th:"Thái Lan", c_sg:"Singapore", c_ca:"Canada", c_id:"Indonesia", c_ru:"Nga", c_kz:"Kazakhstan", c_my:"Malaysia", d_derm:"Da liễu", d_plastic:"Phẫu thuật thẩm mỹ", d_im:"Nội tổng hợp", d_screen:"Khám sức khỏe", r_seoul:"Seoul", r_busan:"Busan", r_gg:"Gyeonggi", r_jeju:"Jeju", r_incheon:"Incheon", news_note:"Dấu ≈ chỉ các số liệu chỉ được công bố theo đơn vị chục nghìn (đã làm tròn). Mức trung bình mỗi ngày do chúng tôi tự tính (số bệnh nhân cả năm ÷ 365), không phải số liệu theo ngày chính thức. Số liệu tính bệnh nhân điều trị tại cơ sở y tế đã đăng ký, không phải lượt khách du lịch nhập cảnh.", news_src_h:"Nguồn", news_src_mohw:"Thông cáo báo chí của Bộ Y tế và Phúc lợi (2026-04-24)", news_src_khidi:"KHIDI — Báo cáo thống kê bệnh nhân nước ngoài năm 2025", news_reddit_h:"Thảo luận từ cộng đồng", news_source:"Từ cộng đồng Reddit", news_refresh:"Làm mới", news_loading:"Đang tải...", news_empty:"Không tìm thấy bài đăng. Thử làm mới.", news_error:"Tải thất bại. Vui lòng thử lại.",
   c_eyebrow:"Tư vấn miễn phí", c_h2:"Cho chúng tôi biết mục tiêu. Hành trình để chúng tôi thiết kế.",
   f_name:"Họ và tên", f_country:"Quốc gia / Thành phố", f_email:"Email", f_interest:"Lĩnh vực quan tâm", f_msg:"Nội dung (mục tiêu, thời gian, câu hỏi)",
   fo1:"Tế bào gốc & Y học tái tạo", fo2:"Da liễu thẩm mỹ", fo3:"Tầm soát sức khỏe cao cấp", fo4:"Trường thọ & Wellness",
@@ -914,7 +958,7 @@ ar:{
   s6_h:"متابعة بعد العودة", s6_p:"قناة تواصل منظّمة مع العيادة بعد عودتك إلى وطنك.",
   n_eyebrow:"الشبكة العالمية", n_h2:"نخدم العملاء في آسيا والشرق الأوسط والعالم",
   n_sub:"يدعم فريق التنسيق لدينا العملاء من الإمارات ودول الخليج واليابان والصين ومنغوليا وفيتنام وتايلاند وأمريكا الشمالية.",
-  nav_news:"أخبار المرضى", news_eyebrow:"مباشر من Reddit", news_h2:"قصص المرضى الدوليين الزائرين لكوريا يومياً", news_sub:"أحدث التجارب والأخبار التي يشاركها المرضى حول العالم على Reddit حول السياحة الطبية في كوريا.", news_source:"من مجتمعات Reddit", news_refresh:"تحديث", news_loading:"جارٍ التحميل...", news_empty:"لا توجد منشورات. حاول التحديث.", news_error:"فشل التحميل. يرجى المحاولة مرة أخرى.",
+  nav_news:"إحصاءات المرضى", news_eyebrow:"إحصاءات رسمية · 2025", news_h2:"كم عدد المرضى الدوليين الذين يختارون كوريا", news_sub:"أرقام رسمية صادرة عن وزارة الصحة والرعاية الاجتماعية الكورية والمعهد الكوري لتطوير صناعة الصحة (KHIDI). تُنشر هذه الإحصاءات مرة واحدة في السنة، لذا يعرض هذا القسم أحدث بيانات سنوية وليس أعداد الوافدين اليومية الفورية.", st_total:"المرضى الأجانب في 2025", st_growth:"مقارنة بعام 2024", st_daily:"المتوسط اليومي (محسوب)", st_cum:"الإجمالي التراكمي منذ 2009", st_countries:"دول المنشأ", ch_year:"المرضى الأجانب حسب السنة", ch_nat:"حسب الجنسية (أرقام منشورة)", ch_dept:"حسب التخصص", ch_reg:"حسب المنطقة", nat_callout:"تمثل الصين واليابان معًا 60.6% من إجمالي المرضى الأجانب (نحو 1.219 مليون).", c_tw:"تايوان", c_us:"الولايات المتحدة", c_th:"تايلاند", c_sg:"سنغافورة", c_ca:"كندا", c_id:"إندونيسيا", c_ru:"روسيا", c_kz:"كازاخستان", c_my:"ماليزيا", d_derm:"الأمراض الجلدية", d_plastic:"الجراحة التجميلية", d_im:"الباطنة", d_screen:"الفحص الصحي", r_seoul:"سول", r_busan:"بوسان", r_gg:"جيونغي", r_jeju:"جيجو", r_incheon:"إنتشون", news_note:"تشير العلامة ≈ إلى أرقام نُشرت بوحدات عشرات الآلاف فقط (مقرّبة). المتوسط اليومي حسبناه بأنفسنا (عدد المرضى السنوي ÷ 365) وليس إحصاءً يوميًا رسميًا. تحتسب الأرقام المرضى الذين عولجوا في مؤسسات طبية مسجلة وليس عدد السياح الوافدين.", news_src_h:"المصادر", news_src_mohw:"بيان صحفي لوزارة الصحة والرعاية الاجتماعية (2026-04-24)", news_src_khidi:"KHIDI — تقرير إحصاءات المرضى الأجانب لعام 2025", news_reddit_h:"نقاشات المجتمع", news_source:"من مجتمعات Reddit", news_refresh:"تحديث", news_loading:"جارٍ التحميل...", news_empty:"لا توجد منشورات. حاول التحديث.", news_error:"فشل التحميل. يرجى المحاولة مرة أخرى.",
   c_eyebrow:"استشارة مجانية", c_h2:"أخبرنا بهدفك، ونحن نصمم الرحلة.",
   f_name:"الاسم الكامل", f_country:"الدولة / المدينة", f_email:"البريد الإلكتروني", f_interest:"مجال الاهتمام", f_msg:"رسالتك (الأهداف، التوقيت، الأسئلة)",
   fo1:"الخلايا الجذعية والطب التجديدي", fo2:"الجلدية التجميلية", fo3:"الفحص الصحي الشامل", fo4:"طول العمر والعافية",
@@ -960,7 +1004,7 @@ th:{
   s6_h:"ติดตามผลหลังกลับประเทศ", s6_p:"ช่องทางสื่อสารกับคลินิกอย่างเป็นระบบหลังคุณเดินทางกลับ",
   n_eyebrow:"เครือข่ายทั่วโลก", n_h2:"ดูแลลูกค้าทั่วเอเชียและทั่วโลก",
   n_sub:"ทีมประสานงานของเราดูแลลูกค้าจากไทย ญี่ปุ่น จีน มองโกเลีย เวียดนาม สหรัฐอาหรับเอมิเรตส์ และอเมริกาเหนือ",
-  nav_news:"ข่าวผู้ป่วย", news_eyebrow:"Reddit สดๆ", news_h2:"เรื่องราวผู้ป่วยต่างชาติที่มาเกาหลีทุกวัน", news_sub:"ประสบการณ์และข่าวล่าสุดจากผู้ป่วยทั่วโลกที่แชร์บน Reddit เกี่ยวกับการท่องเที่ยวเชิงการแพทย์ในเกาหลี", news_source:"รวบรวมจากชุมชน Reddit", news_refresh:"รีเฟรช", news_loading:"กำลังโหลด...", news_empty:"ไม่พบโพสต์ ลองรีเฟรชดู", news_error:"โหลดไม่สำเร็จ กรุณาลองใหม่",
+  nav_news:"สถิติผู้ป่วย", news_eyebrow:"สถิติทางการ · 2025", news_h2:"มีผู้ป่วยต่างชาติเลือกเกาหลีมากแค่ไหน", news_sub:"ตัวเลขทางการจากกระทรวงสาธารณสุขและสวัสดิการเกาหลีและ KHIDI สถิตินี้เผยแพร่ปีละครั้ง ส่วนนี้จึงแสดงข้อมูลรายปีล่าสุด ไม่ใช่จำนวนผู้เดินทางเข้ารายวันแบบเรียลไทม์", st_total:"ผู้ป่วยต่างชาติในปี 2025", st_growth:"เทียบกับปี 2024", st_daily:"ค่าเฉลี่ยต่อวัน (คำนวณ)", st_cum:"สะสมตั้งแต่ปี 2009", st_countries:"ประเทศต้นทางของผู้ป่วย", ch_year:"ผู้ป่วยต่างชาติรายปี", ch_nat:"แยกตามสัญชาติ (ตัวเลขที่เผยแพร่)", ch_dept:"แยกตามสาขา", ch_reg:"แยกตามภูมิภาค", nat_callout:"จีนและญี่ปุ่นรวมกันคิดเป็น 60.6% ของผู้ป่วยต่างชาติทั้งหมด (ประมาณ 1.219 ล้านคน)", c_tw:"ไต้หวัน", c_us:"สหรัฐอเมริกา", c_th:"ไทย", c_sg:"สิงคโปร์", c_ca:"แคนาดา", c_id:"อินโดนีเซีย", c_ru:"รัสเซีย", c_kz:"คาซัคสถาน", c_my:"มาเลเซีย", d_derm:"ผิวหนัง", d_plastic:"ศัลยกรรมตกแต่ง", d_im:"อายุรกรรม", d_screen:"ศูนย์ตรวจสุขภาพ", r_seoul:"โซล", r_busan:"ปูซาน", r_gg:"คยองกี", r_jeju:"เชจู", r_incheon:"อินชอน", news_note:"เครื่องหมาย ≈ หมายถึงตัวเลขที่เผยแพร่เป็นหน่วยหมื่นคนเท่านั้น (ปัดเศษ) ค่าเฉลี่ยต่อวันเป็นค่าที่เราคำนวณเอง (ผู้ป่วยทั้งปี ÷ 365) ไม่ใช่สถิติรายวันอย่างเป็นทางการ ตัวเลขนับผู้ป่วยที่รับการรักษาในสถานพยาบาลที่ขึ้นทะเบียน ไม่ใช่จำนวนนักท่องเที่ยวที่เดินทางเข้า", news_src_h:"แหล่งที่มา", news_src_mohw:"ข่าวแจ้งของกระทรวงสาธารณสุขและสวัสดิการ (2026-04-24)", news_src_khidi:"KHIDI — รายงานสถิติผู้ป่วยต่างชาติปี 2025", news_reddit_h:"เสียงจากชุมชน", news_source:"รวบรวมจากชุมชน Reddit", news_refresh:"รีเฟรช", news_loading:"กำลังโหลด...", news_empty:"ไม่พบโพสต์ ลองรีเฟรชดู", news_error:"โหลดไม่สำเร็จ กรุณาลองใหม่",
   c_eyebrow:"ปรึกษาฟรี", c_h2:"บอกเป้าหมายของคุณ แล้วให้เราออกแบบการเดินทาง",
   f_name:"ชื่อ-นามสกุล", f_country:"ประเทศ / เมือง", f_email:"อีเมล", f_interest:"ด้านที่สนใจ", f_msg:"ข้อความ (เป้าหมาย ช่วงเวลา คำถาม)",
   fo1:"สเต็มเซลล์และเวชศาสตร์ฟื้นฟู", fo2:"ผิวหนังความงาม", fo3:"ตรวจสุขภาพพรีเมียม", fo4:"อายุยืนและเวลเนส",
@@ -1176,107 +1220,107 @@ function importJSON(){
 }
 </script>
 
-<!-- ══════════ REDDIT NEWS SCRIPT ══════════ -->
+<!-- ══════════ PATIENT STATS + REDDIT SCRIPT ══════════ -->
 <script>
 (function() {
-  // 시간 포맷 (언어별)
+  /* 공식 통계 데이터 — 출처: 보건복지부 보도자료(2026-04-24), KHIDI 통계분석 보고서
+     단위 K = 천 명. approx:true 는 '만 명' 단위로만 발표된 반올림 수치. 매년 발표 후 이 객체만 교체하면 됨. */
+  const DATA = {
+    year: 2025, total: 2011822, prev: 1170467, cumulativeK: 7060, countries: 201,
+    years: [
+      { l: '2020', k: 120,  approx: true },
+      { l: '2023', k: 610,  approx: true },
+      { l: '2024', k: 1170 },
+      { l: '2025', k: 2012 }
+    ],
+    nat: [
+      { i: 'c_tw', k: 186, pct: '9.2%' }, { i: 'c_us', k: 173, pct: '8.6%' },
+      { i: 'c_th', k: 58 }, { i: 'c_sg', k: 43 }, { i: 'c_ca', k: 24 },
+      { i: 'c_id', k: 21 }, { i: 'c_ru', k: 20 }, { i: 'c_kz', k: 15 }, { i: 'c_my', k: 12 }
+    ],
+    dept: [
+      { i: 'd_derm', pct: 62.9, k: 1313 }, { i: 'd_plastic', pct: 11.2, k: 233 },
+      { i: 'd_im', pct: 9.2, k: 192 }, { i: 'd_screen', pct: 3.1, k: 65 }
+    ],
+    reg: [
+      { i: 'r_seoul', pct: 87.2 }, { i: 'r_busan', pct: 3.8 }, { i: 'r_gg', pct: 2.7 },
+      { i: 'r_jeju', pct: 2.3 }, { i: 'r_incheon', pct: 1.3 }
+    ]
+  };
+  const fmt = n => n.toLocaleString('en-US');
+
+  function bars(id, rows) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const max = Math.max.apply(null, rows.map(r => r.w));
+    el.innerHTML = rows.map(r =>
+      '<div class="bar-row">' +
+        '<span class="bar-label"' + (r.i ? ' data-i18n="' + r.i + '"' : '') + '>' + (r.label || '') + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + (r.w / max * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="bar-val">' + r.text + '</span>' +
+      '</div>').join('');
+  }
+
+  function renderStats() {
+    const growth = (DATA.total / DATA.prev - 1) * 100;
+    const daily = Math.round(DATA.total / 365);
+    const kpis = [
+      { v: fmt(DATA.total), k: 'st_total' },
+      { v: '+' + growth.toFixed(1) + '%', k: 'st_growth' },
+      { v: '≈ ' + fmt(daily), k: 'st_daily' },
+      { v: '≈ ' + (DATA.cumulativeK / 1000).toFixed(2) + 'M', k: 'st_cum' },
+      { v: String(DATA.countries), k: 'st_countries' }
+    ];
+    const grid = document.getElementById('kpi-grid');
+    if (grid) grid.innerHTML = kpis.map(x => '<div class="kpi"><b>' + x.v + '</b><span data-i18n="' + x.k + '"></span></div>').join('');
+
+    bars('bars-year', DATA.years.map(y => ({ label: y.l, w: y.k, text: (y.approx ? '≈ ' : '') + fmt(y.k) + 'K' })));
+    bars('bars-nat',  DATA.nat.map(n => ({ i: n.i, w: n.k, text: '≈ ' + fmt(n.k) + 'K' + (n.pct ? ' · ' + n.pct : '') })));
+    bars('bars-dept', DATA.dept.map(d => ({ i: d.i, w: d.pct, text: d.pct + '% · ≈ ' + fmt(d.k) + 'K' })));
+    bars('bars-reg',  DATA.reg.map(r => ({ i: r.i, w: r.pct, text: r.pct + '%' })));
+
+    // 동적으로 만든 요소에도 현재 언어 적용
+    if (typeof setLang === 'function') setLang(document.documentElement.lang || 'en');
+  }
+
+  /* ── Reddit: 실제 글을 가져온 경우에만 노출. 실패/빈 결과면 블록 전체를 숨김 ── */
+  function esc(str) { const d = document.createElement('div'); d.textContent = str == null ? '' : String(str); return d.innerHTML; }
   function timeAgo(utc) {
     const diff = Math.floor(Date.now() / 1000) - utc;
-    if (diff < 60) return diff + 's ago';
-    if (diff < 3600) return Math.floor(diff/60) + 'm ago';
-    if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
-    return Math.floor(diff/86400) + 'd ago';
+    if (diff < 3600) return Math.max(1, Math.floor(diff / 60)) + 'm';
+    if (diff < 86400) return Math.floor(diff / 3600) + 'h';
+    return Math.floor(diff / 86400) + 'd';
   }
-
-  function formatVotes(n) {
-    if (n >= 1000) return (n/1000).toFixed(1) + 'k';
-    return String(n);
-  }
-
-  function sanitize(str) {
-    const d = document.createElement('div');
-    d.textContent = str;
-    return d.innerHTML;
-  }
-
   function renderCards(posts) {
     const grid = document.getElementById('reddit-grid');
-    if (!grid) return;
-    if (!posts || posts.length === 0) {
-      const lang = (typeof curLang !== 'undefined') ? curLang : 'en';
-      const t = (typeof T !== 'undefined' && T[lang]) ? T[lang] : {};
-      grid.innerHTML = '<div class="reddit-empty">' + (t.news_empty || 'No posts found.') + '</div>';
-      return;
-    }
-    grid.innerHTML = posts.map(p => {
-      const sub = sanitize(p.subreddit);
-      const title = sanitize(p.title);
-      const excerpt = p.selftext ? sanitize(p.selftext.slice(0, 120)) + '...' : '';
-      const t = timeAgo(p.created_utc);
-      const votes = formatVotes(p.score);
-      return `<a class="reddit-card" href="${p.permalink}" target="_blank" rel="noopener noreferrer">
-        <div class="reddit-card-meta">
-          <span class="reddit-subreddit">r/${sub}</span>
-          <span class="reddit-time">${t}</span>
-        </div>
-        <div class="reddit-card-title">${title}</div>
-        ${excerpt ? '<div class="reddit-card-excerpt">' + excerpt + '</div>' : ''}
-        <div class="reddit-card-footer">
-          <span class="reddit-votes">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#FF4500"><path d="M12 4l8 8H4z"/></svg>
-            ${votes}
-          </span>
-          <span class="reddit-comments">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            ${p.num_comments}
-          </span>
-          <span class="reddit-author">u/${sanitize(p.author)}</span>
-        </div>
-      </a>`;
-    }).join('');
+    grid.innerHTML = posts.filter(p => typeof p.permalink === 'string' && p.permalink.indexOf('https://www.reddit.com/') === 0).map(p =>
+      '<a class="reddit-card" href="' + esc(p.permalink) + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="reddit-card-meta"><span class="reddit-subreddit">r/' + esc(p.subreddit) + '</span><span class="reddit-time">' + timeAgo(p.created_utc) + '</span></div>' +
+        '<div class="reddit-card-title">' + esc(p.title) + '</div>' +
+        (p.selftext ? '<div class="reddit-card-excerpt">' + esc(p.selftext.slice(0, 120)) + '…</div>' : '') +
+        '<div class="reddit-card-footer"><span class="reddit-votes">▲ ' + esc(p.score) + '</span><span class="reddit-comments">💬 ' + esc(p.num_comments) + '</span><span class="reddit-author">u/' + esc(p.author) + '</span></div>' +
+      '</a>').join('');
   }
-
   window.loadRedditNews = async function() {
-    const grid = document.getElementById('reddit-grid');
-    const updEl = document.getElementById('reddit-updated');
-    if (!grid) return;
-
-    // 스켈레톤 표시
-    grid.innerHTML = Array(6).fill('<div class="reddit-skeleton"></div>').join('');
-
+    const block = document.getElementById('reddit-block');
+    if (!block) return;
     try {
       const res = await fetch('/api/reddit-news');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
+      if (!data.posts || data.posts.length === 0) { block.hidden = true; return; }
       renderCards(data.posts);
-      if (updEl) {
-        const now = new Date();
-        updEl.textContent = 'Updated ' + now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-      }
-    } catch(e) {
-      const lang = (typeof curLang !== 'undefined') ? curLang : 'en';
-      const t = (typeof T !== 'undefined' && T[lang]) ? T[lang] : {};
-      if (grid) grid.innerHTML = '<div class="reddit-error">' + (t.news_error || 'Failed to load.') + '<br><small>' + e.message + '</small></div>';
+      block.hidden = false;
+      const upd = document.getElementById('reddit-updated');
+      if (upd) upd.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (typeof setLang === 'function') setLang(document.documentElement.lang || 'en');
+    } catch (e) {
+      block.hidden = true;
     }
   };
 
-  // 페이지 로드 시 자동 실행
-  // IntersectionObserver로 #news 섹션이 뷰포트에 들어올 때 로드
-  const newsSection = document.getElementById('news');
-  if (newsSection && 'IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          loadRedditNews();
-          obs.disconnect();
-        }
-      });
-    }, { threshold: 0.1 });
-    obs.observe(newsSection);
-  } else {
-    // fallback: 2초 후 로드
-    setTimeout(loadRedditNews, 2000);
-  }
+  renderStats();
+  loadRedditNews();
 })();
 </script>
 </body>
