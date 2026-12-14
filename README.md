@@ -76,3 +76,11 @@ npm run deploy     # Cloudflare Pages 배포
 - **상태**: ✅ 운영 중
 - **커스텀 도메인**: https://www.k-longevity.com (apex `k-longevity.com`은 미연결)
 - **마지막 업데이트**: 2026-11-30
+
+## Partner clinics & doctors directory (added 2026-12-14)
+- **Routes**: `/clinics` (ItemList), `/clinics/:slug` (MedicalClinic + Physician + FAQPage + BreadcrumbList JSON-LD). Unknown slug returns a real 404.
+- **Data**: `src/clinics.ts` (typed `Clinic` / `Doctor` in `src/types.ts`). To add a clinic, append one object to `CLINICS`; sitemap, llms.txt, list page and home block update automatically.
+- **Included (9)**: Sinsang PS, Nana PS, Onlymi, Easy Dongan, Goodline PS, Delight Dermatology, Dr. Petit Hongdae, Renewme (Hongje), Cheongdam Cell.
+- **Not included**: "서울밝은눈안과의원" - several ophthalmology clinics share a similar name; waiting for the user to confirm which one.
+- **Source policy**: each doctor carries `source: 'official' | 'public'`. "official" = taken from the clinic's own website; "public" = third-party public profile, shown with a badge asking visitors to confirm. No ratings, reviews or before/after photos are published (Korean medical advertising rules). Data last checked 2026-12-14.
+- **Home**: `<!--LATEST_ARTICLES-->` placeholder now also receives a "Partner clinics" block; nav has a "Clinics" link.

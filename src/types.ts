@@ -12,3 +12,40 @@ export type Article = {
   faq: { q: string; a: string }[]
   sources: { name: string; url: string }[]
 }
+
+export type TreatmentKey = 'contouring' | 'eyes' | 'nose' | 'lifting' | 'skin' | 'injectables' | 'body' | 'regen' | 'eye-care'
+
+export type Doctor = {
+  name: string // English transliteration (unofficial)
+  nameKo: string
+  role: string
+  specialty?: string
+  credentials: string[]
+  // official = taken from the clinic's own website; public = public profile, confirm on the official site
+  source: 'official' | 'public'
+  profileUrl?: string
+}
+
+export type Clinic = {
+  slug: string
+  name: string
+  nameKo: string
+  type: string // e.g. Plastic surgery
+  schemaSpecialty: 'PlasticSurgery' | 'Dermatology' | 'Ophthalmology' | 'Surgical' | 'Dermatologic'
+  area: string
+  address: string
+  phone: string // display
+  phoneIntl: string
+  hours?: string
+  officialUrl: string
+  doctorsUrl?: string
+  summary: string
+  mainTreatments: string[]
+  tags: TreatmentKey[]
+  doctors: Doctor[]
+  highlights: string[]
+  note?: string
+  extraFaq?: { q: string; a: string }[]
+  relatedArticle?: { title: string; url: string }
+  verified: string // YYYY-MM-DD
+}

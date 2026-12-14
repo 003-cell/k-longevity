@@ -4,7 +4,8 @@ import { cors } from 'hono/cors'
 // @ts-ignore
 import indexHtml from '../public/index.html?raw'
 import { publishedArticles } from './content'
-import { articlePage, listPage, notFoundPage, homeBlock, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
+import { getClinic } from './clinics'
+import { clinicsListPage, clinicPage, clinicsHomeBlock, articlePage, listPage, notFoundPage, homeBlock, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
@@ -157,8 +158,15 @@ app.get('/articles/:slug', (c) => {
   return c.html(articlePage(a, others), 200, { 'Cache-Control': CACHE })
 })
 
+app.get('/clinics', (c) => c.html(clinicsListPage(), 200, { 'Cache-Control': CACHE }))
+app.get('/clinics/:slug', (c) => {
+  const cl = getClinic(c.req.param('slug'))
+  if (!cl) return c.html(notFoundPage(), 404)
+  return c.html(clinicPage(cl), 200, { 'Cache-Control': CACHE })
+})
+
 // 메인 HTML 서빙 (최신 글 블록을 서버에서 삽입)
-const home = (c: any) => c.html(indexHtml.replace('<!--LATEST_ARTICLES-->', homeBlock(publishedArticles())), 200, { 'Cache-Control': 'public, max-age=120' })
+const home = (c: any) => c.html(indexHtml.replace('<!--LATEST_ARTICLES-->', clinicsHomeBlock() + homeBlock(publishedArticles())), 200, { 'Cache-Control': 'public, max-age=120' })
 app.get('/', home)
 app.get('/index.html', home)
 
