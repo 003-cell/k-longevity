@@ -198,7 +198,21 @@
 "h_reg_cert": "Xem giấy chứng nhận đăng ký",
 "h_reg_short": "Đơn vị thu hút bệnh nhân nước ngoài đã đăng ký (Seoul)",
 "h_img_note": "Hình ảnh trên trang này chỉ mang tính minh họa, không phải cơ sở thực tế của một phòng khám cụ thể.",
-"c_partner_note": "Phòng khám đối tác chính thức của K-LONGEVITY. Hãy liên hệ để chúng tôi sắp xếp tư vấn, phiên dịch và lịch hẹn của bạn tại phòng khám này."
+"c_partner_note": "Phòng khám đối tác chính thức của K-LONGEVITY. Hãy liên hệ để chúng tôi sắp xếp tư vấn, phiên dịch và lịch hẹn của bạn tại phòng khám này.",
+"a_by": "Ban biên tập K-LONGEVITY",
+"a_published": "Đăng",
+"a_updated": "Cập nhật",
+"a_min": "{n} phút đọc",
+"a_disc": "Bài viết là thông tin chung được tổng hợp từ các nguồn công khai nêu trên tính đến {date}. Quy định, giá và chính sách có thể thay đổi. Đây không phải tư vấn y tế, pháp lý hay thuế. Vui lòng xác nhận chi tiết với bệnh viện, cơ quan liên quan hoặc chuyên gia.",
+"a_cta": "Bạn đang lên kế hoạch điều trị tại Hàn Quốc? Chúng tôi giúp bạn so sánh lựa chọn và chuẩn bị câu hỏi.",
+"a_more": "Hướng dẫn khác",
+"a_list_h1": "Du lịch y tế Hàn Quốc: hướng dẫn cho bệnh nhân quốc tế",
+"a_list_desc": "Hướng dẫn thực tế, có dẫn nguồn cho bệnh nhân quốc tế dự định điều trị tại Hàn Quốc: chi phí, cách kiểm tra bệnh viện, thị thực và quy định.",
+"a_translated": "Dịch từ bản gốc tiếng Anh. Nếu có khác biệt, bản tiếng Anh được ưu tiên.",
+"a_en_only": "Tiếng Anh",
+"h_g_eyebrow": "Hướng dẫn cho bệnh nhân quốc tế",
+"h_g_h2": "Hướng dẫn mới nhất",
+"h_g_all": "Xem tất cả bài viết →"
 },
 "clinics": {
 "sinsang-plastic-surgery": {

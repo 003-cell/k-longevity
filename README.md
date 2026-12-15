@@ -116,3 +116,14 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - **등록 정보**: 외국인환자 유치사업자 등록번호 등은 `src/contact.ts` 의 `REG` 에서 관리 (홈 히어로·신뢰 섹션·모든 페이지 푸터·JSON-LD). 등록증 이미지는 `public/static/brand/registration-certificate.webp`. 유효기간(2029-09-22) 갱신 시 `REG` 와 `public/index.html` 의 등록번호·유효기간 문구를 함께 수정. 대표자 영문 표기는 Noah Yun.
 - **홈 구성**: 히어로(영상) → 통계 띠 → BEST 클리닉(`<!--BEST_CLINICS-->`) → 등록·신뢰 → Why(사진) → Programs(사진) → 서울 갤러리 → Journey(사진) → …
 - **병원 타일**: `python3 scripts/make_tiles.py`. 폰트 `/tmp/fonts/jost.ttf`(Jost), `/tmp/fonts/fg.ttf`(Figtree) 필요.
+
+## 언어별 페이지 · 검색 최적화 (2026-12-15)
+- **홈**: `/` = English, `/ko` `/ja` `/zh` `/mn` `/vi` `/ar` `/th`. 서버가 본문 글자를 채워서 내려주며(`renderHome`, `src/render.ts`), 언어별 `<title>`·설명·canonical·hreflang 이 붙습니다. 홈 문구 원본은 `public/index.html` 의 `const T`, 빌드 때 `scripts/extract_home_i18n.mjs` 가 `src/i18n/home.json` 으로 추출합니다(직접 수정 금지).
+- **언어 선택**: 주소로 이동합니다. 처음 방문자는 브라우저 언어에 맞는 주소로 한 번 이동합니다.
+- **아티클**: `/articles`, `/<lang>/articles`, `/<lang>/articles/<slug>`. 글에 `tr` 번역이 있는 언어만 해당 언어 주소가 생기고, 없으면 영어 원문으로 연결됩니다. 작성 규칙은 `docs/ARTICLE_PLAYBOOK.md`.
+- **사이트맵**: 언어별 홈·글 목록·번역된 글이 hreflang 과 함께 들어갑니다.
+
+## 문의 알림 (휴대폰 푸시)
+- Cloudflare → Worker `k-longevity` → Settings → Runtime variables and secrets 에 Secret `NOTIFY_NTFY_TOPIC` (남이 추측하기 어려운 긴 영문·숫자) 를 넣고, 휴대폰 ntfy 앱에서 같은 이름의 주제를 구독하면 새 문의마다 푸시가 옵니다.
+- 푸시에는 이름·이메일·상담 내용이 들어가지 않습니다(국가·관심 분야·언어만). 내용은 관리자 화면에서 확인합니다.
+- Slack 을 쓰려면 기존 `NOTIFY_WEBHOOK_URL` 을 그대로 쓰면 됩니다.
