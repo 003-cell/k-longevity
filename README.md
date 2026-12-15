@@ -3,8 +3,8 @@
 ## 프로젝트 개요
 - **이름**: K-LONGEVITY
 - **목표**: 한국 의료 관광 및 장수 플랫폼 (IDEAFIRST)
-- **기술 스택**: Hono + Cloudflare Pages + Vite
-- **배포 플랫폼**: Cloudflare Pages
+- **기술 스택**: Hono + Cloudflare Workers(정적 자산 포함) + Vite
+- **배포 플랫폼**: Cloudflare Workers (GitHub 연동 자동 배포)
 
 ## 주요 기능
 - 🌏 **8개 언어 지원**: KO, EN, JA, ZH, MN, VI, AR, TH (아랍어 RTL 포함)
@@ -66,13 +66,13 @@
 npm ci
 npm run build
 echo "ADMIN_PASSWORD=<로컬 테스트용 값>" > .dev.vars   # git에 올라가지 않음
-npx wrangler pages dev dist --port 3000              # 로컬 D1 사용
+npx wrangler dev --port 3000                         # 로컬 D1 사용
 ```
 
 ## 배포
 - **원본**: GitHub `003-cell/k-longevity` (`main` = 운영)
-- **방식**: Cloudflare Pages Git 연동 — `main`에 병합되면 자동 배포, PR/브랜치마다 미리보기 주소 생성
-- **빌드 설정**: Build command `npm run build`, Output `dist` (프로젝트 이름은 `wrangler.jsonc`의 `name`과 동일한 `k-longevity`)
+- **방식**: Cloudflare Workers Builds(Git 연동) — `main`에 병합되면 자동 배포
+- **빌드 설정**: Build command `npm run build`, Deploy command `npx wrangler deploy` (Worker 이름은 `wrangler.jsonc`의 `name`과 동일한 `k-longevity`)
 - **수정 절차**: 작업 브랜치 → PR → 미리보기 확인 → `main` 병합
 - **도메인**: `www.k-longevity.com` (DNS: 가비아)
 - 네이버 서치어드바이저 소유확인 주소 `/naverfc7fc983d5795dbe9fac3db667e4de87.html` 는 `src/index.tsx` 라우트가 응답합니다 (라우트 삭제 금지)
