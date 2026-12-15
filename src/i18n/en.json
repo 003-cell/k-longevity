@@ -198,6 +198,20 @@
 "h_reg_cert": "View registration certificate",
 "h_reg_short": "Registered Foreign Patient Attraction Agency (Seoul)",
 "h_img_note": "Photos on this site are illustrative and do not show a specific clinic.",
-"c_partner_note": "Official K-LONGEVITY partner clinic. Contact us and we will arrange your consultation, interpretation and schedule with this clinic."
+"c_partner_note": "Official K-LONGEVITY partner clinic. Contact us and we will arrange your consultation, interpretation and schedule with this clinic.",
+"a_by": "By the K-LONGEVITY editorial team",
+"a_published": "Published",
+"a_updated": "Updated",
+"a_min": "{n} min read",
+"a_disc": "This article is general information compiled from the public sources above as of {date}. Rules, prices and policies can change. It is not medical, legal or tax advice. Please confirm details with the hospital, the relevant authority or a qualified professional.",
+"a_cta": "Planning treatment in Korea? Our team can help you compare options and prepare your questions.",
+"a_more": "More guides",
+"a_list_h1": "Medical Tourism in Korea: Guides for International Patients",
+"a_list_desc": "Practical, source-linked guides for international patients planning treatment in Korea: costs, hospital checks, visas and regulations.",
+"a_translated": "Translated from the English original. If the two differ, the English version prevails.",
+"a_en_only": "English",
+"h_g_eyebrow": "Guides for international patients",
+"h_g_h2": "Latest from our knowledge hub",
+"h_g_all": "View all articles →"
 }
 }

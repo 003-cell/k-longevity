@@ -14,6 +14,7 @@ type Env = {
     DB?: D1Database
     ADMIN_PASSWORD?: string
     NOTIFY_WEBHOOK_URL?: string
+    NOTIFY_NTFY_TOPIC?: string
   }
 }
 
@@ -106,6 +107,18 @@ inquiries.post('/consult', async (c) => {
     const text = `[K-LONGEVITY 새 상담 문의]\n이름: ${rec.name}\n국가: ${rec.country}\n이메일: ${rec.email}\n관심: ${rec.interest}\n언어: ${rec.lang}\n내용: ${rec.msg}`
     const p = fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => {})
     try { c.executionCtx.waitUntil(p) } catch { await p }
+  }
+
+  // 휴대폰 푸시 (ntfy 앱). 개인정보·건강정보는 보내지 않고 "새 문의가 왔다"는 사실과 국가·관심분야만 보냅니다.
+  const topic = c.env.NOTIFY_NTFY_TOPIC
+  if (topic) {
+    const where = [rec.country || ipCountry, rec.interest, rec.lang].filter(Boolean).join(' / ')
+    const p2 = fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
+      method: 'POST',
+      headers: { Title: 'K-LONGEVITY: new inquiry', Tags: 'incoming_envelope', Priority: 'high', Click: 'https://www.k-longevity.com/#admin' },
+      body: 'New consultation inquiry' + (where ? ' (' + where + ')' : '') + '. Open the admin panel to read and reply.',
+    }).catch(() => {})
+    try { c.executionCtx.waitUntil(p2) } catch { await p2 }
   }
 
   return c.json({ ok: true })

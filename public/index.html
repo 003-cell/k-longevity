@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -282,7 +282,17 @@ html[dir="rtl"] .hero::before{transform:scaleX(-1)}
 @media(min-width:1181px){.brand{flex-shrink:0}}.nav-links{gap:20px;font-size:13px}
 html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
 .hero h1{max-width:18ch}
-@media(max-width:1180px){.nav-links{display:none}}
+@media(max-width:1180px){
+  .nav{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:0}
+  .nav-links{display:flex;order:3;flex:0 0 100%;gap:24px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:10px;padding:11px 0 12px;border-top:1px solid var(--line);font-size:13.5px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{opacity:.9;flex:0 0 auto}
+  .nav-links a[data-lp="/clinics"]{order:-1;font-weight:600}
+  .nav-links{gap:20px;font-size:13px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);padding-inline-end:28px}
+  html[dir="rtl"] .nav-links{-webkit-mask-image:linear-gradient(270deg,#000 86%,transparent);mask-image:linear-gradient(270deg,#000 86%,transparent)}
+  section,.hero{scroll-margin-top:118px}
+}
+@media(max-width:1180px) and (min-width:761px){.cta-s{display:inline-block}}
 .pillar,.prog{border-radius:12px}
 .pillar{box-shadow:0 1px 2px rgba(42,36,32,.04)}
 .pillar:hover{box-shadow:0 14px 34px rgba(42,36,32,.10)}
@@ -302,6 +312,12 @@ html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
 .bc-area{display:block;margin:0 16px;font-size:12.5px;color:var(--stone)}
 .best-all{margin-top:26px;font-weight:600}.best-all a{color:var(--clay-deep)}
 @media(max-width:560px){.best-home{padding:64px 0 56px}.best-grid{grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}.best-card h3{font-size:17px;margin:4px 12px}.bc-type{margin:12px 12px 0;font-size:10px}.bc-area{margin:0 12px;font-size:11.5px}.bc-badge{font-size:9px;padding:3px 6px;top:8px;inset-inline-start:8px}}
+.guides-home{background:var(--paper);padding:88px 0;border-top:1px solid var(--line)}
+.guides-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:40px}
+.guide-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;transition:.2s}
+.guide-card:hover{border-color:var(--clay);transform:translateY(-3px)}
+.guide-card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;margin:8px 0 10px}
+.guide-card p{font-size:14px;color:var(--stone);margin-bottom:12px}
 .trust-sec{background:var(--paper);padding:88px 0}
 .trust-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
 .trust-cert{margin-top:24px}.trust-cert a{display:inline-block;border:1px solid var(--clay);color:var(--clay-deep);font-weight:600;font-size:14px;padding:11px 20px;border-radius:6px}
@@ -612,7 +628,7 @@ html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
         </select>
         <label data-i18n="f_msg"></label>
         <textarea id="f_msg" rows="4"></textarea>
-        <input type="text" id="f_website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input type="text" id="f_website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none">
         <button type="submit" class="btn solid submit" data-i18n="f_submit"></button>
       </form>
       <div class="c-info">
@@ -780,8 +796,8 @@ const T = {
 en:{
   nav_why:"Why K-Longevity", nav_programs:"Programs", nav_journey:"Your Journey", nav_network:"Global Network", nav_cta:"Free Consultation",
   hero_eyebrow:"Korea Medical & Longevity Platform",
-  hero_h1:"Your longevity, <em>engineered</em> in Seoul.",
-  hero_lead:"K-LONGEVITY connects global patients with Korea's leading stem cell, aesthetic dermatology, and executive health clinics — with one dedicated coordinator managing every step, in your language.",
+  hero_h1:"Your trusted <em>medical partner</em> in Korea.",
+  hero_lead:"Discover the right doctor. Understand every cost. Travel with confidence. Stay supported after you return home.",
   hero_cta1:"Start Your Journey", hero_cta2:"Explore Programs",
   stat1:"Gangnam · Cheongdam, Korea", stat2:"Years of medical growth expertise", stat3:"Languages supported", stat4:"Dedicated coordinator per patient",
   why_eyebrow:"Why K-Longevity", why_h2:"Not an agency. A designed medical journey.",
@@ -826,8 +842,8 @@ en:{
 ko:{
   nav_why:"케이롱제비티", nav_programs:"프로그램", nav_journey:"이용 절차", nav_network:"글로벌 네트워크", nav_cta:"무료 상담",
   hero_eyebrow:"코리아 메디컬 & 롱제비티 플랫폼",
-  hero_h1:"당신의 건강수명을,<br>서울에서 <em>설계</em>합니다.",
-  hero_lead:"케이롱제비티는 해외 환자와 대한민국의 줄기세포·피부미용·프리미엄 건강검진 클리닉을 연결합니다. 전담 코디네이터 1명이 상담부터 귀국 후 사후관리까지, 고객의 언어로 전 과정을 책임집니다.",
+  hero_h1:"한국에서 믿을 수 있는<br><em>의료 파트너</em>.",
+  hero_lead:"나에게 맞는 의료진을 찾고, 모든 비용을 이해하고, 안심하고 한국을 방문하며, 귀국 후에도 이어지는 지원.",
   hero_cta1:"여정 시작하기", hero_cta2:"프로그램 보기",
   stat1:"강남 · 청담, 대한민국", stat2:"년 병원 성장 컨설팅 경험", stat3:"개 언어 지원", stat4:"환자별 전담 코디네이터",
   why_eyebrow:"왜 케이롱제비티인가", why_h2:"에이전시가 아닌, 설계된 의료 여정.",
@@ -872,8 +888,8 @@ ko:{
 ja:{
   nav_why:"K-Longevityとは", nav_programs:"プログラム", nav_journey:"ご利用の流れ", nav_network:"グローバルネットワーク", nav_cta:"無料相談",
   hero_eyebrow:"韓国メディカル＆ロンジェビティ・プラットフォーム",
-  hero_h1:"あなたの健康寿命を、<br>ソウルで<em>設計</em>する。",
-  hero_lead:"K-LONGEVITYは、海外の患者様と韓国の幹細胞・美容皮膚科・プレミアム健診クリニックをつなぐプラットフォームです。専任コーディネーター1名が、ご相談から帰国後のフォローまで、お客様の言語で全行程をサポートします。",
+  hero_h1:"韓国で信頼できる、<br>あなたの<em>医療パートナー</em>。",
+  hero_lead:"あなたに合う医師を見つけ、費用をすべて理解し、安心して渡航し、帰国後もサポートが続きます。",
   hero_cta1:"相談をはじめる", hero_cta2:"プログラムを見る",
   stat1:"江南・清潭、韓国ソウル", stat2:"年のクリニック成長支援の実績", stat3:"ヶ国語対応", stat4:"患者様ごとの専任担当",
   why_eyebrow:"K-Longevityが選ばれる理由", why_h2:"仲介ではなく、設計された医療の旅。",
@@ -918,8 +934,8 @@ ja:{
 zh:{
   nav_why:"为何选择我们", nav_programs:"项目", nav_journey:"服务流程", nav_network:"全球网络", nav_cta:"免费咨询",
   hero_eyebrow:"韩国医疗与长寿健康平台",
-  hero_h1:"您的健康寿命，<br>在首尔精心<em>设计</em>。",
-  hero_lead:"K-LONGEVITY 连接全球客户与韩国领先的干细胞、皮肤美容及高端体检机构。一名专属协调员以您的语言，全程负责从咨询到回国后随访的每一个环节。",
+  hero_h1:"您在韩国值得信赖的<br><em>医疗伙伴</em>。",
+  hero_lead:"找到适合您的医生，清楚了解每一项费用，安心赴韩，回国后仍有持续支持。",
   hero_cta1:"开启您的旅程", hero_cta2:"浏览项目",
   stat1:"韩国首尔 江南·清潭", stat2:"年医疗机构增长咨询经验", stat3:"种语言支持", stat4:"每位客户的专属协调员",
   why_eyebrow:"为何选择 K-Longevity", why_h2:"不是中介，而是精心设计的医疗之旅。",
@@ -964,8 +980,8 @@ zh:{
 mn:{
   nav_why:"Яагаад K-Longevity", nav_programs:"Хөтөлбөр", nav_journey:"Үйлчилгээний дараалал", nav_network:"Олон улсын сүлжээ", nav_cta:"Үнэгүй зөвлөгөө",
   hero_eyebrow:"Солонгосын эмнэлэг ба урт наслалтын платформ",
-  hero_h1:"Таны эрүүл урт наслалтыг<br>Сөүлд <em>төлөвлөнө</em>.",
-  hero_lead:"K-LONGEVITY нь олон улсын үйлчлүүлэгчдийг Солонгосын тэргүүлэх үүдэл эс, арьс гоо сайхан, дээд зэрэглэлийн эрүүл мэндийн үзлэгийн эмнэлгүүдтэй холбодог. Нэг тусгай зохицуулагч эхний зөвлөгөөнөөс эх орондоо буцсаны дараах хяналт хүртэл бүх үе шатыг таны хэлээр хариуцна.",
+  hero_h1:"Солонгос дахь таны итгэлт <em>эмнэлгийн түнш</em>.",
+  hero_lead:"Өөрт тохирох эмчээ ол. Зардал бүрээ ойлго. Итгэлтэй аял. Буцсаны дараа ч дэмжлэг үргэлжилнэ.",
   hero_cta1:"Аяллаа эхлүүлэх", hero_cta2:"Хөтөлбөр үзэх",
   stat1:"Каннам · Чондам, БНСУ", stat2:"жилийн эмнэлгийн өсөлтийн туршлага", stat3:"хэл дэмждэг", stat4:"үйлчлүүлэгч бүрд тусгай зохицуулагч",
   why_eyebrow:"Яагаад K-Longevity вэ", why_h2:"Зуучлагч биш. Төлөвлөгдсөн эмчилгээний аялал.",
@@ -1010,8 +1026,8 @@ mn:{
 vi:{
   nav_why:"Vì sao K-Longevity", nav_programs:"Chương trình", nav_journey:"Quy trình", nav_network:"Mạng lưới toàn cầu", nav_cta:"Tư vấn miễn phí",
   hero_eyebrow:"Nền tảng Y tế & Trường thọ Hàn Quốc",
-  hero_h1:"Tuổi thọ khỏe mạnh của bạn,<br>được <em>thiết kế</em> tại Seoul.",
-  hero_lead:"K-LONGEVITY kết nối khách hàng quốc tế với các phòng khám hàng đầu Hàn Quốc về tế bào gốc, da liễu thẩm mỹ và tầm soát sức khỏe cao cấp. Một điều phối viên chuyên trách đồng hành cùng bạn ở mọi bước, bằng ngôn ngữ của bạn.",
+  hero_h1:"Đối tác <em>y tế đáng tin cậy</em> của bạn tại Hàn Quốc.",
+  hero_lead:"Tìm đúng bác sĩ. Hiểu rõ mọi chi phí. An tâm khi đến Hàn Quốc. Tiếp tục được hỗ trợ sau khi về nước.",
   hero_cta1:"Bắt đầu hành trình", hero_cta2:"Xem chương trình",
   stat1:"Gangnam · Cheongdam, Hàn Quốc", stat2:"năm kinh nghiệm phát triển phòng khám", stat3:"ngôn ngữ được hỗ trợ", stat4:"điều phối viên riêng cho mỗi khách hàng",
   why_eyebrow:"Vì sao chọn K-Longevity", why_h2:"Không phải môi giới. Một hành trình y tế được thiết kế.",
@@ -1056,8 +1072,8 @@ vi:{
 ar:{
   nav_why:"لماذا K-Longevity", nav_programs:"البرامج", nav_journey:"رحلتك", nav_network:"الشبكة العالمية", nav_cta:"استشارة مجانية",
   hero_eyebrow:"منصة كوريا للرعاية الطبية وطول العمر",
-  hero_h1:"صحتك وطول عمرك،<br><em>يُصمَّمان</em> في سول.",
-  hero_lead:"تربط K-LONGEVITY العملاء الدوليين بأفضل عيادات كوريا في الخلايا الجذعية والجلدية التجميلية والفحوصات الصحية الشاملة الراقية — مع منسّق مخصص واحد يتولى كل خطوة بلغتك.",
+  hero_h1:"شريكك <em>الطبي الموثوق</em> في كوريا.",
+  hero_lead:"اعثر على الطبيب المناسب. افهم كل تكلفة. سافر بثقة. واحصل على الدعم بعد عودتك إلى بلدك.",
   hero_cta1:"ابدأ رحلتك", hero_cta2:"استعرض البرامج",
   stat1:"كانغنام · تشونغدام، كوريا", stat2:"سنوات من خبرة تطوير العيادات", stat3:"لغات مدعومة", stat4:"منسّق مخصص لكل عميل",
   why_eyebrow:"لماذا K-Longevity", why_h2:"لسنا وسيطًا، بل رحلة طبية مُصمَّمة.",
@@ -1102,8 +1118,8 @@ ar:{
 th:{
   nav_why:"ทำไมต้อง K-Longevity", nav_programs:"โปรแกรม", nav_journey:"ขั้นตอนการใช้บริการ", nav_network:"เครือข่ายทั่วโลก", nav_cta:"ปรึกษาฟรี",
   hero_eyebrow:"แพลตฟอร์มการแพทย์และการมีอายุยืนแห่งเกาหลี",
-  hero_h1:"สุขภาพและอายุยืนของคุณ<br><em>ออกแบบ</em>ที่โซล",
-  hero_lead:"K-LONGEVITY เชื่อมโยงลูกค้าทั่วโลกกับคลินิกชั้นนำของเกาหลีด้านสเต็มเซลล์ ผิวหนังความงาม และการตรวจสุขภาพระดับพรีเมียม โดยมีผู้ประสานงานส่วนตัวหนึ่งคนดูแลทุกขั้นตอนในภาษาของคุณ",
+  hero_h1:"<em>พันธมิตรทางการแพทย์</em>ที่คุณไว้วางใจได้ในเกาหลี",
+  hero_lead:"พบแพทย์ที่ใช่ เข้าใจทุกค่าใช้จ่าย เดินทางอย่างมั่นใจ และได้รับการดูแลต่อเนื่องหลังกลับประเทศ",
   hero_cta1:"เริ่มต้นการเดินทาง", hero_cta2:"ดูโปรแกรม",
   stat1:"คังนัม · ชองดัม เกาหลีใต้", stat2:"ปีของประสบการณ์พัฒนาคลินิก", stat3:"ภาษาที่รองรับ", stat4:"ผู้ประสานงานส่วนตัวต่อลูกค้า",
   why_eyebrow:"ทำไมต้อง K-Longevity", why_h2:"ไม่ใช่เอเจนซี่ แต่คือการเดินทางทางการแพทย์ที่ถูกออกแบบ",
@@ -1179,15 +1195,21 @@ function setLang(l){
     if(d[k]!==undefined) el.innerHTML = d[k];
   });
   applyCfg();
-  store.set('kl_lang', l);
 }
 function applyCfg(){
   const em = cfgEmail();
   document.querySelectorAll('.cfg-email').forEach(el=>el.textContent=em);
   document.querySelectorAll('.cfg-email-link').forEach(el=>el.href='mailto:'+em);
 }
-document.getElementById('langsel').addEventListener('change', e=>setLang(e.target.value));
-let initial = store.get('kl_lang') || (navigator.language||'ko').slice(0,2);
+// 언어는 주소로 결정: / = English, /ko /ja /zh /mn /vi /ar /th (검색엔진·AI가 언어별 페이지를 따로 읽을 수 있음)
+document.getElementById('langsel').addEventListener('change', e=>{ const v=e.target.value; store.set('kl_lang', v); location.href=(v==='en'?'/':'/'+v)+location.hash; });
+let initial = window.KL_LANG || 'en';
+(function(){ try{
+  if(location.pathname!=='/' && location.pathname!=='/index.html') return;
+  const saved = store.get('kl_lang');
+  const pref = saved || (navigator.language||'en').slice(0,2).toLowerCase();
+  if(pref!=='en' && T[pref]) location.replace('/'+pref+location.hash);
+}catch(e){} })();
 setLang(T[initial]?initial:'en');
 
 /* ═══ 상담 폼 → 서버(D1) 저장. 서버 저장 실패 시에만 메일 앱(mailto)으로 폴백 ═══ */

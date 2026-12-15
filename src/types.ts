@@ -11,6 +11,17 @@ export type Article = {
   body: string // trusted HTML (h2, p, ul, table ...)
   faq: { q: string; a: string }[]
   sources: { name: string; url: string }[]
+  // 번역본 (선택). 키 = 언어 코드(ko, ja, zh, mn, vi, ar, th). 없는 언어는 영어 원문으로 연결됩니다.
+  tr?: Record<string, ArticleTr>
+}
+
+export type ArticleTr = {
+  title: string
+  description: string
+  category: string
+  takeaways: string[]
+  body: string
+  faq: { q: string; a: string }[]
 }
 
 export type TreatmentKey = 'contouring' | 'eyes' | 'nose' | 'lifting' | 'skin' | 'injectables' | 'body' | 'regen' | 'eye-care'

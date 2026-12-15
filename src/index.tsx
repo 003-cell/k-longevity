@@ -6,10 +6,11 @@ import indexHtml from '../public/index.html?raw'
 import { publishedArticles } from './content'
 import { getClinic } from './clinics'
 import { isLang } from './i18n'
+import type { Lang } from './i18n'
 // @ts-ignore
 import uiJs from './client/ui.js?raw'
 import { inquiries } from './inquiries'
-import { clinicsListPage, clinicPage, clinicsHomeBlock, klBootstrap, articlePage, listPage, notFoundPage, homeBlock, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
+import { clinicsListPage, clinicPage, klBootstrap, articlePage, listPage, notFoundPage, renderHome, hasTr, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
@@ -191,12 +192,39 @@ app.get('/:lang/clinics/:slug', (c) => {
 // 문의 위젯 스크립트 (언어별 문구 + 공개 연락처를 서버에서 주입)
 app.get('/kl-ui.js', (c) => c.body(klBootstrap() + uiJs, 200, { 'Content-Type': 'application/javascript; charset=UTF-8', 'Cache-Control': 'public, max-age=300' }))
 
-// 메인 HTML 서빙 (최신 글 블록을 서버에서 삽입)
-const home = (c: any) => c.html(indexHtml.replace('<!--BEST_CLINICS-->', clinicsHomeBlock()).replace('<!--LATEST_ARTICLES-->', homeBlock(publishedArticles())), 200, { 'Cache-Control': 'public, max-age=120' })
-app.get('/', home)
-app.get('/index.html', home)
+// 다국어 아티클: /ko/articles, /ja/articles/<slug> ... 번역이 없는 글은 영어 원문으로 연결
+app.get('/:lang/articles', (c) => {
+  const l = c.req.param('lang')
+  if (l === 'en') return c.redirect('/articles', 301)
+  if (!isLang(l)) return c.html(notFoundPage(), 404)
+  return c.html(listPage(publishedArticles(), l), 200, { 'Cache-Control': CACHE })
+})
+app.get('/:lang/articles/:slug', (c) => {
+  const l = c.req.param('lang')
+  const list = publishedArticles()
+  const a = list.find((x) => x.slug === c.req.param('slug'))
+  if (!isLang(l) || !a) return c.html(notFoundPage(), 404)
+  if (l === 'en' || !hasTr(a, l)) return c.redirect('/articles/' + a.slug, l === 'en' ? 301 : 302)
+  const others = list.filter((x) => x.slug !== a.slug).slice(0, 3)
+  return c.html(articlePage(a, others, l), 200, { 'Cache-Control': CACHE })
+})
+
+// 홈: / = English, /ko /ja /zh /mn /vi /ar /th = 각 언어 (본문을 서버에서 채워 내려줌)
+const home = (lang: Lang) => (c: any) => c.html(renderHome(indexHtml, lang, publishedArticles()), 200, { 'Cache-Control': 'public, max-age=120' })
+app.get('/', home('en'))
+app.get('/index.html', home('en'))
+app.get('/:lang', (c) => {
+  const l = c.req.param('lang')
+  if (l === 'en') return c.redirect('/', 301)
+  if (!isLang(l)) return c.html(notFoundPage(), 404)
+  return home(l)(c)
+})
 
 // 알 수 없는 경로는 404 (soft-404 방지)
-app.all('*', (c) => c.html(notFoundPage(), 404))
+app.all('*', (c) => {
+  const p = new URL(c.req.url).pathname
+  if (p.length > 1 && p.endsWith('/')) return c.redirect(p.replace(/\/+$/, '') || '/', 301)
+  return c.html(notFoundPage(), 404)
+})
 
 export default app
