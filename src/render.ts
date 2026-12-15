@@ -1,5 +1,6 @@
 import type { Article, Clinic, Doctor } from './types'
 import { CLINICS, BEST, CHECKED, TREATMENT_LABELS, isCurated } from './clinics'
+import { REG } from './contact'
 import { LANGS, LANG_NAMES, HL, t, clinicTr, langPath, fmtDateL, widgetDict } from './i18n'
 import { CONTACT } from './contact'
 import type { Lang } from './i18n'
@@ -20,16 +21,18 @@ const publisher = {
   '@type': 'Organization',
   name: SITE_NAME,
   url: SITE,
+  legalName: 'IDEAFIRST Co., Ltd.',
+  identifier: REG.no,
 }
 
 const CSS = `
-:root{--ink:#16130E;--ivory:#FAF7F1;--paper:#F3EEE5;--clay:#C25A2B;--clay-deep:#9E4318;--stone:#8B8272;--line:#E2DACC;--pine:#2E3B33}
+:root{--ink:#0B1B2B;--ivory:#FFFFFF;--paper:#F3F6FA;--clay:#0B5CAB;--clay-deep:#084A8C;--stone:#5F6B7A;--line:#DCE3EB;--pine:#0F2E4A}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Figtree',system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:var(--clay-deep)}a:hover{color:var(--clay)}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 .wide{max-width:1080px}
-header.site{border-bottom:1px solid var(--line);background:rgba(250,247,241,.95)}
+header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1080px}
 .logo{font-weight:700;letter-spacing:.14em;font-size:15px;text-decoration:none;color:var(--ink)}
 .logo span{color:var(--clay)}
@@ -65,7 +68,7 @@ th{background:var(--paper)}
 .card{display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:22px;text-decoration:none;color:var(--ink);margin-bottom:16px;transition:.2s}
 .card:hover{border-color:var(--clay);transform:translateY(-2px)}
 .card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.25;margin:6px 0 8px;font-weight:600}
-.card p{font-size:15px;color:#4a443a;margin:0 0 8px}
+.card p{font-size:15px;color:#3D4856;margin:0 0 8px}
 .card .m{font-size:12.5px;color:var(--stone)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--pine);text-decoration:none}
@@ -79,8 +82,8 @@ a.chip:hover{border-color:var(--clay)}
 .dr .role{font-size:13.5px;color:var(--stone);margin:0 0 8px!important}
 .dr ul{margin:0 0 6px 20px!important;font-size:15px!important}
 .badge{font-size:11.5px;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle;font-weight:600}
-.badge.official{background:#E4EEE7;color:var(--pine)}
-.badge.public{background:#F6E9D8;color:var(--clay-deep)}
+.badge.official{background:#E3EEF9;color:var(--pine)}
+.badge.public{background:#EEF2F6;color:var(--clay-deep)}
 .badge.best{background:var(--clay);color:#fff;margin-left:8px}
 [hidden]{display:none!important}
 .srch{margin:18px 0 4px}.srch input{width:100%;max-width:440px;padding:10px 18px;border:1px solid var(--line);border-radius:99px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
@@ -88,7 +91,7 @@ a.chip:hover{border-color:var(--clay)}
 .cy-list{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 22px}
 .cy-list li{font-size:14.5px;border-bottom:1px dashed var(--line);padding:5px 0;line-height:1.45}
 .cy-list .m{display:block;font-size:12px;color:var(--stone)}
-.dr p.m{font-size:13.5px;color:#4a443a;margin:4px 0 6px}
+.dr p.m{font-size:13.5px;color:#3D4856;margin:4px 0 6px}
 [dir=rtl] .badge.best{margin-left:0;margin-right:8px}
 dl.facts{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:15px;margin:0 0 20px}
 dl.facts dt{color:var(--stone)}dl.facts dd{margin:0}
@@ -108,7 +111,23 @@ body.nl h1{line-height:1.3}
 [dir=rtl] .lsw{margin-left:0;margin-right:18px}
 [dir=rtl] header.site nav a{margin-left:0;margin-right:22px}
 @media(max-width:640px){.hide-m{display:none}header.site nav a{margin-left:12px}.lsw{margin-left:10px}dl.facts{grid-template-columns:1fr}}
-footer.site{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--stone);text-align:center}
+footer.site{border-top:1px solid var(--line);padding:30px 0 34px;font-size:13px;color:var(--stone);text-align:center;background:var(--paper)}
+footer.site .reg{margin:0 0 10px;font-size:12.5px;line-height:1.7;color:var(--ink)}
+footer.site .reg b{font-weight:600}
+header.site{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.logo span{color:var(--clay)}
+.cta,.cta-box a{border-radius:6px}
+.card{border-radius:10px;box-shadow:0 1px 2px rgba(11,27,43,.04)}
+.card:hover{box-shadow:0 10px 28px rgba(11,27,43,.09)}
+.badge.best{display:inline-block;white-space:nowrap;background:var(--pine);color:#fff;letter-spacing:.04em;padding:2px 8px;margin:4px 0 0 0}
+.card .cat{display:block}
+.card .badge.best{margin:6px 0 2px}
+.partner{display:flex;gap:12px;align-items:flex-start;background:#EDF4FB;border:1px solid #C9DDF1;border-left:4px solid var(--clay);border-radius:8px;padding:14px 16px;font-size:15px;margin:0 0 24px;color:var(--ink)}
+[dir=rtl] .partner{border-left:1px solid #C9DDF1;border-right:4px solid var(--clay)}
+.partner a{font-weight:600;white-space:nowrap}
+.best-sec{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 24px 28px;margin:26px 0 34px}
+.best-sec h2{margin-top:0}
+h1,article h2,.card h3{letter-spacing:-.005em}
 `
 
 const FONT_FAM: Partial<Record<Lang, string>> = {
@@ -176,7 +195,9 @@ const headerL = (lang: Lang, switchPath?: string) => `<header class="site"><div 
 <nav><a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a><a class="hide-m" href="/articles">${esc(t(lang, 'nav_articles'))}</a><a class="hide-m" href="/#news">${esc(t(lang, 'nav_stats'))}</a>${switchPath ? langSwitch(lang, switchPath) : ''}<a class="cta" href="/#consult">${esc(t(lang, 'nav_consult'))}</a></nav>
 </div></header>`
 
-const footerL = (lang: Lang, ctx = '') => `<footer class="site"><div class="wrap wide">&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="/articles">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
+const footerL = (lang: Lang, ctx = '') => `<footer class="site"><div class="wrap wide">
+<p class="reg"><b>${esc(t(lang, 'h_reg_short'))}</b> &middot; ${esc(t(lang, 'h_reg_no_l'))} ${REG.no} &middot; <a href="${REG.cert}" target="_blank" rel="noopener">${esc(t(lang, 'h_reg_cert'))}</a><br>${esc(t(lang, 'h_reg_co'))}${lang === 'ko' ? '' : ' ' + REG.companyKo} &middot; ${esc(t(lang, 'h_reg_rep_l'))} ${esc(t(lang, 'h_reg_rep'))} &middot; ${esc(t(lang, 'h_reg_addr'))}</p>
+&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="/articles">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
 <script src="/kl-ui.js" defer${ctx ? ` data-ctx="${esc(ctx)}"` : ''}></script>`
 
 const siteHeader = headerL('en')
@@ -284,23 +305,23 @@ export function notFoundPage(): string {
 // 홈 화면에 삽입되는 최신 글 블록 (서버에서 렌더링 → 크롤러에도 보임)
 export function homeBlock(list: Article[]): string {
   if (!list.length) return ''
-  return `<section id="guides" style="background:#F3EEE5;padding:72px 0;border-top:1px solid #E2DACC">
+  return `<section id="guides" style="background:#F3F6FA;padding:72px 0;border-top:1px solid #DCE3EB">
 <div class="wrap">
-<div class="sec-eyebrow" style="color:#C25A2B;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase">Guides for international patients</div>
+<div class="sec-eyebrow" style="color:#0B5CAB;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase">Guides for international patients</div>
 <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,42px);margin:8px 0 24px;font-weight:600">Latest from our knowledge hub</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
 ${list
   .slice(0, 3)
   .map(
-    (a) => `<a href="/articles/${a.slug}" style="display:block;background:#fff;border:1px solid #E2DACC;border-radius:12px;padding:22px;text-decoration:none;color:#16130E">
-<span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#C25A2B;font-weight:600">${esc(a.category)}</span>
+    (a) => `<a href="/articles/${a.slug}" style="display:block;background:#fff;border:1px solid #DCE3EB;border-radius:12px;padding:22px;text-decoration:none;color:#0B1B2B">
+<span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0B5CAB;font-weight:600">${esc(a.category)}</span>
 <h3 style="font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.25;margin:6px 0 8px;font-weight:600">${esc(a.title)}</h3>
-<p style="font-size:14.5px;color:#4a443a;margin:0 0 8px">${esc(a.description)}</p>
-<span style="font-size:12.5px;color:#8B8272">${fmtDate(a.date)} &middot; ${a.readMins} min read</span></a>`,
+<p style="font-size:14.5px;color:#3D4856;margin:0 0 8px">${esc(a.description)}</p>
+<span style="font-size:12.5px;color:#5F6B7A">${fmtDate(a.date)} &middot; ${a.readMins} min read</span></a>`,
   )
   .join('')}
 </div>
-<p style="margin-top:22px"><a href="/articles" style="color:#9E4318;font-weight:600">View all articles &rarr;</a></p>
+<p style="margin-top:22px"><a href="/articles" style="color:#084A8C;font-weight:600">View all articles &rarr;</a></p>
 </div></section>`
 }
 
@@ -485,7 +506,7 @@ const alts = (path: string) => [...LANGS.map((l) => ({ hl: HL[l], href: langPath
 const bodyCls = (lang: Lang) => (lang === 'en' ? '' : ' class="nl"')
 const aiNote = (lang: Lang) => (lang === 'en' ? '' : `<p class="ainote">${esc(t(lang, 'ai_note'))}</p>`)
 
-const bestBadge = (c: Clinic, lang: Lang) => (c.cyl && c.cyl.best >= 0 ? `<span class="badge best">${esc(t(lang, 'cy_best_badge'))}</span>` : '')
+const bestBadge = (c: Clinic, lang: Lang) => (isCurated(c) ? `<span class="badge best">${esc(t(lang, 'cy_best_badge'))}</span>` : '')
 const areaLabel = (c: Clinic, lang: Lang) => t(lang, 'r_' + (c.rk || 'x'))
 const qAttr = (c: Clinic, lang: Lang) =>
   esc([c.name, c.nameKo, areaLabel(c, 'en'), areaLabel(c, lang), c.rk || '', ...c.doctors.flatMap((d) => [d.name, d.nameKo])].join(' ').toLowerCase())
@@ -556,7 +577,6 @@ const SEARCH_JS = `<script>(function(){var i=document.getElementById('cy-q');if(
 const groupedAll = (lang: Lang) => {
   const groups = new Map<string, Clinic[]>()
   for (const c of CLINICS) {
-    if (c.cyl && c.cyl.best >= 0) continue
     if (isCurated(c)) continue
     const k = c.rk || ''
     if (!groups.has(k)) groups.set(k, [])
@@ -624,13 +644,13 @@ ${aiNote(lang)}
 </ul></section>
 <div class="srch"><input id="cy-q" type="search" placeholder="${esc(t(lang, 'cy_search_ph'))}" aria-label="${esc(t(lang, 'cy_search_ph'))}"></div>
 <p id="cy-none" hidden>${esc(t(lang, 'cy_no_result'))}</p>
-<section id="best-clinics" aria-label="${esc(t(lang, 'cy_best_title'))}"><h2>${esc(t(lang, 'cy_best_title'))}</h2>
+<section id="best-clinics" class="best-sec" aria-label="${esc(t(lang, 'cy_best_title'))}"><h2>${esc(t(lang, 'cy_best_title'))}</h2>
 <p class="meta">${esc(t(lang, 'cy_best_sub'))}</p>
-<div class="grid">${BEST.map((c) => clinicCard(c, lang, true)).join('')}</div></section>
-<section id="checked-clinics" aria-label="${esc(t(lang, 'cy_ver_title'))}"><h2>${esc(t(lang, 'cy_ver_title'))}</h2>
-<p class="meta">${esc(t(lang, 'cy_ver_sub'))}</p>
 <div class="chips">${cats.map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
-<div class="grid">${CHECKED.map((c) => clinicCard(c, lang, true)).join('')}</div></section>
+<div class="grid">${BEST.map((c) => clinicCard(c, lang, true)).join('')}</div></section>
+${CHECKED.length ? `<section id="checked-clinics" aria-label="${esc(t(lang, 'cy_ver_title'))}"><h2>${esc(t(lang, 'cy_ver_title'))}</h2>
+<p class="meta">${esc(t(lang, 'cy_ver_sub'))}</p>
+<div class="grid">${CHECKED.map((c) => clinicCard(c, lang, true)).join('')}</div></section>` : ''}
 <section id="all-clinics" aria-label="${esc(t(lang, 'cy_all_title', { n: rest }))}"><h2>${esc(t(lang, 'cy_all_title', { n: rest }))}</h2>
 <p class="meta">${esc(t(lang, 'cy_all_sub'))}</p>
 ${groupedAll(lang)}</section>
@@ -690,7 +710,7 @@ export function clinicPage(c: Clinic, lang: Lang = 'en'): string {
       ],
     },
   ]
-const sameArea = CLINICS.filter((x) => x.slug !== c.slug && (x.rk || '') === (c.rk || '') && !(x.cyl && x.cyl.best >= 0) === !(c.cyl && c.cyl.best >= 0))
+const sameArea = CLINICS.filter((x) => x.slug !== c.slug && (x.rk || '') === (c.rk || '') && isCurated(x) === isCurated(c))
   const others = [...sameArea, ...CLINICS.filter((x) => x.slug !== c.slug && !sameArea.includes(x))].slice(0, 3)
   const phone = c.phoneIntl ? `<a href="tel:${esc(c.phoneIntl)}">${esc(c.phone)}</a>` : esc(t(lang, 'see_official'))
   const addr = lang === 'ko' ? esc(c.addressKo) : `${esc(c.address)}<br><span lang="ko">${esc(c.addressKo)}</span>`
@@ -714,6 +734,7 @@ ${headerL(lang, '/clinics/' + c.slug)}
 <p class="meta">${esc(v.area)} &middot; ${esc(t(lang, isCurated(c) ? 'c_checked' : 'cy_checked'))} <time datetime="${c.verified}">${esc(date)}</time></p>
 ${imgTag(c, lang, 'cimg hero')}
 ${aiNote(lang)}
+${isCurated(c) ? `<p class="partner"><span>${esc(t(lang, 'c_partner_note'))} <a href="/#consult">${esc(t(lang, 'btn_consult'))} &rarr;</a></span></p>` : ''}
 <section class="takeaways" aria-label="${esc(t(lang, 'key_takeaways'))}"><h2>${esc(t(lang, 'key_takeaways'))}</h2><ul>
 <li>${esc(firstSentence(v.summary))}</li>
 ${v.mainTreatments.length ? `<li>${esc(t(lang, 'c_k2', { list: v.mainTreatments.slice(0, 3).join('; ') }))}</li>` : ''}
@@ -756,21 +777,46 @@ ${footerL(lang, c.name)}
 
 // 홈 화면 파트너 클리닉 블록 (서버 렌더링=영문, 이후 kl-ui.js가 선택 언어로 치환)
 export function clinicsHomeBlock(): string {
-  return `<section id="clinics" style="background:#FAF7F1;padding:72px 0;border-top:1px solid #E2DACC">
+  return `<section id="clinics" class="best-home">
 <div class="wrap">
-<div data-wi18n="h_eyebrow" style="color:#C25A2B;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase">Partner clinics &amp; doctors</div>
-<h2 data-wi18n="h_h2" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,42px);margin:8px 0 8px;font-weight:600">Meet the doctors behind the clinics</h2>
-<p data-wi18n="h_p" style="margin:0 0 24px;color:#4a443a;font-size:15px">Doctor introductions and main treatments, summarised from each clinic's official website.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+<div class="sec-eyebrow" data-wi18n="h_eyebrow">BEST Clinics &middot; Official partners</div>
+<h2 data-wi18n="h_h2">Our partner clinics in Seoul</h2>
+<p class="sec-sub" data-wi18n="h_p">Clinics we work with under direct partnership agreements, with doctor introductions and main treatment areas.</p>
+<div class="best-grid">
 ${HOME.map(
-  (c) => `<a href="/clinics/${c.slug}" data-lp="/clinics/${c.slug}" style="display:block;background:#fff;border:1px solid #E2DACC;border-radius:12px;padding:18px;text-decoration:none;color:#16130E">
-<img src="${imgUrl(c)}" width="800" height="600" loading="lazy" decoding="async" alt="${esc(c.name)}" style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid #E2DACC;border-radius:8px;background:#F3EEE5;margin:0 0 12px">
-<span data-ct="${c.slug}" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#C25A2B;font-weight:600">${esc(c.type)}</span>
-<h3 data-cn="${c.slug}" style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.25;margin:5px 0 4px;font-weight:600">${esc(c.name)}</h3>
-<span data-ca="${c.slug}" style="font-size:13px;color:#8B8272">${[c.nameKo, c.area].filter(Boolean).map(esc).join(' &middot; ')}</span></a>`,
+  (c) => `<a class="best-card" href="/clinics/${c.slug}" data-lp="/clinics/${c.slug}">
+<img src="${imgUrl(c)}" width="800" height="600" loading="lazy" decoding="async" alt="${esc(c.name)}">
+<span class="bc-badge" data-wi18n="cy_best_badge">BEST &middot; Official partner</span>
+<span class="bc-type" data-ct="${c.slug}">${esc(c.type)}</span>
+<h3 data-cn="${c.slug}">${esc(c.name)}</h3>
+<span class="bc-area" data-ca="${c.slug}">${[c.nameKo, c.area].filter(Boolean).map(esc).join(' &middot; ')}</span></a>`,
 ).join('')}
 </div>
-<p style="margin-top:22px"><a href="/clinics" data-lp="/clinics" data-wi18n="h_all" style="color:#9E4318;font-weight:600">View all clinics and doctors &rarr;</a></p>
+<p class="best-all"><a href="/clinics" data-lp="/clinics" data-wi18n="h_all">View all clinics and doctors &rarr;</a></p>
+</div></section>
+${trustHomeBlock()}`
+}
+
+// 홈 화면 등록·신뢰 블록 (서버 렌더링=영문, 이후 kl-ui.js가 선택 언어로 치환)
+export function trustHomeBlock(): string {
+  const row = (lk: string, l: string, v: string, vk = '') => `<div><dt data-wi18n="${lk}">${l}</dt><dd${vk ? ` data-wi18n="${vk}"` : ''}>${v}</dd></div>`
+  return `<section id="trust" class="trust-sec">
+<div class="wrap trust-grid">
+<div>
+<div class="sec-eyebrow" data-wi18n="h_reg_eyebrow">Registration &amp; trust</div>
+<h2 data-wi18n="h_reg_title">A registered, accountable partner in Korea</h2>
+<p class="sec-sub" data-wi18n="h_reg_lead">K-LONGEVITY is operated by IDEAFIRST Co., Ltd., registered with the Seoul Metropolitan Government to attract international patients under Korean law.</p>
+<p class="trust-cert"><a href="${REG.cert}" target="_blank" rel="noopener" data-wi18n="h_reg_cert">View registration certificate</a></p>
+</div>
+<dl class="trust-facts">
+${row('h_reg_type_l', 'Status', 'Registered Foreign Patient Attraction Agency', 'h_reg_type')}
+${row('h_reg_no_l', 'Registration No.', REG.no)}
+${row('h_reg_auth_l', 'Issued by', 'Seoul Metropolitan Government', 'h_reg_auth')}
+${row('h_reg_valid_l', 'Valid', REG.validFrom + ' – ' + REG.validTo)}
+${row('h_reg_co_l', 'Operator', 'IDEAFIRST Co., Ltd.', 'h_reg_co')}
+${row('h_reg_rep_l', 'Representative', 'Yoon Je-woo', 'h_reg_rep')}
+${row('h_reg_addr_l', 'Address', '6F, 602 Yeongdong-daero, Gangnam-gu, Seoul, Republic of Korea', 'h_reg_addr')}
+</dl>
 </div></section>`
 }
 

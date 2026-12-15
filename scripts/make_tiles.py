@@ -4,12 +4,14 @@ from PIL import Image, ImageDraw, ImageFont
 import json, os
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'static', 'clinics')
 W, H = 1200, 900
-PAPER, LINE, CLAY, PINE, STONE = '#F3EEE5', '#E2DACC', '#C25A2B', '#2E3B33', '#8B8272'
+PAPER, LINE, CLAY, PINE, STONE = '#F3F6FA', '#DCE3EB', '#0B5CAB', '#0F2E4A', '#5F6B7A'
 CG, FG = '/tmp/fonts/cg.ttf', '/tmp/fonts/fg.ttf'
 KO = '/usr/share/fonts/truetype/nanum/NanumMyeongjo.ttf'
+if not os.path.exists(KO):
+    KO = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'  # index 1 = KR
 
 def font(path, size, var=None):
-    f = ImageFont.truetype(path, size)
+    f = ImageFont.truetype(path, size, index=1 if path.endswith('.ttc') else 0)
     if var:
         f.set_variation_by_name(var)
     return f

@@ -54,6 +54,6 @@ export const widgetDict = () =>
   Object.fromEntries(
     LANGS.map((l) => [
       l,
-      Object.fromEntries(Object.keys(DATA.en.ui).filter((k) => /^(w_|q_|h_|nav_clinics)/.test(k)).map((k) => [k, t(l, k)])),
+      Object.fromEntries(Object.keys(DATA.en.ui).filter((k) => /^(w_|q_|h_|nav_clinics|cy_best_badge)/.test(k)).map((k) => [k, t(l, k)])),
     ]),
   )

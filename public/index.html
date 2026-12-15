@@ -10,14 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#16130E;
-  --ivory:#FAF7F1;
-  --paper:#F3EEE5;
-  --clay:#C25A2B;
-  --clay-deep:#9E4318;
-  --stone:#8B8272;
-  --line:#E2DACC;
-  --pine:#2E3B33;
+  --ink:#0B1B2B;
+  --ivory:#FFFFFF;
+  --paper:#F3F6FA;
+  --clay:#0B5CAB;
+  --clay-deep:#084A8C;
+  --stone:#5F6B7A;
+  --line:#DCE3EB;
+  --pine:#0F2E4A;
   --serif:'Cormorant Garamond','Noto Serif KR',serif;
   --sans:'Figtree','Noto Sans KR',sans-serif;
 }
@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
 /* ── Header ── */
-header{position:sticky;top:0;z-index:100;background:rgba(250,247,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:34px;width:auto}
@@ -56,8 +56,8 @@ html[dir="rtl"] .langsel{background-position:left 14px center;padding:8px 16px 8
 .hero .wrap{position:relative;z-index:2;padding-top:110px;padding-bottom:120px}
 .rings{position:absolute;right:-180px;top:50%;transform:translateY(-50%);z-index:1;opacity:.9}
 html[dir="rtl"] .rings{right:auto;left:-180px}
-.rings circle{fill:none;stroke:rgba(250,247,241,.10);stroke-width:1}
-.rings .r-clay{stroke:rgba(194,90,43,.45);stroke-width:1.4;animation:breathe 7s ease-in-out infinite}
+.rings circle{fill:none;stroke:rgba(255,255,255,.10);stroke-width:1}
+.rings .r-clay{stroke:rgba(11,92,171,.45);stroke-width:1.4;animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.045);opacity:1}}
 @media(prefers-reduced-motion:reduce){.rings .r-clay{animation:none}}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;color:var(--clay);text-transform:uppercase;margin-bottom:26px}
@@ -65,22 +65,22 @@ html[lang="ar"] .eyebrow, html[lang="th"] .eyebrow{letter-spacing:.08em}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,74px);line-height:1.12;letter-spacing:-0.01em;max-width:16ch}
 .hero h1 em{font-style:italic;color:var(--clay)}
 html[lang="ar"] .hero h1 em, html[lang="th"] .hero h1 em{font-style:normal}
-.hero p.lead{margin-top:28px;max-width:54ch;font-size:17px;font-weight:300;color:rgba(250,247,241,.78)}
+.hero p.lead{margin-top:28px;max-width:54ch;font-size:17px;font-weight:300;color:rgba(255,255,255,.78)}
 .hero-cta{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
 .btn{display:inline-block;padding:15px 32px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.05em;transition:.2s;text-align:center}
 .btn.solid{background:var(--clay);color:#fff}
 .btn.solid:hover{background:var(--clay-deep)}
-.btn.ghost{border:1px solid rgba(250,247,241,.35);color:var(--ivory)}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:var(--ivory)}
 .btn.ghost:hover{border-color:var(--ivory)}
-.hero-langs{margin-top:64px;font-size:12px;letter-spacing:.14em;color:rgba(250,247,241,.45)}
+.hero-langs{margin-top:64px;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.45)}
 
 /* ── Stats ── */
 .stats{background:var(--pine);color:var(--ivory)}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:44px;padding-bottom:44px}
-.stat{padding:0 28px;border-inline-start:1px solid rgba(250,247,241,.15)}
+.stat{padding:0 28px;border-inline-start:1px solid rgba(255,255,255,.15)}
 .stat:first-child{border-inline-start:0;padding-inline-start:0}
 .stat b{display:block;font-family:var(--serif);font-size:40px;font-weight:500;line-height:1}
-.stat span{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.06em;color:rgba(250,247,241,.65)}
+.stat span{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.06em;color:rgba(255,255,255,.65)}
 @media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:34px}.stat:nth-child(3){border-inline-start:0;padding-inline-start:0}}
 
 /* ── Sections ── */
@@ -131,9 +131,9 @@ html[lang="ar"] .pillar .tag, html[lang="th"] .pillar .tag{letter-spacing:.06em}
 
 /* Network */
 .net-sec{background:var(--ink);color:var(--ivory)}
-.net-sec .sec-sub{color:rgba(250,247,241,.6)}
+.net-sec .sec-sub{color:rgba(255,255,255,.6)}
 .flags{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
-.flag{border:1px solid rgba(250,247,241,.22);border-radius:99px;padding:11px 22px;font-size:14px;letter-spacing:.03em;transition:.2s}
+.flag{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:11px 22px;font-size:14px;letter-spacing:.03em;transition:.2s}
 .flag:hover{border-color:var(--clay);color:var(--clay)}
 
 /* Consultation */
@@ -152,14 +152,14 @@ html[lang="ar"] .pillar .tag, html[lang="th"] .pillar .tag{letter-spacing:.06em}
 @media(max-width:900px){.consult .box{grid-template-columns:1fr;padding:36px 26px}}
 
 /* Footer */
-footer{background:var(--ink);color:rgba(250,247,241,.7);padding:72px 0 44px;font-size:13.5px}
-.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(250,247,241,.12)}
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:72px 0 44px;font-size:13.5px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
 .f-top img{height:60px;width:auto;filter:invert(1) brightness(1.6);margin-bottom:18px}
 .f-top h5{color:var(--ivory);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
 .f-top a{display:block;padding:5px 0;opacity:.75}
 .f-top a:hover{opacity:1;color:var(--clay)}
-.disclaimer{margin-top:36px;font-size:12px;line-height:1.7;color:rgba(250,247,241,.45);max-width:90ch}
-.copy{margin-top:26px;font-size:12px;color:rgba(250,247,241,.4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.disclaimer{margin-top:36px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.45);max-width:90ch}
+.copy{margin-top:26px;font-size:12px;color:rgba(255,255,255,.4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .adm-dot{opacity:.35;cursor:pointer}
 .adm-dot:hover{opacity:.9;color:var(--clay)}
 @media(max-width:860px){.f-top{grid-template-columns:1fr 1fr}}
@@ -187,7 +187,7 @@ footer{background:var(--ink);color:rgba(250,247,241,.7);padding:72px 0 44px;font
 .adm-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
 .adm-card .hint{font-size:12.5px;color:var(--stone);margin-bottom:16px;line-height:1.6}
 .adm-note{background:#FBF3E4;border:1px solid #EAD9B4;border-radius:12px;padding:16px 20px;font-size:13px;line-height:1.7;color:#6B5A33;margin-bottom:22px}
-.adm-note b{color:#9E4318}
+.adm-note b{color:#084A8C}
 table.db{width:100%;border-collapse:collapse;font-size:13px}
 table.db th{text-align:left;background:#1F3864;color:#fff;padding:10px 12px;font-weight:600;white-space:nowrap}
 table.db td{padding:10px 12px;border-bottom:1px solid #EEE8DA;vertical-align:top}
@@ -231,7 +231,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
 .reddit-comments{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--stone)}
 .reddit-author{font-size:11px;color:var(--stone);margin-left:auto}
 
-.reddit-skeleton{background:linear-gradient(90deg,#f0ebe1 25%,#e8e1d5 50%,#f0ebe1 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:14px;height:170px}
+.reddit-skeleton{background:linear-gradient(90deg,#eef2f6 25%,#e2e8ef 50%,#eef2f6 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:14px;height:170px}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
 .reddit-meta{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:13px;color:var(--stone);flex-wrap:wrap}
@@ -255,7 +255,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
 .bar-row{display:grid;grid-template-columns:minmax(84px,30%) 1fr minmax(78px,auto);align-items:center;gap:10px;margin:9px 0;font-size:12.5px}
 .bar-label{color:var(--ink)}
 .bar-track{background:#F0EBE1;border-radius:99px;height:14px;overflow:hidden}
-.bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--pine),#4f8a6e);border-radius:99px;min-width:3px}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--pine),#2F7FD0);border-radius:99px;min-width:3px}
 .bar-val{font-size:11.5px;font-weight:600;color:var(--ink);text-align:end;white-space:nowrap}
 .stats-note{margin-top:22px;font-size:12px;color:var(--stone);line-height:1.65}
 .stats-src{margin-top:8px;font-size:12.5px;color:var(--stone);display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -263,6 +263,57 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
 .reddit-block{margin-top:56px;padding-top:34px;border-top:1px solid #E4DDCE}
 .reddit-block h3{font-size:17px;font-weight:700;color:var(--ink);margin:0}
 
+
+/* ── 2026-12 brand refresh: clinical navy / white / blue (Mayo Clinic · Swiss Medica tone) ── */
+:root{--accent-dark:#9CC8F5}
+.hero{background:#07182A url('/static/brand/hero.webp') right center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,24,42,.96) 0%,rgba(7,24,42,.88) 38%,rgba(7,24,42,.42) 70%,rgba(7,24,42,.18) 100%)}
+html[dir="rtl"] .hero{background-position:left center}
+html[dir="rtl"] .hero::before{transform:scaleX(-1)}
+.hero .rings{display:none}
+.hero .eyebrow,.hero h1 em{color:var(--accent-dark)}
+.hero h1 em{font-style:normal}
+.hero-reg{position:relative;z-index:2;display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:38px;padding:10px 16px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:rgba(7,24,42,.55);font-size:12.5px;letter-spacing:.02em;color:rgba(255,255,255,.86)}
+.hero-reg b{color:#fff;font-weight:600}
+.hero-reg i{font-style:normal;color:var(--accent-dark)}
+.hero-langs{margin-top:28px}
+@media(max-width:760px){.hero{background-position:72% center}.hero::before{background:linear-gradient(180deg,rgba(7,24,42,.92),rgba(7,24,42,.86))}}
+.btn,.cta-s{border-radius:6px}
+@media(min-width:1181px){.brand{flex-shrink:0}}.nav-links{gap:20px;font-size:13px}
+html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
+.hero h1{max-width:18ch}
+@media(max-width:1180px){.nav-links{display:none}}
+.pillar,.prog{border-radius:12px}
+.pillar{box-shadow:0 1px 2px rgba(11,27,43,.04)}
+.pillar:hover{box-shadow:0 14px 34px rgba(11,27,43,.10)}
+.prog{padding:0 0 26px;overflow:hidden;background:#fff}
+.prog img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.prog .num,.prog h4,.prog p{padding:0 22px}
+.prog .num{margin-top:20px;font-style:normal;letter-spacing:.12em}
+.img-note{margin-top:18px;font-size:12px;color:var(--stone)}
+.best-home{background:#fff;padding:96px 0 88px;border-bottom:1px solid var(--line)}
+.best-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:44px}
+.best-card{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 0 18px;overflow:hidden;transition:.2s}
+.best-card:hover{border-color:var(--clay);transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,27,43,.10)}
+.best-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line);background:var(--paper)}
+.bc-badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--pine);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:4px 8px}
+.bc-type{display:block;margin:14px 16px 0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--clay)}
+.best-card h3{margin:5px 16px 4px;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25}
+.bc-area{display:block;margin:0 16px;font-size:12.5px;color:var(--stone)}
+.best-all{margin-top:26px;font-weight:600}.best-all a{color:var(--clay-deep)}
+@media(max-width:560px){.best-home{padding:64px 0 56px}.best-grid{grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}.best-card h3{font-size:17px;margin:4px 12px}.bc-type{margin:12px 12px 0;font-size:10px}.bc-area{margin:0 12px;font-size:11.5px}.bc-badge{font-size:9px;padding:3px 6px;top:8px;inset-inline-start:8px}}
+.trust-sec{background:var(--paper);padding:88px 0}
+.trust-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.trust-cert{margin-top:24px}.trust-cert a{display:inline-block;border:1px solid var(--clay);color:var(--clay-deep);font-weight:600;font-size:14px;padding:11px 20px;border-radius:6px}
+.trust-cert a:hover{background:var(--clay);color:#fff}
+.trust-facts{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 26px}
+.trust-facts div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.trust-facts div:last-child{border-bottom:0}
+.trust-facts dt{color:var(--stone)}.trust-facts dd{font-weight:600;color:var(--ink)}
+@media(max-width:860px){.trust-grid{grid-template-columns:1fr;gap:30px}.trust-facts div{grid-template-columns:1fr;gap:2px}}
+.net-sec .sec-eyebrow,footer .sec-eyebrow{color:var(--accent-dark)}
+.f-reg{margin-top:30px;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.72)}
+.f-reg b{color:#fff;font-weight:600}.f-reg a{text-decoration:underline;color:rgba(255,255,255,.86)}
 </style>
 <link rel="canonical" href="https://www.k-longevity.com/">
 <meta property="og:type" content="website">
@@ -270,8 +321,10 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
 <meta property="og:title" content="K-LONGEVITY | Korea Medical &amp; Longevity Platform">
 <meta property="og:description" content="Korea's premium medical travel &amp; longevity platform for international patients: stem cell, aesthetic dermatology, executive health screening. 8 languages.">
 <meta property="og:url" content="https://www.k-longevity.com/">
+<meta property="og:image" content="https://www.k-longevity.com/static/brand/hero.webp">
+<meta name="theme-color" content="#0B1B2B">
 <link rel="alternate" type="application/rss+xml" title="K-LONGEVITY Articles" href="https://www.k-longevity.com/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"K-LONGEVITY","url":"https://www.k-longevity.com/","parentOrganization":{"@type":"Organization","name":"IDEAFIRST"},"email":"ko.longevity@gmail.com"},{"@type":"WebSite","name":"K-LONGEVITY","url":"https://www.k-longevity.com/","inLanguage":["ko","en","ja","zh","mn","vi","ar","th"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"K-LONGEVITY","url":"https://www.k-longevity.com/","legalName":"IDEAFIRST Co., Ltd.","identifier":"A-2026-01-01-07273","address":{"@type":"PostalAddress","streetAddress":"6F, 602 Yeongdong-daero, Gangnam-gu","addressLocality":"Seoul","addressCountry":"KR"},"parentOrganization":{"@type":"Organization","name":"IDEAFIRST"},"email":"ko.longevity@gmail.com"},{"@type":"WebSite","name":"K-LONGEVITY","url":"https://www.k-longevity.com/","inLanguage":["ko","en","ja","zh","mn","vi","ar","th"]}]}</script>
 </head>
 <body>
 
@@ -321,6 +374,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
       <a class="btn solid" href="#consult" data-i18n="hero_cta1"></a>
       <a class="btn ghost" href="#programs" data-i18n="hero_cta2"></a>
     </div>
+    <div class="hero-reg"><b data-wi18n="h_reg_short">Registered Foreign Patient Attraction Agency (Seoul)</b><span><span data-wi18n="h_reg_no_l">Registration No.</span> <i>A-2026-01-01-07273</i></span></div>
     <div class="hero-langs">ENGLISH · 한국어 · 日本語 · 中文 · МОНГОЛ · TIẾNG VIỆT · العربية · ไทย</div>
   </div>
 </div>
@@ -333,6 +387,8 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
     <div class="stat"><b>1:1</b><span data-i18n="stat4"></span></div>
   </div>
 </div>
+
+<!--BEST_CLINICS-->
 
 <section id="why">
   <div class="wrap">
@@ -368,11 +424,12 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
     <h2 data-i18n="pr_h2"></h2>
     <p class="sec-sub" data-i18n="pr_sub"></p>
     <div class="programs">
-      <div class="prog"><div class="num">I.</div><h4 data-i18n="pr1_h"></h4><p data-i18n="pr1_p"></p></div>
-      <div class="prog"><div class="num">II.</div><h4 data-i18n="pr2_h"></h4><p data-i18n="pr2_p"></p></div>
-      <div class="prog"><div class="num">III.</div><h4 data-i18n="pr3_h"></h4><p data-i18n="pr3_p"></p></div>
-      <div class="prog"><div class="num">IV.</div><h4 data-i18n="pr4_h"></h4><p data-i18n="pr4_p"></p></div>
+      <div class="prog"><img src="/static/brand/prog-regen.webp" width="800" height="600" loading="lazy" decoding="async" alt="Laboratory glassware (illustrative)"><div class="num">I.</div><h4 data-i18n="pr1_h"></h4><p data-i18n="pr1_p"></p></div>
+      <div class="prog"><img src="/static/brand/prog-derm.webp" width="800" height="600" loading="lazy" decoding="async" alt="Dermatology treatment room (illustrative)"><div class="num">II.</div><h4 data-i18n="pr2_h"></h4><p data-i18n="pr2_p"></p></div>
+      <div class="prog"><img src="/static/brand/prog-screen.webp" width="800" height="600" loading="lazy" decoding="async" alt="Health screening suite (illustrative)"><div class="num">III.</div><h4 data-i18n="pr3_h"></h4><p data-i18n="pr3_p"></p></div>
+      <div class="prog"><img src="/static/brand/prog-longevity.webp" width="800" height="600" loading="lazy" decoding="async" alt="Consultation room (illustrative)"><div class="num">IV.</div><h4 data-i18n="pr4_h"></h4><p data-i18n="pr4_p"></p></div>
     </div>
+    <p class="img-note" data-wi18n="h_img_note">Interior and laboratory images on this site are illustrative.</p>
   </div>
 </section>
 
@@ -540,6 +597,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
         <a data-i18n="ci_locv" style="cursor:default"></a>
       </div>
     </div>
+    <p class="f-reg"><b data-wi18n="h_reg_short">Registered Foreign Patient Attraction Agency (Seoul)</b> &middot; <span data-wi18n="h_reg_no_l">Registration No.</span> A-2026-01-01-07273 &middot; <span data-wi18n="h_reg_valid_l">Valid</span> 2026-09-23 – 2029-09-22 &middot; <a href="/static/brand/registration-certificate.webp" target="_blank" rel="noopener" data-wi18n="h_reg_cert">View registration certificate</a><br><span data-wi18n="h_reg_co">IDEAFIRST Co., Ltd.</span> (주)아이디어퍼스트 &middot; <span data-wi18n="h_reg_rep_l">Representative</span> <span data-wi18n="h_reg_rep">Yoon Je-woo</span> &middot; <span data-wi18n="h_reg_addr">6F, 602 Yeongdong-daero, Gangnam-gu, Seoul, Republic of Korea</span></p>
     <p class="disclaimer" data-i18n="ft_disclaimer"></p>
     <div class="copy">
       <span>© 2026 IDEAFIRST · K-LONGEVITY. All Rights Reserved.</span>
