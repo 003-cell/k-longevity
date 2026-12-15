@@ -5,7 +5,10 @@ import { cors } from 'hono/cors'
 import indexHtml from '../public/index.html?raw'
 import { publishedArticles } from './content'
 import { getClinic } from './clinics'
-import { clinicsListPage, clinicPage, clinicsHomeBlock, articlePage, listPage, notFoundPage, homeBlock, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
+import { isLang } from './i18n'
+// @ts-ignore
+import uiJs from './client/ui.js?raw'
+import { clinicsListPage, clinicPage, clinicsHomeBlock, klBootstrap, articlePage, listPage, notFoundPage, homeBlock, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
@@ -158,12 +161,30 @@ app.get('/articles/:slug', (c) => {
   return c.html(articlePage(a, others), 200, { 'Cache-Control': CACHE })
 })
 
-app.get('/clinics', (c) => c.html(clinicsListPage(), 200, { 'Cache-Control': CACHE }))
+app.get('/clinics', (c) => c.html(clinicsListPage('en'), 200, { 'Cache-Control': CACHE }))
 app.get('/clinics/:slug', (c) => {
   const cl = getClinic(c.req.param('slug'))
   if (!cl) return c.html(notFoundPage(), 404)
-  return c.html(clinicPage(cl), 200, { 'Cache-Control': CACHE })
+  return c.html(clinicPage(cl, 'en'), 200, { 'Cache-Control': CACHE })
 })
+
+// 다국어 클리닉 페이지: /ko/clinics, /ja/clinics/... (en 은 기본 경로로 301)
+app.get('/:lang/clinics', (c) => {
+  const l = c.req.param('lang')
+  if (l === 'en') return c.redirect('/clinics', 301)
+  if (!isLang(l)) return c.html(notFoundPage(), 404)
+  return c.html(clinicsListPage(l), 200, { 'Cache-Control': CACHE })
+})
+app.get('/:lang/clinics/:slug', (c) => {
+  const l = c.req.param('lang')
+  const cl = getClinic(c.req.param('slug'))
+  if (l === 'en' && cl) return c.redirect('/clinics/' + cl.slug, 301)
+  if (!isLang(l) || !cl) return c.html(notFoundPage(), 404)
+  return c.html(clinicPage(cl, l), 200, { 'Cache-Control': CACHE })
+})
+
+// 문의 위젯 스크립트 (언어별 문구 + 공개 연락처를 서버에서 주입)
+app.get('/kl-ui.js', (c) => c.body(klBootstrap() + uiJs, 200, { 'Content-Type': 'application/javascript; charset=UTF-8', 'Cache-Control': 'public, max-age=300' }))
 
 // 메인 HTML 서빙 (최신 글 블록을 서버에서 삽입)
 const home = (c: any) => c.html(indexHtml.replace('<!--LATEST_ARTICLES-->', clinicsHomeBlock() + homeBlock(publishedArticles())), 200, { 'Cache-Control': 'public, max-age=120' })

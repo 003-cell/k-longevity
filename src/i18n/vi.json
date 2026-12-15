@@ -1,0 +1,544 @@
+{
+"ui": {
+"nav_clinics": "Phòng khám",
+"nav_articles": "Bài viết",
+"nav_stats": "Thống kê bệnh nhân",
+"nav_consult": "Tư vấn miễn phí",
+"nav_guides": "Cẩm nang",
+"crumb_home": "Trang chủ",
+"lang_label": "Ngôn ngữ",
+"footer_note": "Thông tin trên trang web này chỉ mang tính tổng quát và không phải là lời khuyên y tế.",
+"footer_partner": "Phòng khám đối tác",
+"footer_articles": "Tất cả bài viết",
+"ai_note": "Trang này được dịch từ tiếng Anh bằng AI. Trang web chính thức của phòng khám là nguồn thông tin gốc.",
+"key_takeaways": "Điểm chính",
+"btn_consult": "Yêu cầu tư vấn miễn phí",
+"l_title": "Phòng khám & bác sĩ tại Seoul dành cho bệnh nhân quốc tế",
+"l_meta": "{n} phòng khám · thông tin giới thiệu bác sĩ và các phương pháp điều trị chính được tóm tắt từ trang web chính thức của từng phòng khám · kiểm tra lần cuối ngày {date}",
+"l_desc": "Danh bạ {n} phòng khám tại Seoul với thông tin giới thiệu bác sĩ và các phương pháp điều trị chính, được tổng hợp từ trang web chính thức của từng phòng khám: phẫu thuật thẩm mỹ, da liễu, nhãn khoa và chống lão hóa.",
+"l_k1": "Mỗi trang đều có liên kết đến trang web chính thức của phòng khám, là nguồn thông tin gốc về bác sĩ, giá và giờ làm việc.",
+"l_k2": "Hồ sơ bác sĩ được đánh dấu \"Trang web chính thức\" do chính phòng khám cung cấp; \"Hồ sơ công khai\" nghĩa là chúng tôi không thể truy cập nội dung trang chính thức và bạn nên xác nhận lại thông tin.",
+"l_k3": "Chúng tôi không đăng xếp hạng, đánh giá hoặc ảnh trước/sau điều trị. Kết quả khác nhau tùy từng bệnh nhân và mọi thủ thuật đều có rủi ro.",
+"l_cta": "Bạn chưa biết phòng khám nào phù hợp với mục tiêu của mình? Hãy cho chúng tôi biết bạn đang cân nhắc điều gì để chúng tôi hỗ trợ bạn so sánh.",
+"l_disc": "Thông tin được tổng hợp từ trang web chính thức của các phòng khám và hồ sơ công khai tính đến ngày {date}, và có thể thay đổi. Danh bạ này không phải là lời khuyên y tế, bảng xếp hạng hay sự khuyến nghị. Vui lòng xác nhận thông tin chi tiết trực tiếp với phòng khám.",
+"l_doctors_n": "Có hồ sơ của {n} bác sĩ",
+"c_title": "{name} ({nameKo}): Bác sĩ & các phương pháp điều trị chính",
+"c_desc": "{name} tại {area}: thông tin giới thiệu bác sĩ ({docs}) và các phương pháp điều trị chính, được tóm tắt từ trang web chính thức.",
+"c_checked": "Lần đối chiếu gần nhất với trang web chính thức",
+"c_k2": "Lĩnh vực chính: {list}.",
+"c_k3": "Bác sĩ có hồ sơ giới thiệu ({n}): {docs}.",
+"c_about": "Giới thiệu phòng khám",
+"f_location": "Vị trí",
+"f_area": "Khu vực",
+"f_phone": "Điện thoại",
+"f_hours": "Giờ làm việc",
+"f_official": "Trang web chính thức",
+"c_main": "Các phương pháp điều trị chính",
+"c_doctors": "Bác sĩ",
+"c_fullteam": "Toàn bộ đội ngũ y tế trên trang web chính thức",
+"c_related": "Cẩm nang liên quan (tiếng Anh)",
+"c_faq": "Câu hỏi thường gặp",
+"c_sources": "Nguồn thông tin",
+"c_official_src": "Trang web chính thức của {nameKo}",
+"c_team_src": "Trang chính thức về đội ngũ y tế",
+"c_disc": "Được tổng hợp từ trang web chính thức của phòng khám và hồ sơ công khai tính đến ngày {date}. Chức danh, bằng cấp, chứng chỉ và các phương pháp điều trị là thông tin do phòng khám tự công bố, chưa được K-LONGEVITY xác minh độc lập hoặc xếp hạng. Kết quả khác nhau tùy từng bệnh nhân và mọi thủ thuật đều có rủi ro. Trang này không phải là lời khuyên y tế; vui lòng xác nhận thông tin chi tiết và mức độ phù hợp để điều trị với phòng khám và bác sĩ có giấy phép hành nghề.",
+"c_cta": "Bạn quan tâm đến {name}? Hãy gửi câu hỏi để chúng tôi hỗ trợ bạn chuẩn bị cho buổi tư vấn.",
+"c_other": "Các phòng khám khác",
+"c_all": "Xem tất cả phòng khám",
+"d_official": "Trang web chính thức",
+"d_public": "Hồ sơ công khai",
+"d_view": "Xem trên trang web chính thức",
+"d_check": "Kiểm tra trang web chính thức",
+"faq_q1": "{name} được biết đến về lĩnh vực gì?",
+"faq_q2": "Những bác sĩ nào làm việc tại {name}?",
+"faq_a2": "{docs}. Vui lòng xác nhận đội ngũ y tế hiện tại trên trang web chính thức của phòng khám trước khi đặt lịch.",
+"faq_q3": "{name} nằm ở đâu?",
+"faq_a3": "{address}. Khu vực: {area}.",
+"faq_hours": "Giờ làm việc được niêm yết: {hours}.",
+"faq_q4": "Bệnh nhân quốc tế có thể đặt lịch qua K-LONGEVITY không?",
+"faq_a4": "Bạn có thể gửi yêu cầu tư vấn miễn phí qua K-LONGEVITY và đội ngũ của chúng tôi sẽ hỗ trợ bạn chuẩn bị câu hỏi. Quyết định điều trị, giá và kết quả phụ thuộc vào việc thăm khám, đánh giá trực tiếp tại phòng khám.",
+"t_contouring": "Tạo hình đường nét khuôn mặt",
+"t_eyes": "Phẫu thuật mắt",
+"t_nose": "Phẫu thuật mũi",
+"t_lifting": "Nâng cơ & chống lão hóa",
+"t_skin": "Da & laser",
+"t_injectables": "Chất làm đầy, Botox & tiêm dưỡng chất cho da",
+"t_body": "Cơ thể & ngực",
+"t_regen": "Y học tái tạo & chăm sóc sức khỏe",
+"t_eye-care": "Điều chỉnh thị lực",
+"h_eyebrow": "Phòng khám & bác sĩ đối tác",
+"h_h2": "Tìm hiểu đội ngũ bác sĩ tại các phòng khám",
+"h_p": "Thông tin giới thiệu bác sĩ và các phương pháp điều trị chính, được tóm tắt từ trang web chính thức của từng phòng khám.",
+"h_all": "Xem tất cả phòng khám và bác sĩ →",
+"q_title": "Cách nhanh nhất để liên hệ với chúng tôi",
+"q_sub": "Nhắn tin cho chúng tôi qua ứng dụng bạn thường dùng. Điều phối viên sẽ trực tiếp trả lời.",
+"w_open": "Trò chuyện ngay",
+"w_title": "Trò chuyện với điều phối viên",
+"w_sub": "Chọn ứng dụng bạn thường dùng để nhận phản hồi nhanh nhất.",
+"w_close": "Đóng",
+"w_whatsapp": "Trò chuyện trên WhatsApp",
+"w_wechat": "WeChat",
+"w_kakao": "Trò chuyện trên KakaoTalk",
+"w_line": "LINE",
+"w_phone": "Gọi cho chúng tôi",
+"w_email": "Gửi email",
+"w_form": "Biểu mẫu tư vấn miễn phí",
+"w_wechat_hint": "ID WeChat (nhấn để sao chép)",
+"w_copied": "Đã sao chép!",
+"w_hours": "Thứ Hai–Thứ Sáu, giờ Hàn Quốc (KST). Chúng tôi phản hồi trong vòng 24 giờ.",
+"w_msg": "Xin chào, tôi muốn được tư vấn miễn phí qua K-LONGEVITY.",
+"w_msg_ctx": "Tôi quan tâm đến: {ctx}.",
+"see_official": "Xem trang web chính thức",
+"w_ctx_label": "Nội dung cần tư vấn"
+},
+"clinics": {
+"sinsang-plastic-surgery": {
+"type": "Phẫu thuật thẩm mỹ & da liễu",
+"area": "Sinsa / Gangnam, Seoul",
+"hours": "",
+"summary": "Phòng khám gần ga Sinsa kết hợp phẫu thuật thẩm mỹ và chăm sóc da. Trang web của phòng khám giới thiệu các dịch vụ tạo đường nét vùng cằm đôi và cổ, căng da mặt và cổ, phẫu thuật mắt và mũi, tạo đường nét khuôn mặt, cùng các thủ thuật vùng ngực và cơ thể; đồng thời mô tả chương trình chống lão hóa bao gồm chăm sóc bằng tế bào gốc và oxy cao áp.",
+"mainTreatments": [
+"Hút mỡ cằm đôi và tạo đường nét cổ (\"cổ cóc\")",
+"Căng da mặt, căng da cổ và căng chỉ",
+"Phẫu thuật mắt và mũi, bao gồm các ca chỉnh sửa",
+"Tạo đường nét khuôn mặt (gò má, hàm)",
+"Các thủ thuật vùng ngực và cơ thể (nâng ngực, căng da bụng, cấy mỡ)",
+"Điều trị da (Ulthera, Thermage, Rejuran) và chăm sóc sẹo",
+"Chương trình làm chậm lão hóa (tế bào gốc, oxy cao áp, chăm sóc sức khỏe tổng thể)"
+],
+"highlights": [
+"Tập trung vào vùng cổ và cằm đôi",
+"Kết hợp phẫu thuật thẩm mỹ và chăm sóc da tại cùng một cơ sở",
+"Tự giới thiệu là cơ sở y học tái tạo tiên tiến"
+],
+"note": "Không thể đọc tự động trang giới thiệu bác sĩ của phòng khám, vì vậy hồ sơ bác sĩ ở trên được lấy từ các trang hồ sơ công khai. Vui lòng xác nhận đội ngũ y tế hiện tại trên trang web chính thức.",
+"doctors": [
+{
+"role": "Giám đốc đại diện",
+"specialty": "Phẫu thuật thẩm mỹ (bác sĩ chuyên khoa được chứng nhận, theo hồ sơ công khai)",
+"credentials": [
+"Hiện là giám đốc đại diện tại Sinsang Plastic Surgery",
+"Nguyên giám đốc tại Faceline Plastic Surgery",
+"Hoàn thành chương trình đào tạo bác sĩ nội trú phẫu thuật thẩm mỹ tại Trung tâm Y tế Samsung",
+"Giáo sư kiêm nhiệm, Trường Y Đại học Sungkyunkwan",
+"Hội viên chính thức, Hội Phẫu thuật Tạo hình và Tái tạo Hàn Quốc"
+]
+},
+{
+"role": "Bác sĩ",
+"specialty": "",
+"credentials": [
+"Hiện là bác sĩ tại Sinsang Plastic Surgery",
+"Nguyên giám đốc tại Yan Clinic và phòng khám L'atelier du Med Cinq",
+"Nguyên bác sĩ tại Istar Plastic Surgery & Dermatology"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"nana-plastic-surgery": {
+"type": "Phẫu thuật tạo hình (bệnh viện đa chuyên khoa)",
+"area": "Apgujeong / Gangnam, Seoul",
+"hours": "Thứ Hai-Thứ Bảy 09:30-19:00",
+"summary": "Một bệnh viện lớn tại Apgujeong có trang web chính thức liệt kê khoảng 30 bác sĩ thuộc các chuyên khoa phẫu thuật tạo hình, phẫu thuật vú, tai mũi họng, gây mê và điều trị đau, da liễu, y học gia đình và ngoại khoa. Đây là một trong những cơ sở có đội ngũ bao quát nhiều chuyên khoa nhất trong danh bạ này.",
+"mainTreatments": [
+"Phẫu thuật tạo đường nét khuôn mặt",
+"Phẫu thuật vú",
+"Phẫu thuật mắt và mũi",
+"Tạo đường nét cơ thể và hút mỡ",
+"Da liễu và chăm sóc da"
+],
+"highlights": [
+"Khoảng 30 bác sĩ thuộc nhiều chuyên khoa",
+"Có chuyên khoa gây mê và điều trị đau tại cơ sở",
+"Các đội ngũ phẫu thuật tạo đường nét khuôn mặt và phẫu thuật vú"
+],
+"note": "Chỉ có thông tin tóm tắt của bốn bác sĩ được liệt kê trên trang web chính thức được trình bày tại đây. Xem trang bác sĩ chính thức để biết đầy đủ đội ngũ.",
+"doctors": [
+{
+"role": "Bác sĩ phẫu thuật tạo hình (tạo đường nét khuôn mặt)",
+"specialty": "Phẫu thuật tạo hình",
+"credentials": [
+"Đại học Công giáo Hàn Quốc; bác sĩ chuyên khoa phẫu thuật tạo hình tại Bệnh viện St. Mary's Seoul",
+"Giảng viên kiêm nhiệm",
+"Thành viên các hiệp hội phẫu thuật tạo hình quốc tế (ví dụ: IPRS, ISAPS)"
+]
+},
+{
+"role": "Bác sĩ phẫu thuật tạo hình (phẫu thuật vú)",
+"specialty": "Phẫu thuật tạo hình",
+"credentials": [
+"Đại học Công giáo Hàn Quốc; bác sĩ chuyên khoa phẫu thuật tạo hình tại Bệnh viện St. Mary's Seoul",
+"Thành viên ban điều hành hội nghiên cứu phẫu thuật tạo hình vú"
+]
+},
+{
+"role": "Bác sĩ phẫu thuật tạo hình",
+"specialty": "Phẫu thuật tạo hình",
+"credentials": [
+"Trường Y, Đại học Quốc gia Kangwon; được đào tạo tại Bệnh viện St. Mary's Seoul"
+]
+},
+{
+"role": "Bác sĩ phẫu thuật tạo hình",
+"specialty": "Phẫu thuật tạo hình",
+"credentials": [
+"Đại học Công giáo Hàn Quốc; Bệnh viện St. Mary's Seoul"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"onlymi-clinic": {
+"type": "Phẫu thuật thẩm mỹ & chăm sóc sức khỏe",
+"area": "Apgujeong / Gangnam, Seoul",
+"hours": "Thứ Hai, Thứ Ba, Thứ Năm, Thứ Sáu, Thứ Bảy (nghỉ Thứ Tư và Chủ Nhật); xem giờ làm việc cụ thể trên trang web chính thức",
+"summary": "Phòng khám tại Apgujeong do một giám đốc duy nhất điều hành, đứng đầu là bác sĩ phẫu thuật thẩm mỹ Lee An. Trang web của phòng khám nhấn mạnh phương pháp căng da mặt theo chiều dọc, các thủ thuật thẩm mỹ ít xâm lấn, ít đau và danh mục chăm sóc sức khỏe bao gồm truyền dịch tĩnh mạch và liệu pháp oxy cao áp.",
+"mainTreatments": [
+"Căng da mặt theo chiều dọc (hơn 20 năm kinh nghiệm, theo thông tin từ phòng khám)",
+"Các thủ thuật thẩm mỹ ít xâm lấn, ít đau (chất làm đầy, Botox, tiêm dưỡng chất cải thiện da)",
+"Tư vấn phẫu thuật thẩm mỹ",
+"Chăm sóc sức khỏe (các chương trình dựa trên tế bào, truyền dịch tĩnh mạch, liệu pháp oxy cao áp)"
+],
+"highlights": [
+"Phòng khám chuyên về căng da mặt theo chiều dọc",
+"Giám đốc trực tiếp tư vấn",
+"Các dịch vụ chăm sóc sức khỏe bổ sung"
+],
+"note": "",
+"doctors": [
+{
+"role": "Giám đốc đại diện",
+"specialty": "Phẫu thuật thẩm mỹ (bác sĩ chuyên khoa)",
+"credentials": [
+"Trường Y, Đại học Quốc gia Chonnam",
+"Từng được cử công tác tại Trường Y, Đại học Yonsei và Trung tâm Y tế Quốc gia",
+"Nguyên Trưởng khoa Phẫu thuật thẩm mỹ, Bệnh viện Quân y Thủ đô",
+"Nguyên Giám đốc Phòng khám Phẫu thuật thẩm mỹ Yesus",
+"Hội viên trọn đời, Hội Phẫu thuật Tạo hình và Tái tạo Hàn Quốc"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"easy-dongan-clinic": {
+"type": "Phòng khám thẩm mỹ (chất làm đầy, Botox, nâng cơ)",
+"area": "Apgujeong / Gangnam, Seoul",
+"hours": "Thứ Hai, Thứ Ba, Thứ Năm, Thứ Sáu 10:00-19:00; Thứ Bảy 10:00-17:00; nghỉ Thứ Tư và Chủ Nhật",
+"summary": "Một phòng khám thẩm mỹ tại Apgujeong được biết đến với các phương pháp tiêm thẩm mỹ. Trên trang web chính thức, giám đốc phòng khám, Bác sĩ Do Jae-un, được giới thiệu là bác sĩ chuyên khoa ngoại được Bộ Y tế và Phúc lợi công nhận và từng là chủ tịch các hội về chất làm đầy của Hàn Quốc. Có trang thông tin bằng tiếng Anh.",
+"mainTreatments": [
+"Chất làm đầy và Botox",
+"Nâng cơ (Ulthera Prime, Thermage FLX)",
+"Tiêm dưỡng chất cải thiện da",
+"Nâng cơ bằng chỉ",
+"Phẫu thuật mắt, mũi, ngực và chăm sóc cơ thể"
+],
+"highlights": [
+"Tập trung vào các phương pháp tiêm thẩm mỹ",
+"Trang thông tin bằng tiếng Anh",
+"Ga Apgujeong, lối ra 5"
+],
+"note": "Danh hiệu \"Key Doctor\" của thương hiệu là sự chỉ định của nhà sản xuất do phòng khám công bố, không phải thứ hạng đánh giá độc lập.",
+"doctors": [
+{
+"role": "Giám đốc đại diện",
+"specialty": "Ngoại khoa (bác sĩ chuyên khoa được Bộ Y tế và Phúc lợi công nhận)",
+"credentials": [
+"Từng là bác sĩ tại Cohen Clinic và La Bella Clinic",
+"Chủ tịch các hội về chất làm đầy của Hàn Quốc (theo thông tin trên trang web chính thức)",
+"Thành viên ban biên tập của một tạp chí y học thẩm mỹ",
+"Được chỉ định là Key Doctor cho một số thương hiệu chất làm đầy và Botox (theo công bố của phòng khám)"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"goodline-plastic-surgery": {
+"type": "Phẫu thuật thẩm mỹ",
+"area": "Apgujeong / Gangnam, Seoul",
+"hours": "",
+"summary": "Một phòng khám phẫu thuật thẩm mỹ tại Apgujeong. Trang web tiếng Anh chính thức liệt kê các dịch vụ tạo đường nét khuôn mặt bằng laser, phẫu thuật mắt, mũi và ngực, cấy mỡ, phẫu thuật môi, hút mỡ và các thủ thuật bắp chân, trung tâm tế bào gốc, nâng cơ và các liệu pháp laser da như Thermage và Ulthera 3D.",
+"mainTreatments": [
+"Phẫu thuật mắt và mũi",
+"Tạo đường nét khuôn mặt bằng laser; phẫu thuật cằm và trán",
+"Phẫu thuật ngực và cấy mỡ kết hợp tế bào gốc",
+"Tạo hình cơ thể (hút mỡ, thu gọn bắp chân)",
+"Nâng cơ và các thủ thuật thẩm mỹ ít xâm lấn",
+"Laser da (Thermage, Ulthera, Fraxel)"
+],
+"highlights": [
+"Có trang web tiếng Anh",
+"Danh mục thủ thuật đa dạng cho khuôn mặt và cơ thể"
+],
+"note": "Trang giới thiệu đội ngũ y tế chính thức được đăng dưới dạng hình ảnh, nên không thể xác minh thông tin bác sĩ qua văn bản. Vui lòng xác nhận đội ngũ bác sĩ và giờ làm việc với phòng khám.",
+"doctors": [
+{
+"role": "Giám đốc đại diện (phẫu thuật chỉnh sửa mắt)",
+"specialty": "Phẫu thuật thẩm mỹ",
+"credentials": [
+"Được liệt kê là giám đốc đại diện trong các hồ sơ công khai; trang bác sĩ chính thức chỉ có hình ảnh"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"delight-dermatology": {
+"type": "Da liễu",
+"area": "Nonhyeon / Gangnam, Seoul",
+"hours": "",
+"summary": "Phòng khám da liễu đã đăng ký với Bộ Y tế và Phúc lợi với tư cách là cơ sở y tế được phép thu hút bệnh nhân nước ngoài (mã đăng ký M-2024-01-08-8248, theo thông tin trên trang web của phòng khám). Đội ngũ gồm hai bác sĩ có chứng nhận chuyên khoa da liễu và một bác sĩ đa khoa.",
+"mainTreatments": [
+"Nâng cơ bằng HIFU và Ulthera",
+"Thermage",
+"Rejuran và các liệu pháp tiêm cải thiện chất lượng da",
+"Chăm sóc da mụn và rối loạn sắc tố",
+"Điều trị da bằng laser"
+],
+"highlights": [
+"Đã đăng ký tiếp nhận điều trị cho bệnh nhân nước ngoài",
+"Hai bác sĩ chuyên khoa da liễu",
+"Tập trung vào các thiết bị nâng cơ (HIFU, Ulthera, Thermage)"
+],
+"note": "",
+"doctors": [
+{
+"role": "Giám đốc đại diện",
+"specialty": "Da liễu (bác sĩ chuyên khoa)",
+"credentials": [
+"Từng là bác sĩ tại Banobagi Dermatology",
+"Thành viên quốc tế của AAD",
+"Thành viên ASLMS"
+]
+},
+{
+"role": "Bác sĩ",
+"specialty": "Bác sĩ đa khoa",
+"credentials": [
+"Đào tạo bác sĩ nội trú tại Trung tâm Y tế Seoul và Bệnh viện Đại học Quốc gia Seoul"
+]
+},
+{
+"role": "Bác sĩ",
+"specialty": "Da liễu (bác sĩ chuyên khoa)",
+"credentials": [
+"Từng là bác sĩ nội trú và bác sĩ đào tạo chuyên sâu tại Bệnh viện Đại học Ajou"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"dr-petit-hongdae": {
+"type": "Phòng khám thẩm mỹ không phẫu thuật",
+"area": "Hongdae / Mapo, Seoul",
+"hours": "",
+"summary": "Phòng khám thẩm mỹ không phẫu thuật gần ga Đại học Hongik (lối ra 1). Trang web nhấn mạnh việc sử dụng sản phẩm chính hãng, liều lượng được định lượng và tư vấn riêng miễn phí; giám đốc phòng khám là thành viên của năm hội chuyên môn về thẩm mỹ và laser tại Hàn Quốc.",
+"mainTreatments": [
+"Botox và chất làm đầy",
+"Tiêm dưỡng chất cải thiện da",
+"Laser và nâng cơ",
+"Tạo hình đường nét cơ thể (không phẫu thuật)"
+],
+"highlights": [
+"Tập trung vào thẩm mỹ không phẫu thuật",
+"Tư vấn riêng miễn phí",
+"Địa điểm tại Hongdae"
+],
+"note": "",
+"doctors": [
+{
+"role": "Giám đốc đại diện",
+"specialty": "",
+"credentials": [
+"Từng là bác sĩ tại Lienjang Hongdae và Dr. Petit Gangnam",
+"Thành viên của năm hội chuyên môn tại Hàn Quốc, bao gồm các hội về y học thẩm mỹ lâm sàng, da liễu laser và chất làm đầy",
+"Từng làm giám khảo các cuộc thi sắc đẹp (chỉ là thông tin về quá trình công tác, không phải sự bảo chứng)"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"renewme-dermatology-hongje": {
+"type": "Da liễu",
+"area": "Hongje / Seodaemun, Seoul",
+"hours": "Thứ Hai, Thứ Sáu 10:00-20:00; Thứ Ba-Thứ Năm 10:00-19:00; Thứ Bảy 09:30-16:00; nghỉ Chủ nhật và ngày lễ",
+"summary": "Phòng khám da liễu gần ga Hongje (lối ra 3), điều trị các vấn đề thẩm mỹ và bệnh lý da như viêm da cơ địa, vảy nến, bạch biến và mụn cóc, do bác sĩ chuyên khoa da liễu Song Byung-han phụ trách.",
+"mainTreatments": [
+"Điều trị bệnh lý da (viêm da cơ địa, vảy nến, bạch biến, mụn cóc)",
+"Da liễu thẩm mỹ",
+"Laser và nâng cơ",
+"Tiêm dưỡng chất cho da"
+],
+"highlights": [
+"Điều trị bệnh lý da và da liễu thẩm mỹ",
+"Khám vào Thứ Bảy",
+"Gần ga Hongje"
+],
+"note": "Bạn đã hỏi về \"Phòng khám Renewme tại Hongje-dong\". Tên chính thức tìm được là Phòng khám Da liễu Renewme, chi nhánh Hongje.",
+"doctors": [
+{
+"role": "Giám đốc đại diện",
+"specialty": "Da liễu (bác sĩ chuyên khoa)",
+"credentials": [
+"Cung cấp dịch vụ da liễu thẩm mỹ và điều trị bệnh lý da",
+"Được một cơ quan báo chí y khoa Hàn Quốc phỏng vấn vào tháng 11 năm 2026"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": ""
+},
+"cheongdam-cell-clinic": {
+"type": "Y học tái tạo & chống lão hóa",
+"area": "Cheongdam / Gangnam, Seoul",
+"hours": "",
+"summary": "Một phòng khám tại Gangnam tập trung vào các chương trình tế bào gốc chống lão hóa. Trang web chính thức liệt kê các dịch vụ tái tạo toàn thân, tái tạo da, chăm sóc rụng tóc, kiểm soát đau và chăm sóc chức năng tình dục. Để tìm hiểu khung pháp lý về điều trị bằng tế bào gốc tại Hàn Quốc, hãy đọc hướng dẫn của chúng tôi.",
+"mainTreatments": [
+"Chương trình tế bào gốc chống lão hóa",
+"Tái tạo toàn thân",
+"Tái tạo da",
+"Chăm sóc rụng tóc",
+"Kiểm soát đau",
+"Chăm sóc chức năng tình dục"
+],
+"highlights": [
+"Tập trung vào tế bào gốc và tái tạo",
+"Có trang thông tin bác sĩ chính thức"
+],
+"note": "Các phương pháp điều trị bằng tế bào gốc và y học tái tạo chịu sự quản lý pháp luật tại Hàn Quốc. Trước khi đặt lịch, hãy hỏi phòng khám từng chương trình được thực hiện theo cơ chế pháp lý nào. Trang web chính thức còn giới thiệu một giám đốc cấp cao thứ ba; hồ sơ của ông không được đăng lại tại đây vì chưa thể xác minh.",
+"doctors": [
+{
+"role": "Giám đốc đại diện",
+"specialty": "",
+"credentials": [
+"Đại học Y Hanyang (bằng bác sĩ, thạc sĩ, tiến sĩ) và Trường Sau đại học Kinh doanh Hanyang",
+"Đào tạo nghiên cứu tại Bệnh viện Brigham and Women's, Harvard",
+"Giáo sư thỉnh giảng, Đại học Hanyang",
+"Giám đốc / phó chủ tịch, Hội Liệu pháp Tế bào gốc Hàn Quốc",
+"Tác giả một cuốn sách về tương lai của du lịch y tế Hàn Quốc"
+]
+},
+{
+"role": "Giám đốc danh dự",
+"specialty": "Tâm thần học",
+"credentials": [
+"Trường Y, Đại học Quốc gia Kyungpook; nghiên cứu sau tiến sĩ về tâm thần học tại Yale",
+"Chủ tịch, Hội Liệu pháp Ý nghĩa Hàn Quốc",
+"Tác giả một cuốn sách nổi tiếng về serotonin"
+]
+}
+],
+"extraFaq": [],
+"relatedTitle": "Luật y học tái tạo của Hàn Quốc (ARMT): những điều người bệnh cần biết"
+},
+"seoul-bright-world-eye-clinic": {
+"type": "Nhãn khoa (điều chỉnh thị lực)",
+"area": "Samseong / Gangnam, Seoul",
+"hours": "Thứ Hai-Thứ Sáu 09:30-18:30; Thứ Bảy 09:00-18:00; nghỉ Chủ nhật và ngày lễ",
+"summary": "Phòng khám nhãn khoa tại Gangnam tập trung vào điều chỉnh thị lực, có chi nhánh tại Busan hoạt động dưới cùng thương hiệu. Các dịch vụ bao gồm điều chỉnh thị lực bằng laser, phẫu thuật cấy ghép thấu kính nội nhãn (ICL), điều trị lão thị và đục thủy tinh thể bằng thấu kính đa tiêu cự. Cổng thông tin du lịch y tế Gangnam-gu liệt kê phòng khám là cơ sở đã đăng ký tiếp nhận bệnh nhân nước ngoài, với các ngôn ngữ tư vấn gồm tiếng Hàn, tiếng Anh, tiếng Trung và tiếng Ả Rập.",
+"mainTreatments": [
+"Điều chỉnh thị lực bằng laser (kỹ thuật dạng SMILE, LASIK, LASEK)",
+"Phẫu thuật cấy ghép thấu kính nội nhãn (ICL, bao gồm các loại điều chỉnh loạn thị)",
+"Điều chỉnh lão thị và \"LASIK cho người ở độ tuổi 40\"",
+"Phẫu thuật đục thủy tinh thể với thấu kính đa tiêu cự",
+"Khám tư vấn về võng mạc, glôcôm và giác mạc với bác sĩ chuyên sâu"
+],
+"highlights": [
+"Cơ sở đã đăng ký tiếp nhận bệnh nhân nước ngoài (theo Gangnam-gu)",
+"Có chi nhánh tại Seoul và Busan",
+"Ngôn ngữ tư vấn được liệt kê: tiếng Hàn, tiếng Anh, tiếng Trung, tiếng Ả Rập"
+],
+"note": "Phòng khám cho biết đã được JCI công nhận vào năm 2011. Danh sách tại đây chỉ bao gồm các bác sĩ thuộc chi nhánh Seoul; thông tin bác sĩ của chi nhánh Busan có trên trang chính thức. Thông tin về tầng và một số chi tiết trên các danh bạ công khai có khác biệt, vì vậy vui lòng xác nhận địa chỉ với phòng khám.",
+"doctors": [
+{
+"role": "Nhà sáng lập kiêm giám đốc đại diện",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa, bác sĩ y khoa, tiến sĩ)",
+"credentials": [
+"Trường Y, Đại học Quốc gia Pusan; đào tạo chuyên sâu tại Viện Mắt Jules Stein thuộc UCLA",
+"Thành viên các hội nhãn khoa và đục thủy tinh thể – khúc xạ của Hàn Quốc và Hoa Kỳ",
+"Được phòng khám giới thiệu là người phụ trách nghiên cứu tại một cơ sở y học tái tạo do Bộ Y tế và Phúc lợi chỉ định",
+"Thành viên ban giám đốc Hiệp hội Du lịch Y tế Gangnam-gu (theo danh sách của Gangnam-gu)",
+"Tác giả các sách phổ thông về LASIK và sức khỏe mắt"
+]
+},
+{
+"role": "Giám đốc (Seoul)",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa, bác sĩ y khoa, tiến sĩ)",
+"credentials": [
+"Giáo sư kiêm nhiệm, Trường Y, Đại học Dong-A",
+"Thành viên các hội phẫu thuật khúc xạ của Hàn Quốc, Hoa Kỳ, châu Âu và thế giới"
+]
+},
+{
+"role": "Giám đốc (Seoul)",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa, thạc sĩ)",
+"credentials": [
+"Từng là bác sĩ chuyên sâu về glôcôm tại Bệnh viện Mắt Kim's",
+"Từng là giáo sư về glôcôm và đục thủy tinh thể tại Bệnh viện Đại học Soonchunhyang"
+]
+},
+{
+"role": "Giám đốc (Seoul)",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa, thạc sĩ)",
+"credentials": [
+"Bác sĩ nhãn khoa tại Bệnh viện Đại học Soonchunhyang Seoul",
+"Thành viên các hội nhãn khoa và đục thủy tinh thể – khúc xạ của Hàn Quốc"
+]
+},
+{
+"role": "Giám đốc (Seoul)",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa, chuyên sâu về võng mạc)",
+"credentials": [
+"Đào tạo nội trú và đào tạo chuyên sâu về võng mạc tại Bệnh viện Mắt Kim's",
+"Từng là trưởng khoa nhãn tại Bệnh viện Bundang Jesaeng"
+]
+},
+{
+"role": "Giám đốc (Seoul)",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa)",
+"credentials": [
+"Đào tạo chuyên sâu về võng mạc tại Bệnh viện Eunpyeong St. Mary's",
+"Giáo sư kiêm nhiệm, Đại học Công giáo Hàn Quốc"
+]
+},
+{
+"role": "Giám đốc (Seoul)",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa, chuyên sâu về võng mạc)",
+"credentials": [
+"Đào tạo chuyên sâu về võng mạc tại Trung tâm Y tế Asan",
+"Giảng viên kiêm nhiệm tại Đại học Công giáo Hàn Quốc và Đại học Ulsan"
+]
+},
+{
+"role": "Giám đốc (Seoul)",
+"specialty": "Nhãn khoa (bác sĩ chuyên khoa, chuyên sâu về giác mạc)",
+"credentials": [
+"Từng là giảng viên lâm sàng chuyên sâu về giác mạc tại các bệnh viện đại học lớn ở Seoul",
+"Thành viên các hội giác mạc, cận thị và kính áp tròng của Hàn Quốc"
+]
+},
+{
+"role": "Giám đốc (chăm sóc bằng tế bào gốc BG CELL)",
+"specialty": "",
+"credentials": [
+"Được phòng khám liệt kê là người phụ trách liệu pháp tế bào gốc BG CELL và chăm sóc cá nhân hóa",
+"Thành viên các hội chống lão hóa và y học tái tạo thẩm mỹ của Hàn Quốc"
+]
+}
+],
+"extraFaq": [
+{
+"q": "Bệnh nhân quốc tế có thể liên hệ với phòng khám bằng cách nào?",
+"a": "Cổng thông tin du lịch y tế Gangnam-gu liệt kê số +82-2-3443-0880 và email bgssoverseas@gmail.com để tiếp nhận yêu cầu từ nước ngoài. Bạn cũng có thể gửi yêu cầu qua K-LONGEVITY."
+}
+],
+"relatedTitle": ""
+}
+}
+}

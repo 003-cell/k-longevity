@@ -80,7 +80,15 @@ npm run deploy     # Cloudflare Pages 배포
 ## Partner clinics & doctors directory (added 2026-12-14)
 - **Routes**: `/clinics` (ItemList), `/clinics/:slug` (MedicalClinic + Physician + FAQPage + BreadcrumbList JSON-LD). Unknown slug returns a real 404.
 - **Data**: `src/clinics.ts` (typed `Clinic` / `Doctor` in `src/types.ts`). To add a clinic, append one object to `CLINICS`; sitemap, llms.txt, list page and home block update automatically.
-- **Included (9)**: Sinsang PS, Nana PS, Onlymi, Easy Dongan, Goodline PS, Delight Dermatology, Dr. Petit Hongdae, Renewme (Hongje), Cheongdam Cell.
-- **Not included**: "서울밝은눈안과의원" - several ophthalmology clinics share a similar name; waiting for the user to confirm which one.
+- **Included (10)**: Sinsang PS, Nana PS, Onlymi, Easy Dongan, Goodline PS, Delight Dermatology, Dr. Petit Hongdae, Renewme (Hongje), Cheongdam Cell (Dr. Jo Chan-ho), Seoul Bright World Eye Clinic (서울밝은세상안과, Seoul doctors only; Busan branch omitted). The 서울밝은세상안과 address floor is ambiguous across sources - confirm on the official site.
 - **Source policy**: each doctor carries `source: 'official' | 'public'`. "official" = taken from the clinic's own website; "public" = third-party public profile, shown with a badge asking visitors to confirm. No ratings, reviews or before/after photos are published (Korean medical advertising rules). Data last checked 2026-12-14.
 - **Home**: `<!--LATEST_ARTICLES-->` placeholder now also receives a "Partner clinics" block; nav has a "Clinics" link.
+
+## 8-language clinic pages & instant inquiry widget (added 2026-12-15)
+- **Languages**: en (default, no prefix), ko, ja, zh, mn, vi, ar (RTL), th. Routes: `/clinics`, `/{lang}/clinics`, `/clinics/:slug`, `/{lang}/clinics/:slug`. `/en/...` -> 301, unknown lang -> 404. hreflang + x-default on every page and in `sitemap.xml`. Non-English pages carry an "AI-translated" note; the clinic's official site is the source of record.
+- **Translation files**: `src/i18n/{lang}.json` (UI strings + translated clinic text). Regenerate after editing clinic text or UI strings: `node scripts/dump_clinics.mjs` (-> `scripts/clinics_en.json`), edit `scripts/ui_en.json`, then `python3 scripts/translate.py`. AI-generated; native-speaker review recommended (mn/ar/th especially). Articles remain English-only.
+- **Inquiry widget** (`/kl-ui.js`, source `src/client/ui.js`): floating "Chat now" button + quick-contact block on every page (home, clinics, articles). Channels are configured in **`src/contact.ts`**; a channel with an empty value is hidden automatically.
+  - `whatsapp` (international number digits only, e.g. `821012345678`) -> `wa.me` link with a prefilled message
+  - `wechatId` -> copy-ID button (WeChat has no URL scheme); `lineId` -> LINE link
+  - `kakaoUrl` (KakaoTalk open chat), `phone`, `email`, plus the `/#consult` form
+- **TODO**: fill `whatsapp`, `wechatId` (and `lineId`) in `src/contact.ts`, then redeploy.

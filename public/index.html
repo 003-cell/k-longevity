@@ -287,7 +287,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
       <a href="#journey" data-i18n="nav_journey"></a>
       <a href="#network" data-i18n="nav_network"></a>
       <a href="#news" data-i18n="nav_news"></a>
-      <a href="/clinics">Clinics</a>
+      <a href="/clinics" data-lp="/clinics" data-wi18n="nav_clinics">Clinics</a>
       <a href="/articles">Guides</a>
     </nav>
     <div class="nav-right">
@@ -506,6 +506,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
           <li><b data-i18n="ci_hours"></b><span data-i18n="ci_hoursv"></span></li>
           <li><b data-i18n="ci_resp"></b><span data-i18n="ci_respv"></span></li>
         </ul>
+        <div data-quick></div>
       </div>
     </div>
   </div>
@@ -528,6 +529,7 @@ table.db .del{color:#B23A2E;cursor:pointer;font-weight:700}
         <h5>Global</h5>
         <a href="#network" data-i18n="nav_network"></a>
         <a href="#news" data-i18n="nav_news"></a>
+        <a href="/clinics" data-lp="/clinics" data-wi18n="nav_clinics">Clinics</a>
         <a href="#consult" data-i18n="nav_cta"></a>
       </div>
       <div>
@@ -1334,5 +1336,6 @@ function importJSON(){
   loadRedditNews();
 })();
 </script>
+<script src="/kl-ui.js" defer></script>
 </body>
 </html>

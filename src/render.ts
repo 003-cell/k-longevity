@@ -1,5 +1,8 @@
 import type { Article, Clinic, Doctor } from './types'
 import { CLINICS, TREATMENT_LABELS } from './clinics'
+import { LANGS, LANG_NAMES, HL, t, clinicTr, langPath, fmtDateL, widgetDict } from './i18n'
+import { CONTACT } from './contact'
+import type { Lang } from './i18n'
 
 export const SITE = 'https://www.k-longevity.com'
 export const SITE_NAME = 'K-LONGEVITY'
@@ -79,17 +82,56 @@ a.chip:hover{border-color:var(--clay)}
 dl.facts{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:15px;margin:0 0 20px}
 dl.facts dt{color:var(--stone)}dl.facts dd{margin:0}
 .notice{background:#FFF8EC;border:1px solid #F0DDB8;border-radius:8px;padding:12px 16px;font-size:14px;margin:0 0 26px}
+.lsw{margin-left:18px;border:1px solid var(--line);background:var(--ivory);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--ink);font-family:inherit;cursor:pointer}
+.alt{font-size:.55em;color:var(--stone);font-weight:500}
+.ainote{font-size:13px;color:var(--stone);background:var(--paper);border-radius:6px;padding:8px 12px;margin:0 0 22px}
+body.nl{font-family:'Figtree','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai','Noto Sans Arabic','Noto Sans',system-ui,sans-serif}
+body.nl h1,body.nl article h2,body.nl .card h3,body.nl .more h2,body.nl .dr h3{font-family:inherit;font-weight:700}
+body.nl h1{line-height:1.3}
+[dir=rtl] .takeaways{border-left:0;border-right:4px solid var(--clay)}
+[dir=rtl] .takeaways li{margin:0 18px 8px 0}
+[dir=rtl] article ul,[dir=rtl] article ol{margin:0 24px 18px 0}
+[dir=rtl] .dr ul{margin:0 20px 6px 0!important}
+[dir=rtl] th,[dir=rtl] td{text-align:right}
+[dir=rtl] .badge{margin-left:0;margin-right:6px}
+[dir=rtl] .lsw{margin-left:0;margin-right:18px}
+[dir=rtl] header.site nav a{margin-left:0;margin-right:22px}
+@media(max-width:640px){.hide-m{display:none}header.site nav a{margin-left:12px}.lsw{margin-left:10px}dl.facts{grid-template-columns:1fr}}
 footer.site{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--stone);text-align:center}
 `
 
-const head = (o: { title: string; desc: string; path: string; type?: string; extra?: string; published?: string; modified?: string }) => `<!DOCTYPE html>
-<html lang="en">
+const FONT_FAM: Partial<Record<Lang, string>> = {
+  ko: 'Noto+Sans+KR',
+  ja: 'Noto+Sans+JP',
+  zh: 'Noto+Sans+SC',
+  th: 'Noto+Sans+Thai',
+  ar: 'Noto+Sans+Arabic',
+  mn: 'Noto+Sans',
+  vi: 'Noto+Sans',
+}
+
+const head = (o: {
+  title: string
+  desc: string
+  path: string
+  type?: string
+  extra?: string
+  published?: string
+  modified?: string
+  lang?: Lang
+  alts?: { hl: string; href: string }[]
+}) => {
+  const lang = o.lang || 'en'
+  const font = FONT_FAM[lang]
+  return `<!DOCTYPE html>
+<html lang="${HL[lang]}"${lang === 'ar' ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <link rel="canonical" href="${SITE}${o.path}">
+${(o.alts || []).map((a) => `<link rel="alternate" hreflang="${a.hl}" href="${SITE}${a.href}">`).join('\n')}
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="${o.type || 'website'}">
 <meta property="og:site_name" content="${SITE_NAME}">
@@ -105,16 +147,27 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}T00
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+${font ? `<link href="https://fonts.googleapis.com/css2?family=${font}:wght@400;600;700&display=swap" rel="stylesheet">` : ''}
 <style>${CSS}</style>
 ${o.extra || ''}
 </head>`
+}
 
-const siteHeader = `<header class="site"><div class="wrap">
+const langSwitch = (lang: Lang, path: string) =>
+  `<select class="lsw" aria-label="${esc(t(lang, 'lang_label'))}" onchange="var o=this.options[this.selectedIndex];try{localStorage.setItem('kl_lang',o.dataset.l)}catch(e){}location.href=o.value">${LANGS.map(
+    (l) => `<option value="${langPath(l, path)}" data-l="${l}"${l === lang ? ' selected' : ''}>${LANG_NAMES[l]}</option>`,
+  ).join('')}</select>`
+
+const headerL = (lang: Lang, switchPath?: string) => `<header class="site"><div class="wrap">
 <a class="logo" href="/">K-<span>LONGEVITY</span></a>
-<nav><a href="/clinics">Clinics</a><a href="/articles">Articles</a><a href="/#news">Patient Stats</a><a class="cta" href="/#consult">Free Consultation</a></nav>
+<nav><a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a><a class="hide-m" href="/articles">${esc(t(lang, 'nav_articles'))}</a><a class="hide-m" href="/#news">${esc(t(lang, 'nav_stats'))}</a>${switchPath ? langSwitch(lang, switchPath) : ''}<a class="cta" href="/#consult">${esc(t(lang, 'nav_consult'))}</a></nav>
 </div></header>`
 
-const siteFooter = `<footer class="site"><div class="wrap wide">&copy; K-LONGEVITY by IDEAFIRST &middot; Information on this site is general and not medical advice. &middot; <a href="/clinics">Partner clinics</a> &middot; <a href="/articles">All articles</a> &middot; <a href="/feed.xml">RSS</a></div></footer>`
+const footerL = (lang: Lang, ctx = '') => `<footer class="site"><div class="wrap wide">&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="/articles">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
+<script src="/kl-ui.js" defer${ctx ? ` data-ctx="${esc(ctx)}"` : ''}></script>`
+
+const siteHeader = headerL('en')
+const siteFooter = footerL('en')
 
 const card = (a: Article) => `<a class="card" href="/articles/${a.slug}">
 <span class="cat">${esc(a.category)}</span>
@@ -241,12 +294,18 @@ ${list
 export function sitemapXml(list: Article[], homeLastmod: string): string {
   const u = (loc: string, lm: string, cf: string, pr: string) =>
     `<url><loc>${SITE}${loc}</loc><lastmod>${lm}</lastmod><changefreq>${cf}</changefreq><priority>${pr}</priority></url>`
+  const multi = (path: string, lm: string, pr: string) =>
+    LANGS.map((l) => {
+      const alts = [...LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${HL[x]}" href="${SITE}${langPath(x, path)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${path}"/>`].join('')
+      return `<url><loc>${SITE}${langPath(l, path)}</loc><lastmod>${lm}</lastmod><changefreq>weekly</changefreq><priority>${l === 'en' ? pr : '0.6'}</priority>${alts}</url>`
+    }).join('\n')
+  const latest = CLINICS.map((c) => c.verified).sort().pop() || homeLastmod
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${u('/', homeLastmod, 'weekly', '1.0')}
 ${u('/articles', list[0]?.date || homeLastmod, 'daily', '0.9')}
-${u('/clinics', CLINICS[0]?.verified || homeLastmod, 'weekly', '0.9')}
-${CLINICS.map((c) => u(`/clinics/${c.slug}`, c.verified, 'monthly', '0.8')).join('\n')}
+${multi('/clinics', latest, '0.9')}
+${CLINICS.map((c) => multi('/clinics/' + c.slug, c.verified, '0.8')).join('\n')}
 ${list.map((a) => u(`/articles/${a.slug}`, a.updated, 'monthly', '0.8')).join('\n')}
 </urlset>`
 }
@@ -273,6 +332,7 @@ export function llmsTxt(list: Article[]): string {
 > ${SITE_NAME} (by IDEAFIRST) is a Korea medical and longevity travel platform for international patients, available in 8 languages (KO, EN, JA, ZH, MN, VI, AR, TH). The articles below are source-based guides written in English. Each article lists its sources and the date it was last updated; policies and prices can change.
 
 ## Partner clinics and doctors (Seoul)
+Pages are available in 8 languages: English at /clinics, and /ko/clinics, /ja/clinics, /zh/clinics, /mn/clinics, /vi/clinics, /ar/clinics, /th/clinics (AI-translated from the English source; each clinic's official website is the source of record).
 ${CLINICS.map((c) => `- [${c.name} (${c.nameKo})](${SITE}/clinics/${c.slug}): ${c.type}, ${c.area}. Doctors: ${c.doctors.map((d) => d.name).join(', ')}. Official site: ${c.officialUrl}`).join('\n')}
 
 ## Guides
@@ -305,84 +365,174 @@ Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `
 
-// ───────── Clinics & doctors directory ─────────
-const tLabel = (k: keyof typeof TREATMENT_LABELS) => TREATMENT_LABELS[k]
+// ───────── Clinics & doctors directory (8 languages) ─────────
+const LATEST = CLINICS.map((c) => c.verified).sort().pop() || '2026-12-14'
 
-const clinicCard = (c: Clinic) => `<a class="card" href="/clinics/${c.slug}">
-<span class="cat">${esc(c.type)}</span>
-<h3>${esc(c.name)}</h3>
-<p class="m">${esc(c.nameKo)} &middot; ${esc(c.area)}</p>
-<p>${esc(c.summary.split('. ')[0])}.</p>
-<div class="chips">${c.tags.slice(0, 4).map((t) => `<span class="chip">${esc(tLabel(t))}</span>`).join('')}</div>
-<span class="m">${c.doctors.length} doctor${c.doctors.length > 1 ? 's' : ''} profiled</span>
+const cName = (c: Clinic, lang: Lang) => (lang === 'ko' ? c.nameKo : c.name)
+const cAlt = (c: Clinic, lang: Lang) => (lang === 'ko' ? c.name : c.nameKo)
+const dName = (d: Doctor, lang: Lang) => (lang === 'ko' ? d.nameKo : d.name)
+const dAlt = (d: Doctor, lang: Lang) => (lang === 'ko' ? d.name : d.nameKo)
+
+// "Dr." 같은 약어에서 끊기지 않도록 첫 문장을 추출
+const firstSentence = (s: string) => {
+  const p = s.replace(/Dr\. /g, 'Dr.\u0001')
+  const m = p.match(/^[\s\S]+?[.。．!?？！](?=\s|$)/)
+  const r = (m ? m[0] : p).replace(/\u0001/g, ' ')
+  return r.length > 260 ? r.slice(0, 257) + '…' : r
+}
+
+type DocView = { d: Doctor; role: string; specialty: string; credentials: string[] }
+type View = {
+  type: string
+  area: string
+  hours: string
+  summary: string
+  mainTreatments: string[]
+  highlights: string[]
+  note: string
+  doctors: DocView[]
+  extraFaq: { q: string; a: string }[]
+  relatedTitle: string
+}
+
+function view(c: Clinic, lang: Lang): View {
+  const x = clinicTr(lang, c.slug)
+  if (!x) {
+    return {
+      type: c.type,
+      area: c.area,
+      hours: c.hours || '',
+      summary: c.summary,
+      mainTreatments: c.mainTreatments,
+      highlights: c.highlights,
+      note: c.note || '',
+      doctors: c.doctors.map((d) => ({ d, role: d.role, specialty: d.specialty || '', credentials: d.credentials })),
+      extraFaq: c.extraFaq || [],
+      relatedTitle: c.relatedArticle?.title || '',
+    }
+  }
+  return {
+    type: x.type,
+    area: x.area,
+    hours: x.hours || '',
+    summary: x.summary,
+    mainTreatments: x.mainTreatments,
+    highlights: x.highlights,
+    note: x.note || '',
+    doctors: c.doctors.map((d, i) => ({
+      d,
+      role: x.doctors[i]?.role || d.role,
+      specialty: x.doctors[i]?.specialty || '',
+      credentials: x.doctors[i]?.credentials || d.credentials,
+    })),
+    extraFaq: x.extraFaq || [],
+    relatedTitle: x.relatedTitle || c.relatedArticle?.title || '',
+  }
+}
+
+const tLabel = (lang: Lang, k: string) => t(lang, 't_' + k)
+const alts = (path: string) => [...LANGS.map((l) => ({ hl: HL[l], href: langPath(l, path) })), { hl: 'x-default', href: path }]
+const bodyCls = (lang: Lang) => (lang === 'en' ? '' : ' class="nl"')
+const aiNote = (lang: Lang) => (lang === 'en' ? '' : `<p class="ainote">${esc(t(lang, 'ai_note'))}</p>`)
+
+const clinicCard = (c: Clinic, lang: Lang) => {
+  const v = view(c, lang)
+  let n = t(lang, 'l_doctors_n', { n: c.doctors.length })
+  if (lang === 'en' && c.doctors.length === 1) n = n.replace('1 doctors', '1 doctor')
+  return `<a class="card" href="${langPath(lang, '/clinics/' + c.slug)}">
+<span class="cat">${esc(v.type)}</span>
+<h3>${esc(cName(c, lang))}</h3>
+<p class="m">${esc(cAlt(c, lang))} &middot; ${esc(v.area)}</p>
+<p>${esc(firstSentence(v.summary))}</p>
+<div class="chips">${c.tags.slice(0, 4).map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
+<span class="m">${esc(n)}</span>
 </a>`
+}
 
-const doctorBlock = (d: Doctor, c: Clinic) => `<div class="dr">
-<h3>${esc(d.name)} <span lang="ko">(${esc(d.nameKo)})</span><span class="badge ${d.source}">${d.source === 'official' ? 'Official site' : 'Public profile'}</span></h3>
-<p class="role">${esc(d.role)}${d.specialty ? ' &middot; ' + esc(d.specialty) : ''}</p>
-<ul>${d.credentials.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${d.profileUrl ? `<a href="${esc(d.profileUrl)}" rel="noopener nofollow" target="_blank">View on official site</a>` : `<a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">Check official site</a>`}
+const doctorBlock = (dv: DocView, c: Clinic, lang: Lang) => {
+  const d = dv.d
+  return `<div class="dr">
+<h3>${esc(dName(d, lang))} <span lang="${lang === 'ko' ? 'en' : 'ko'}">(${esc(dAlt(d, lang))})</span><span class="badge ${d.source}">${esc(t(lang, d.source === 'official' ? 'd_official' : 'd_public'))}</span></h3>
+<p class="role">${esc(dv.role)}${dv.specialty ? ' &middot; ' + esc(dv.specialty) : ''}</p>
+<ul>${dv.credentials.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${d.profileUrl ? `<a href="${esc(d.profileUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'd_view'))}</a>` : `<a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'd_check'))}</a>`}
 </div>`
+}
 
-const clinicFaq = (c: Clinic) => [
-  { q: `What is ${c.name} known for?`, a: `${c.summary}` },
-  { q: `Who are the doctors at ${c.name}?`, a: c.doctors.map((d) => `${d.name} (${d.role})`).join('; ') + `. Please confirm the current medical team on the clinic's official website before booking.` },
-  { q: `Where is ${c.name} located?`, a: `${c.address}. Area: ${c.area}.${c.hours ? ' Hours listed: ' + c.hours + '.' : ''}` },
-  { q: `Can international patients book through K-LONGEVITY?`, a: `You can send a free consultation request through K-LONGEVITY and our team will help you prepare questions. Treatment decisions, prices and results depend on an in-person medical assessment by the clinic.` },
-  ...(c.extraFaq || []),
-]
+const clinicFaq = (c: Clinic, v: View, lang: Lang) => {
+  const name = cName(c, lang)
+  const address = lang === 'ko' ? c.addressKo : c.address
+  return [
+    { q: t(lang, 'faq_q1', { name }), a: v.summary },
+    { q: t(lang, 'faq_q2', { name }), a: t(lang, 'faq_a2', { docs: v.doctors.map((x) => `${dName(x.d, lang)} (${x.role})`).join('; ') }) },
+    { q: t(lang, 'faq_q3', { name }), a: t(lang, 'faq_a3', { address, area: v.area }) + (v.hours ? ' ' + t(lang, 'faq_hours', { hours: v.hours }) : '') },
+    { q: t(lang, 'faq_q4'), a: t(lang, 'faq_a4') },
+    ...v.extraFaq,
+  ]
+}
 
-export function clinicsListPage(): string {
-  const url = SITE + '/clinics'
+export function clinicsListPage(lang: Lang = 'en'): string {
+  const path = langPath(lang, '/clinics')
+  const url = SITE + path
   const ld = [
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'Partner clinics and doctors in Seoul',
+      name: t(lang, 'l_title'),
       url,
+      inLanguage: HL[lang],
       numberOfItems: CLINICS.length,
-      itemListElement: CLINICS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/clinics/${c.slug}`, name: c.name })),
+      itemListElement: CLINICS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${langPath(lang, '/clinics/' + c.slug)}`, name: cName(c, lang) })),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Clinics', item: url },
+        { '@type': 'ListItem', position: 1, name: t(lang, 'crumb_home'), item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: t(lang, 'nav_clinics'), item: url },
       ],
     },
   ]
-  const cats = (Object.keys(TREATMENT_LABELS) as (keyof typeof TREATMENT_LABELS)[]).filter((k) => CLINICS.some((c) => c.tags.includes(k)))
+  const cats = Object.keys(TREATMENT_LABELS).filter((k) => CLINICS.some((c) => (c.tags as string[]).includes(k)))
+  const date = fmtDateL(LATEST, lang)
   return `${head({
-    title: `Seoul Clinics & Doctors for International Patients | ${SITE_NAME}`,
-    desc: `Directory of ${CLINICS.length} Seoul clinics with doctor introductions and main treatments, compiled from each clinic's official website: plastic surgery, dermatology, anti-aging.`,
-    path: '/clinics',
+    title: `${t(lang, 'l_title')} | ${SITE_NAME}`,
+    desc: t(lang, 'l_desc', { n: CLINICS.length }),
+    path,
+    lang,
+    alts: alts('/clinics'),
     extra: ld.map(jsonld).join('\n'),
   })}
-<body>
-${siteHeader}
+<body${bodyCls(lang)}>
+${headerL(lang, '/clinics')}
 <main><div class="wrap wide">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Clinics</nav>
-<h1>Seoul Clinics &amp; Doctors for International Patients</h1>
-<p class="meta">${CLINICS.length} clinics &middot; doctor introductions and main treatments summarised from each clinic's official website &middot; last checked ${fmtDate(CLINICS[0].verified)}</p>
-<section class="takeaways" aria-label="Key takeaways"><h2>Key takeaways</h2><ul>
-<li>Each page links to the clinic's official website, which is the source of record for doctors, prices and hours.</li>
-<li>Doctor profiles marked "Official site" come from the clinic itself; "Public profile" means we could not read the official page and you should confirm it.</li>
-<li>We do not publish ratings, reviews or before/after photos. Results vary by patient, and every procedure carries risk.</li>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(t(lang, 'crumb_home'))}</a> / ${esc(t(lang, 'nav_clinics'))}</nav>
+<h1>${esc(t(lang, 'l_title'))}</h1>
+<p class="meta">${esc(t(lang, 'l_meta', { n: CLINICS.length, date }))}</p>
+${aiNote(lang)}
+<section class="takeaways" aria-label="${esc(t(lang, 'key_takeaways'))}"><h2>${esc(t(lang, 'key_takeaways'))}</h2><ul>
+<li>${esc(t(lang, 'l_k1'))}</li>
+<li>${esc(t(lang, 'l_k2'))}</li>
+<li>${esc(t(lang, 'l_k3'))}</li>
 </ul></section>
-<div class="chips" aria-label="Treatment categories">${cats.map((k) => `<span class="chip">${esc(tLabel(k))}</span>`).join('')}</div>
-<section class="grid" aria-label="Clinic list">${CLINICS.map(clinicCard).join('')}</section>
-<div class="cta-box"><p>Not sure which clinic fits your goals? Tell us what you are considering and we will help you compare.</p><a href="/#consult">Request a free consultation</a></div>
-<p class="disclaimer">Information is compiled from the clinics' official websites and public profiles as of ${fmtDate(CLINICS[0].verified)} and may change. This directory is not medical advice and is not a ranking or recommendation. Please confirm details directly with the clinic.</p>
+<div class="chips">${cats.map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
+<section class="grid">${CLINICS.map((c) => clinicCard(c, lang)).join('')}</section>
+<div class="cta-box"><p>${esc(t(lang, 'l_cta'))}</p><a href="/#consult">${esc(t(lang, 'btn_consult'))}</a></div>
+<section class="klw-quick" data-quick></section>
+<p class="disclaimer">${esc(t(lang, 'l_disc', { date }))}</p>
 </div></main>
-${siteFooter}
+${footerL(lang, 'K-LONGEVITY clinics directory')}
 </body></html>`
 }
 
-export function clinicPage(c: Clinic): string {
-  const path = `/clinics/${c.slug}`
+export function clinicPage(c: Clinic, lang: Lang = 'en'): string {
+  const path = langPath(lang, '/clinics/' + c.slug)
   const url = SITE + path
-  const faq = clinicFaq(c)
+  const v = view(c, lang)
+  const faq = clinicFaq(c, v, lang)
+  const name = cName(c, lang)
+  const docNames = v.doctors.map((x) => dName(x.d, lang)).join(', ')
+  const date = fmtDateL(c.verified, lang)
   const ld: unknown[] = [
     {
       '@context': 'https://schema.org',
@@ -390,103 +540,130 @@ export function clinicPage(c: Clinic): string {
       '@id': url + '#clinic',
       name: c.name,
       alternateName: c.nameKo,
+      description: firstSentence(v.summary),
+      inLanguage: HL[lang],
       url: c.officialUrl,
       sameAs: [c.officialUrl],
       medicalSpecialty: c.schemaSpecialty,
       ...(c.phoneIntl ? { telephone: c.phoneIntl } : {}),
       address: { '@type': 'PostalAddress', streetAddress: c.address, addressLocality: 'Seoul', addressCountry: 'KR' },
-      availableService: c.mainTreatments.map((t) => ({ '@type': 'MedicalProcedure', name: t })),
-      employee: c.doctors.map((d) => ({
+      availableService: v.mainTreatments.map((x) => ({ '@type': 'MedicalProcedure', name: x })),
+      employee: v.doctors.map((x) => ({
         '@type': 'Physician',
-        name: d.name,
-        alternateName: d.nameKo,
-        jobTitle: d.role,
-        ...(d.specialty ? { medicalSpecialty: d.specialty } : {}),
+        name: x.d.name,
+        alternateName: x.d.nameKo,
+        jobTitle: x.role,
         worksFor: { '@id': url + '#clinic' },
       })),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
+      inLanguage: HL[lang],
       mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Clinics', item: SITE + '/clinics' },
-        { '@type': 'ListItem', position: 3, name: c.name, item: url },
+        { '@type': 'ListItem', position: 1, name: t(lang, 'crumb_home'), item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: t(lang, 'nav_clinics'), item: SITE + langPath(lang, '/clinics') },
+        { '@type': 'ListItem', position: 3, name, item: url },
       ],
     },
   ]
   const others = CLINICS.filter((x) => x.slug !== c.slug).slice(0, 3)
-  const docNames = c.doctors.map((d) => d.name).join(', ')
+  const phone = c.phoneIntl ? `<a href="tel:${esc(c.phoneIntl)}">${esc(c.phone)}</a>` : esc(t(lang, 'see_official'))
+  const addr = lang === 'ko' ? esc(c.addressKo) : `${esc(c.address)}<br><span lang="ko">${esc(c.addressKo)}</span>`
   return `${head({
-    title: `${c.name} (${c.nameKo}): Doctors & Main Treatments | ${SITE_NAME}`,
-    desc: `${c.name} in ${c.area}: doctor introductions (${docNames}) and main treatments, summarised from the official website.`.slice(0, 300),
+    title: `${t(lang, 'c_title', { name: c.name, nameKo: c.nameKo })} | ${SITE_NAME}`,
+    desc: t(lang, 'c_desc', { name, area: v.area, docs: docNames }).slice(0, 300),
     path,
+    lang,
+    alts: alts('/clinics/' + c.slug),
     modified: c.verified,
     extra: ld.map(jsonld).join('\n'),
   })}
-<body>
-${siteHeader}
+<body${bodyCls(lang)}>
+${headerL(lang, '/clinics/' + c.slug)}
 <main><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/clinics">Clinics</a> / ${esc(c.name)}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(t(lang, 'crumb_home'))}</a> / <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a> / ${esc(name)}</nav>
 <article>
-<span class="cat">${esc(c.type)}</span>
-<h1>${esc(c.name)} <span lang="ko" style="font-size:.6em;color:var(--stone)">${esc(c.nameKo)}</span></h1>
-<p class="meta">${esc(c.area)} &middot; Last checked against the official website <time datetime="${c.verified}">${fmtDate(c.verified)}</time></p>
-<section class="takeaways" aria-label="Key takeaways"><h2>Key takeaways</h2><ul>
-<li>${esc(c.summary.split('. ')[0])}.</li>
-<li>Main areas: ${esc(c.mainTreatments.slice(0, 3).join('; '))}.</li>
-<li>${c.doctors.length} doctor${c.doctors.length > 1 ? 's' : ''} profiled: ${esc(docNames)}.</li>
+<span class="cat">${esc(v.type)}</span>
+<h1>${esc(name)} <span lang="${lang === 'ko' ? 'en' : 'ko'}" class="alt">${esc(cAlt(c, lang))}</span></h1>
+<p class="meta">${esc(v.area)} &middot; ${esc(t(lang, 'c_checked'))} <time datetime="${c.verified}">${esc(date)}</time></p>
+${aiNote(lang)}
+<section class="takeaways" aria-label="${esc(t(lang, 'key_takeaways'))}"><h2>${esc(t(lang, 'key_takeaways'))}</h2><ul>
+<li>${esc(firstSentence(v.summary))}</li>
+<li>${esc(t(lang, 'c_k2', { list: v.mainTreatments.slice(0, 3).join('; ') }))}</li>
+<li>${esc(t(lang, 'c_k3', { n: c.doctors.length, docs: docNames }))}</li>
 </ul></section>
-<h2>About the clinic</h2>
-<p>${esc(c.summary)}</p>
+<h2>${esc(t(lang, 'c_about'))}</h2>
+<p>${esc(v.summary)}</p>
 <dl class="facts">
-<dt>Location</dt><dd>${esc(c.address)}</dd>
-<dt>Area</dt><dd>${esc(c.area)}</dd>
-<dt>Phone</dt><dd>${c.phoneIntl ? `<a href="tel:${esc(c.phoneIntl)}">${esc(c.phone)}</a>` : esc(c.phone)}</dd>
-${c.hours ? `<dt>Hours</dt><dd>${esc(c.hours)}</dd>` : ''}
-<dt>Official site</dt><dd><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(c.officialUrl)}</a></dd>
+<dt>${esc(t(lang, 'f_location'))}</dt><dd>${addr}</dd>
+<dt>${esc(t(lang, 'f_area'))}</dt><dd>${esc(v.area)}</dd>
+<dt>${esc(t(lang, 'f_phone'))}</dt><dd>${phone}</dd>
+${v.hours ? `<dt>${esc(t(lang, 'f_hours'))}</dt><dd>${esc(v.hours)}</dd>` : ''}
+<dt>${esc(t(lang, 'f_official'))}</dt><dd><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(c.officialUrl)}</a></dd>
 </dl>
-${c.note ? `<p class="notice">${esc(c.note)}</p>` : ''}
-<h2>Main treatments</h2>
-<ul>${c.mainTreatments.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-<div class="chips">${c.tags.map((t) => `<span class="chip">${esc(tLabel(t))}</span>`).join('')}</div>
-<h2>Doctors</h2>
-${c.doctors.map((d) => doctorBlock(d, c)).join('')}
-${c.doctorsUrl ? `<p><a href="${esc(c.doctorsUrl)}" rel="noopener nofollow" target="_blank">Full medical team on the official site</a></p>` : ''}
-${c.relatedArticle ? `<p>Related guide: <a href="${esc(c.relatedArticle.url)}">${esc(c.relatedArticle.title)}</a></p>` : ''}
-<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2>
+${v.note ? `<p class="notice">${esc(v.note)}</p>` : ''}
+<h2>${esc(t(lang, 'c_main'))}</h2>
+<ul>${v.mainTreatments.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<div class="chips">${c.tags.map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
+<h2>${esc(t(lang, 'c_doctors'))}</h2>
+${v.doctors.map((x) => doctorBlock(x, c, lang)).join('')}
+${c.doctorsUrl ? `<p><a href="${esc(c.doctorsUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'c_fullteam'))}</a></p>` : ''}
+${c.relatedArticle ? `<p>${esc(t(lang, 'c_related'))}: <a href="${esc(c.relatedArticle.url)}">${esc(v.relatedTitle)}</a></p>` : ''}
+<section class="faq" aria-label="${esc(t(lang, 'c_faq'))}"><h2>${esc(t(lang, 'c_faq'))}</h2>
 ${faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
 </section>
-<section class="sources" aria-label="Sources"><h2>Sources</h2><ul>
-<li><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(c.nameKo)} official website</a></li>
-${c.doctorsUrl ? `<li><a href="${esc(c.doctorsUrl)}" rel="noopener nofollow" target="_blank">Official medical team page</a></li>` : ''}
+<section class="sources" aria-label="${esc(t(lang, 'c_sources'))}"><h2>${esc(t(lang, 'c_sources'))}</h2><ul>
+<li><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'c_official_src', { nameKo: c.nameKo }))}</a></li>
+${c.doctorsUrl ? `<li><a href="${esc(c.doctorsUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'c_team_src'))}</a></li>` : ''}
+${(c.extraSources || []).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.name)}</a></li>`).join('')}
 </ul></section>
-<p class="disclaimer">Compiled from the clinic's official website and public profiles as of ${fmtDate(c.verified)}. Titles, credentials and treatments are the clinic's own statements and are not independently verified or ranked by K-LONGEVITY. Results vary between patients and all procedures carry risk. This page is not medical advice; please confirm details and eligibility with the clinic and a licensed doctor.</p>
+<p class="disclaimer">${esc(t(lang, 'c_disc', { date }))}</p>
 </article>
-<div class="cta-box"><p>Interested in ${esc(c.name)}? Send us your questions and we will help you prepare for a consultation.</p><a href="/#consult">Request a free consultation</a></div>
-<section class="more"><h2>Other clinics</h2>${others.map(clinicCard).join('')}<p><a href="/clinics">View all clinics &rarr;</a></p></section>
+<div class="cta-box"><p>${esc(t(lang, 'c_cta', { name }))}</p><a href="/#consult">${esc(t(lang, 'btn_consult'))}</a></div>
+<section class="klw-quick" data-quick></section>
+<section class="more"><h2>${esc(t(lang, 'c_other'))}</h2>${others.map((x) => clinicCard(x, lang)).join('')}<p><a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'c_all'))} &rarr;</a></p></section>
 </div></main>
-${siteFooter}
+${footerL(lang, c.name)}
 </body></html>`
 }
 
+// 홈 화면 파트너 클리닉 블록 (서버 렌더링=영문, 이후 kl-ui.js가 선택 언어로 치환)
 export function clinicsHomeBlock(): string {
   return `<section id="clinics" style="background:#FAF7F1;padding:72px 0;border-top:1px solid #E2DACC">
 <div class="wrap">
-<div style="color:#C25A2B;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase">Partner clinics &amp; doctors</div>
-<h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,42px);margin:8px 0 8px;font-weight:600">Meet the doctors behind the clinics</h2>
-<p style="margin:0 0 24px;color:#4a443a;font-size:15px">Doctor introductions and main treatments, summarised from each clinic's official website.</p>
+<div data-wi18n="h_eyebrow" style="color:#C25A2B;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase">Partner clinics &amp; doctors</div>
+<h2 data-wi18n="h_h2" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,42px);margin:8px 0 8px;font-weight:600">Meet the doctors behind the clinics</h2>
+<p data-wi18n="h_p" style="margin:0 0 24px;color:#4a443a;font-size:15px">Doctor introductions and main treatments, summarised from each clinic's official website.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
-${CLINICS.map((c) => `<a href="/clinics/${c.slug}" style="display:block;background:#fff;border:1px solid #E2DACC;border-radius:12px;padding:18px;text-decoration:none;color:#16130E">
-<span style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#C25A2B;font-weight:600">${esc(c.type)}</span>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.25;margin:5px 0 4px;font-weight:600">${esc(c.name)}</h3>
-<span style="font-size:13px;color:#8B8272">${esc(c.nameKo)} &middot; ${esc(c.area)}</span></a>`).join('')}
+${CLINICS.map(
+  (c) => `<a href="/clinics/${c.slug}" data-lp="/clinics/${c.slug}" style="display:block;background:#fff;border:1px solid #E2DACC;border-radius:12px;padding:18px;text-decoration:none;color:#16130E">
+<span data-ct="${c.slug}" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#C25A2B;font-weight:600">${esc(c.type)}</span>
+<h3 data-cn="${c.slug}" style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.25;margin:5px 0 4px;font-weight:600">${esc(c.name)}</h3>
+<span data-ca="${c.slug}" style="font-size:13px;color:#8B8272">${esc(c.nameKo)} &middot; ${esc(c.area)}</span></a>`,
+).join('')}
 </div>
-<p style="margin-top:22px"><a href="/clinics" style="color:#9E4318;font-weight:600">View all clinics and doctors &rarr;</a></p>
+<p style="margin-top:22px"><a href="/clinics" data-lp="/clinics" data-wi18n="h_all" style="color:#9E4318;font-weight:600">View all clinics and doctors &rarr;</a></p>
 </div></section>`
+}
+
+// 클라이언트 위젯(kl-ui.js)에 주입되는 데이터: 언어별 UI 문구, 클리닉 카드 텍스트, 공개 연락처
+export function klBootstrap(): string {
+  const cards = Object.fromEntries(
+    LANGS.map((l) => [
+      l,
+      Object.fromEntries(
+        CLINICS.map((c) => {
+          const v = view(c, l)
+          return [c.slug, { n: cName(c, l), t: v.type, a: `${cAlt(c, l)} · ${v.area}` }]
+        }),
+      ),
+    ]),
+  )
+  return 'window.KL=' + JSON.stringify({ ui: widgetDict(), cards, contact: CONTACT }) + ';\n'
 }

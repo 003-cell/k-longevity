@@ -31,9 +31,10 @@ export type Clinic = {
   name: string
   nameKo: string
   type: string // e.g. Plastic surgery
-  schemaSpecialty: 'PlasticSurgery' | 'Dermatology' | 'Ophthalmology' | 'Surgical' | 'Dermatologic'
+  schemaSpecialty: 'PlasticSurgery' | 'Dermatology' | 'Optometric' | 'Surgical'
   area: string
   address: string
+  addressKo: string
   phone: string // display
   phoneIntl: string
   hours?: string
@@ -47,5 +48,6 @@ export type Clinic = {
   note?: string
   extraFaq?: { q: string; a: string }[]
   relatedArticle?: { title: string; url: string }
+  extraSources?: { name: string; url: string }[]
   verified: string // YYYY-MM-DD
 }
