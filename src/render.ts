@@ -26,7 +26,7 @@ const publisher = {
 }
 
 const CSS = `
-:root{--ink:#0B1B2B;--ivory:#FFFFFF;--paper:#F3F6FA;--clay:#0B5CAB;--clay-deep:#084A8C;--stone:#5F6B7A;--line:#DCE3EB;--pine:#0F2E4A}
+:root{--ink:#2A2420;--ivory:#FFFFFF;--paper:#F7F4F1;--clay:#726055;--clay-deep:#574840;--stone:#8C7F77;--line:#E6DFD9;--pine:#3A312C}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Figtree',system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:var(--clay-deep)}a:hover{color:var(--clay)}
@@ -42,12 +42,12 @@ main{padding:44px 0 72px}
 .crumbs{font-size:13px;color:var(--stone);margin-bottom:18px}
 .crumbs a{color:var(--stone)}
 .cat{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:600}
-h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(32px,5vw,46px);line-height:1.15;margin:8px 0 14px;font-weight:600}
+h1{font-family:'Jost',Georgia,serif;font-size:clamp(32px,5vw,46px);line-height:1.15;margin:8px 0 14px;font-weight:600}
 .meta{font-size:13.5px;color:var(--stone);margin-bottom:26px}
 .takeaways{background:var(--paper);border-left:4px solid var(--clay);padding:20px 24px;border-radius:6px;margin:0 0 34px}
 .takeaways h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:var(--pine)}
 .takeaways li{margin:0 0 8px 18px;font-size:15.5px}
-article h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;line-height:1.25;margin:40px 0 12px;font-weight:600}
+article h2{font-family:'Jost',Georgia,serif;font-size:30px;line-height:1.25;margin:40px 0 12px;font-weight:600}
 article h3{font-size:18px;margin:24px 0 8px}
 article p{margin:0 0 16px;font-size:17px}
 article ul,article ol{margin:0 0 18px 24px;font-size:17px}
@@ -67,8 +67,8 @@ th{background:var(--paper)}
 .more h2{font-size:24px;margin-top:0}
 .card{display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:22px;text-decoration:none;color:var(--ink);margin-bottom:16px;transition:.2s}
 .card:hover{border-color:var(--clay);transform:translateY(-2px)}
-.card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.25;margin:6px 0 8px;font-weight:600}
-.card p{font-size:15px;color:#3D4856;margin:0 0 8px}
+.card h3{font-family:'Jost',Georgia,serif;font-size:24px;line-height:1.25;margin:6px 0 8px;font-weight:600}
+.card p{font-size:15px;color:#4E4540;margin:0 0 8px}
 .card .m{font-size:12.5px;color:var(--stone)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--pine);text-decoration:none}
@@ -82,8 +82,8 @@ a.chip:hover{border-color:var(--clay)}
 .dr .role{font-size:13.5px;color:var(--stone);margin:0 0 8px!important}
 .dr ul{margin:0 0 6px 20px!important;font-size:15px!important}
 .badge{font-size:11.5px;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle;font-weight:600}
-.badge.official{background:#E3EEF9;color:var(--pine)}
-.badge.public{background:#EEF2F6;color:var(--clay-deep)}
+.badge.official{background:#EFE9E4;color:var(--pine)}
+.badge.public{background:#F2EDE9;color:var(--clay-deep)}
 .badge.best{background:var(--clay);color:#fff;margin-left:8px}
 [hidden]{display:none!important}
 .srch{margin:18px 0 4px}.srch input{width:100%;max-width:440px;padding:10px 18px;border:1px solid var(--line);border-radius:99px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
@@ -91,7 +91,7 @@ a.chip:hover{border-color:var(--clay)}
 .cy-list{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 22px}
 .cy-list li{font-size:14.5px;border-bottom:1px dashed var(--line);padding:5px 0;line-height:1.45}
 .cy-list .m{display:block;font-size:12px;color:var(--stone)}
-.dr p.m{font-size:13.5px;color:#3D4856;margin:4px 0 6px}
+.dr p.m{font-size:13.5px;color:#4E4540;margin:4px 0 6px}
 [dir=rtl] .badge.best{margin-left:0;margin-right:8px}
 dl.facts{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:15px;margin:0 0 20px}
 dl.facts dt{color:var(--stone)}dl.facts dd{margin:0}
@@ -117,17 +117,23 @@ footer.site .reg b{font-weight:600}
 header.site{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
 .logo span{color:var(--clay)}
 .cta,.cta-box a{border-radius:6px}
-.card{border-radius:10px;box-shadow:0 1px 2px rgba(11,27,43,.04)}
-.card:hover{box-shadow:0 10px 28px rgba(11,27,43,.09)}
+.card{border-radius:10px;box-shadow:0 1px 2px rgba(42,36,32,.04)}
+.card:hover{box-shadow:0 10px 28px rgba(42,36,32,.09)}
 .badge.best{display:inline-block;white-space:nowrap;background:var(--pine);color:#fff;letter-spacing:.04em;padding:2px 8px;margin:4px 0 0 0}
 .card .cat{display:block}
 .card .badge.best{margin:6px 0 2px}
-.partner{display:flex;gap:12px;align-items:flex-start;background:#EDF4FB;border:1px solid #C9DDF1;border-left:4px solid var(--clay);border-radius:8px;padding:14px 16px;font-size:15px;margin:0 0 24px;color:var(--ink)}
-[dir=rtl] .partner{border-left:1px solid #C9DDF1;border-right:4px solid var(--clay)}
+.partner{display:flex;gap:12px;align-items:flex-start;background:#F6F1EC;border:1px solid #DDD2C9;border-left:4px solid var(--clay);border-radius:8px;padding:14px 16px;font-size:15px;margin:0 0 24px;color:var(--ink)}
+[dir=rtl] .partner{border-left:1px solid #DDD2C9;border-right:4px solid var(--clay)}
 .partner a{font-weight:600;white-space:nowrap}
 .best-sec{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 24px 28px;margin:26px 0 34px}
 .best-sec h2{margin-top:0}
-h1,article h2,.card h3{letter-spacing:-.005em}
+h1,article h2,.card h3,.more h2{font-family:'Jost','Figtree',system-ui,sans-serif;font-weight:400;letter-spacing:.005em}
+h1{font-weight:300}
+.logo{display:flex;align-items:center;gap:12px}.logo img{display:block;height:34px;width:auto}
+.logo span{font-family:'Jost','Figtree',sans-serif;font-weight:400;font-size:14px;letter-spacing:.4em;color:var(--clay);white-space:nowrap}
+@media(max-width:640px){.logo span{display:none}}
+.cat{letter-spacing:.14em}
+.takeaways{border-left-color:var(--clay)}
 `
 
 const FONT_FAM: Partial<Record<Lang, string>> = {
@@ -159,6 +165,8 @@ const head = (o: {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg">
+<meta name="theme-color" content="#726055">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <link rel="canonical" href="${SITE}${o.path}">
@@ -178,7 +186,7 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}T00
 <link rel="alternate" type="application/rss+xml" title="${SITE_NAME} Articles" href="${SITE}/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 ${font ? `<link href="https://fonts.googleapis.com/css2?family=${font}:wght@400;600;700&display=swap" rel="stylesheet">` : ''}
 <style>${CSS}</style>
 ${o.extra || ''}
@@ -191,7 +199,7 @@ const langSwitch = (lang: Lang, path: string) =>
   ).join('')}</select>`
 
 const headerL = (lang: Lang, switchPath?: string) => `<header class="site"><div class="wrap">
-<a class="logo" href="/">K-<span>LONGEVITY</span></a>
+<a class="logo" href="/" aria-label="K-LONGEVITY"><img src="/static/brand/mark.svg" width="292" height="356" alt=""><span>K - LONGEVITY</span></a>
 <nav><a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a><a class="hide-m" href="/articles">${esc(t(lang, 'nav_articles'))}</a><a class="hide-m" href="/#news">${esc(t(lang, 'nav_stats'))}</a>${switchPath ? langSwitch(lang, switchPath) : ''}<a class="cta" href="/#consult">${esc(t(lang, 'nav_consult'))}</a></nav>
 </div></header>`
 
@@ -305,23 +313,23 @@ export function notFoundPage(): string {
 // 홈 화면에 삽입되는 최신 글 블록 (서버에서 렌더링 → 크롤러에도 보임)
 export function homeBlock(list: Article[]): string {
   if (!list.length) return ''
-  return `<section id="guides" style="background:#F3F6FA;padding:72px 0;border-top:1px solid #DCE3EB">
+  return `<section id="guides" style="background:#F7F4F1;padding:72px 0;border-top:1px solid #E6DFD9">
 <div class="wrap">
-<div class="sec-eyebrow" style="color:#0B5CAB;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase">Guides for international patients</div>
-<h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,42px);margin:8px 0 24px;font-weight:600">Latest from our knowledge hub</h2>
+<div class="sec-eyebrow" style="color:#726055;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase">Guides for international patients</div>
+<h2 style="font-family:'Jost',serif;font-size:clamp(30px,4vw,42px);margin:8px 0 24px;font-weight:600">Latest from our knowledge hub</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
 ${list
   .slice(0, 3)
   .map(
-    (a) => `<a href="/articles/${a.slug}" style="display:block;background:#fff;border:1px solid #DCE3EB;border-radius:12px;padding:22px;text-decoration:none;color:#0B1B2B">
-<span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0B5CAB;font-weight:600">${esc(a.category)}</span>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.25;margin:6px 0 8px;font-weight:600">${esc(a.title)}</h3>
-<p style="font-size:14.5px;color:#3D4856;margin:0 0 8px">${esc(a.description)}</p>
-<span style="font-size:12.5px;color:#5F6B7A">${fmtDate(a.date)} &middot; ${a.readMins} min read</span></a>`,
+    (a) => `<a href="/articles/${a.slug}" style="display:block;background:#fff;border:1px solid #E6DFD9;border-radius:12px;padding:22px;text-decoration:none;color:#2A2420">
+<span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#726055;font-weight:600">${esc(a.category)}</span>
+<h3 style="font-family:'Jost',serif;font-size:23px;line-height:1.25;margin:6px 0 8px;font-weight:600">${esc(a.title)}</h3>
+<p style="font-size:14.5px;color:#4E4540;margin:0 0 8px">${esc(a.description)}</p>
+<span style="font-size:12.5px;color:#8C7F77">${fmtDate(a.date)} &middot; ${a.readMins} min read</span></a>`,
   )
   .join('')}
 </div>
-<p style="margin-top:22px"><a href="/articles" style="color:#084A8C;font-weight:600">View all articles &rarr;</a></p>
+<p style="margin-top:22px"><a href="/articles" style="color:#574840;font-weight:600">View all articles &rarr;</a></p>
 </div></section>`
 }
 
@@ -814,7 +822,7 @@ ${row('h_reg_no_l', 'Registration No.', REG.no)}
 ${row('h_reg_auth_l', 'Issued by', 'Seoul Metropolitan Government', 'h_reg_auth')}
 ${row('h_reg_valid_l', 'Valid', REG.validFrom + ' – ' + REG.validTo)}
 ${row('h_reg_co_l', 'Operator', 'IDEAFIRST Co., Ltd.', 'h_reg_co')}
-${row('h_reg_rep_l', 'Representative', 'Yoon Je-woo', 'h_reg_rep')}
+${row('h_reg_rep_l', 'Representative', 'Noah Yun', 'h_reg_rep')}
 ${row('h_reg_addr_l', 'Address', '6F, 602 Yeongdong-daero, Gangnam-gu, Seoul, Republic of Korea', 'h_reg_addr')}
 </dl>
 </div></section>`
