@@ -192,7 +192,7 @@ app.get('/:lang/clinics/:slug', (c) => {
 app.get('/kl-ui.js', (c) => c.body(klBootstrap() + uiJs, 200, { 'Content-Type': 'application/javascript; charset=UTF-8', 'Cache-Control': 'public, max-age=300' }))
 
 // 메인 HTML 서빙 (최신 글 블록을 서버에서 삽입)
-const home = (c: any) => c.html(indexHtml.replace('<!--LATEST_ARTICLES-->', clinicsHomeBlock() + homeBlock(publishedArticles())), 200, { 'Cache-Control': 'public, max-age=120' })
+const home = (c: any) => c.html(indexHtml.replace('<!--BEST_CLINICS-->', clinicsHomeBlock()).replace('<!--LATEST_ARTICLES-->', homeBlock(publishedArticles())), 200, { 'Cache-Control': 'public, max-age=120' })
 app.get('/', home)
 app.get('/index.html', home)
 

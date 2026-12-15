@@ -4,12 +4,14 @@ from PIL import Image, ImageDraw, ImageFont
 import json, os
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'static', 'clinics')
 W, H = 1200, 900
-PAPER, LINE, CLAY, PINE, STONE = '#F3EEE5', '#E2DACC', '#C25A2B', '#2E3B33', '#8B8272'
-CG, FG = '/tmp/fonts/cg.ttf', '/tmp/fonts/fg.ttf'
+PAPER, LINE, CLAY, PINE, STONE = '#F7F4F1', '#E6DFD9', '#726055', '#3A312C', '#8C7F77'
+CG, FG = '/tmp/fonts/jost.ttf', '/tmp/fonts/fg.ttf'  # CG = headline face (Jost)
 KO = '/usr/share/fonts/truetype/nanum/NanumMyeongjo.ttf'
+if not os.path.exists(KO):
+    KO = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'  # index 1 = KR
 
 def font(path, size, var=None):
-    f = ImageFont.truetype(path, size)
+    f = ImageFont.truetype(path, size, index=1 if path.endswith('.ttc') else 0)
     if var:
         f.set_variation_by_name(var)
     return f
@@ -56,7 +58,7 @@ for slug, mark, sub, ko in T:
     d.rounded_rectangle((64, 64, W - 64, H - 64), radius=6, outline=LINE, width=1)
     size = 200
     while True:
-        f = font(CG, size, 'SemiBold')
+        f = font(CG, size, 'Light')
         w = sum(d.textlength(c, font=f) for c in mark) + 14 * (len(mark) - 1)
         if w <= W - 300: break
         size -= 6

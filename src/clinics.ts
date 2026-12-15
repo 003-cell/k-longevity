@@ -606,13 +606,15 @@ const cylOnly = REC.filter((x) => !x.cur).map(fromCyl)
 const bestKey = (c: Clinic) => (c.cyl && c.cyl.best >= 0 ? c.cyl.best : -1)
 const everyone = [...CURATED, ...cylOnly]
 
-/** CYL 상단 BEST 클리닉 (CYL 지정 순서) */
-export const BEST: Clinic[] = everyone.filter((c) => bestKey(c) >= 0).sort((a, b) => bestKey(a) - bestKey(b))
-/** 공식 홈페이지에서 직접 확인한 클리닉 중 BEST 가 아닌 곳 */
-export const CHECKED: Clinic[] = CURATED.filter((c) => bestKey(c) < 0)
-const rest = cylOnly.filter((c) => bestKey(c) < 0)
-/** 전체 클리닉: BEST → 공식 확인 → 나머지(CYL 순서) */
-export const CLINICS: Clinic[] = [...BEST, ...CHECKED, ...rest]
+void bestKey
+void everyone
+/** BEST 클리닉 = K-LONGEVITY 공식 제휴(계약) 병원. CYL 사이트의 BEST 고정 순서는 더 이상 사용하지 않습니다. */
+export const BEST: Clinic[] = CURATED
+/** (구) 공식 홈페이지 확인 클리닉 구분 — 제휴 병원이 모두 BEST 로 통합되어 비어 있습니다. */
+export const CHECKED: Clinic[] = []
+const rest = cylOnly
+/** 전체 클리닉: BEST(공식 제휴) → 나머지 디렉터리(CYL 순서) */
+export const CLINICS: Clinic[] = [...BEST, ...rest]
 export const isCurated = (c: Clinic) => curBySlug.has(c.slug)
 
 const BY_SLUG = new Map(CLINICS.map((c) => [c.slug, c]))

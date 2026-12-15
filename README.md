@@ -96,7 +96,7 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 ## CYL directory merge (added 2026-12-15)
 - **Source**: `https://cyl.co.kr/static/data/clinics.json` (522 clinics, 1,315 doctors), snapshot kept in `scripts/cyl_raw.json`; normalised to `src/data/cyl.json` (compact records; Korean names romanised via `scripts/names_cyl.py`, addresses via `scripts/addr_cyl.py`). Build chain: `scripts/build_cyl.py` -> `names_cyl.py` -> `addr_cyl.py` -> `translate_cyl.py` (labels in 8 languages).
 - **Merge** (`src/clinics.ts`): hand-checked clinics (10, official-site data) + 512 CYL-only clinics. Sinsang, Nana and Easy Dongan exist in both; the hand-checked data wins and only the CYL metadata (BEST order) is attached. `CLINICS` order = BEST (CYL order) -> official-checked -> rest.
-- **BEST**: the 11 clinics CYL pins on top (Sinsang, WOOA, UVOM, WANNA, THE PRIDE, IRUMI, NOTE, MOOD ON, Restory, DOY JUN, LOG), shown first on `/clinics`, home and the widget. It is described as an editorial selection, not a quality ranking.
+- **BEST (changed 2026-12-15)**: BEST = K-LONGEVITY official partner (contracted) clinics = the hand-checked `CURATED` list in `src/clinics.ts`, shown first on `/clinics`, home and the widget with a "BEST · Official partner" badge. CYL's own BEST pinning is no longer used; all CYL-only clinics stay in the directory below, grouped by neighbourhood. To add or remove a partner, edit `CURATED`.
 - **Compliance**: CYL star ratings are NOT copied (medical-ad rules). CYL clinic pages carry only name, area, address, doctors, position/specialty and treatment fields, plus a "compiled from CYL, please confirm with the clinic" disclaimer.
 - **Pages**: `/clinics` (search box, BEST, official-checked, then 500+ clinics grouped by neighbourhood), `/clinics/<slug>` for all 522 in 8 languages; sitemap now ~4,200 URLs.
 - **Refresh**: re-download the JSON, then re-run the scripts above.
@@ -108,3 +108,11 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - 생성: `python3 scripts/make_tiles.py` (병원 실제 사진/로고를 받으면 같은 파일명으로 교체하면 자동 반영).
 - 적용: `/clinics` 카드, 병원 상세 상단, 홈 "Partner clinics" 블록, og:image / JSON-LD image.
 - 주의: CYL 사이트의 배너/로고는 모델 인물 광고 배너, 타 병원 로고 혼입 등 문제가 있어 사용하지 않음. 실제 병원 사진·로고는 병원(또는 CYL) 사용 허락 후 교체 권장.
+
+## 브랜드 아이덴티티 · 등록 정보 (2026-12-15)
+- **아이덴티티**: K-LONGEVITY 명함 로고 기준 — 토프(taupe) `#726055` + 화이트, 얇은 기하학 산세리프(Jost). CSS 변수 이름(`--clay`, `--pine`, `--ivory` 등)은 유지하고 값만 변경: `--clay` = 브랜드 토프, `--pine` = 다크 토프 `#3A312C`, `--ink` = `#2A2420`, `--paper` = `#F7F4F1`.
+- **로고** (`public/static/brand/`): `mark.svg`/`mark-light.svg`(K 심볼), `logo.svg`/`logo-light.svg`(심볼+워드마크), `favicon.svg`. 명함 이미지에서 벡터로 추출한 것이므로 원본 AI/SVG 파일을 받으면 같은 파일명으로 교체.
+- **사진·영상** (`public/static/brand/`): `hero.mp4`(8초, 무음, 데스크톱에서만 재생; 모바일·데이터 절약·모션 축소 설정에서는 `hero.webp` 포스터), `seoul-1..8`, `why-1..3`, `journey-0..4`, `prog-*`. 모두 Higgsfield 로 제작한 실사 톤 연출 이미지이며 실제 병원 시설·실제 촬영 사진이 아님(프로그램 섹션에 연출 이미지 안내 문구 표기). 실제 사진을 받으면 같은 파일명으로 교체.
+- **등록 정보**: 외국인환자 유치사업자 등록번호 등은 `src/contact.ts` 의 `REG` 에서 관리 (홈 히어로·신뢰 섹션·모든 페이지 푸터·JSON-LD). 등록증 이미지는 `public/static/brand/registration-certificate.webp`. 유효기간(2029-09-22) 갱신 시 `REG` 와 `public/index.html` 의 등록번호·유효기간 문구를 함께 수정. 대표자 영문 표기는 Noah Yun.
+- **홈 구성**: 히어로(영상) → 통계 띠 → BEST 클리닉(`<!--BEST_CLINICS-->`) → 등록·신뢰 → Why(사진) → Programs(사진) → 서울 갤러리 → Journey(사진) → …
+- **병원 타일**: `python3 scripts/make_tiles.py`. 폰트 `/tmp/fonts/jost.ttf`(Jost), `/tmp/fonts/fg.ttf`(Figtree) 필요.

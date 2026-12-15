@@ -8,3 +8,14 @@ export const CONTACT = {
   phone: '+82-2-3445-3333', // IDEAFIRST 공식 사이트 대표번호
   email: 'ko.longevity@gmail.com',
 }
+
+// 운영 주체 · 외국인환자 유치사업자 등록 정보 (서울특별시장 발급 등록증 기준)
+export const REG = {
+  no: 'A-2026-01-01-07273',
+  validFrom: '2026-09-23',
+  validTo: '2029-09-22',
+  companyKo: '(주)아이디어퍼스트',
+  repKo: '윤제우',
+  addressKo: '서울특별시 강남구 영동대로 602 (삼성동, 삼성동 미켈란 107) 6층',
+  cert: '/static/brand/registration-certificate.webp',
+}
