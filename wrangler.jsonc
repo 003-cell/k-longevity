@@ -1,34 +1,26 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "webapp",
+  // Cloudflare Workers 프로젝트 이름 (대시보드의 Worker 이름과 같아야 함)
+  "name": "k-longevity",
+  "main": "dist/index.js",
   "compatibility_date": "2026-07-30",
-  "pages_build_output_dir": "./dist",
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  // 정적 파일: public/static/* 만 그대로 서빙하고, 나머지 모든 경로는 Worker(Hono)가 응답
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/*", "!/static/*"]
+  },
+  // 상담 문의 저장소 (Cloudflare D1). 테이블은 첫 문의 저장 시 자동 생성됩니다.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "k-longevity-inquiries",
+      "database_id": "71a4e29f-792c-4525-b2e9-f68583474aa0"
+    }
   ]
-  // "vars": {
-  //   "MY_VAR": "my-variable"
-  // },
-  // "kv_namespaces": [
-  //   {
-  //     "binding": "MY_KV_NAMESPACE",
-  //     "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  //   }
-  // ],
-  // "r2_buckets": [
-  //   {
-  //     "binding": "MY_BUCKET",
-  //     "bucket_name": "my-bucket"
-  //   }
-  // ],
-  // "d1_databases": [
-  //   {
-  //     "binding": "MY_DB",
-  //     "database_name": "my-database",
-  //     "database_id": ""
-  //   }
-  // ],
-  // "ai": {
-  //   "binding": "AI"
-  // }
+  // 비밀값은 이 파일에 넣지 않습니다. Cloudflare 대시보드 → Worker → Settings → Variables and Secrets 에서 설정:
+  //   ADMIN_PASSWORD      (필수) 관리자 화면 비밀번호
+  //   NOTIFY_WEBHOOK_URL  (선택) 새 문의 알림용 Slack 호환 웹훅 주소
 }

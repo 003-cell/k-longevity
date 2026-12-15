@@ -8,11 +8,16 @@ import { getClinic } from './clinics'
 import { isLang } from './i18n'
 // @ts-ignore
 import uiJs from './client/ui.js?raw'
+import { inquiries } from './inquiries'
 import { clinicsListPage, clinicPage, clinicsHomeBlock, klBootstrap, articlePage, listPage, notFoundPage, homeBlock, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
-app.use('/api/*', cors())
+// CORS는 공개 읽기 전용 API에만 허용 (문의 저장·관리자 API는 동일 출처 전용)
+app.use('/api/reddit-news', cors())
+
+// 상담 문의 저장 + 관리자 조회 API
+app.route('/api', inquiries)
 
 // Reddit 뉴스 프록시 API
 // 한국 의료관광 관련 서브레딧에서 최신 글을 가져옴
