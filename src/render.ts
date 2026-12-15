@@ -1,5 +1,5 @@
 import type { Article, Clinic, Doctor } from './types'
-import { CLINICS, TREATMENT_LABELS } from './clinics'
+import { CLINICS, BEST, CHECKED, TREATMENT_LABELS, isCurated } from './clinics'
 import { LANGS, LANG_NAMES, HL, t, clinicTr, langPath, fmtDateL, widgetDict } from './i18n'
 import { CONTACT } from './contact'
 import type { Lang } from './i18n'
@@ -79,6 +79,15 @@ a.chip:hover{border-color:var(--clay)}
 .badge{font-size:11.5px;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle;font-weight:600}
 .badge.official{background:#E4EEE7;color:var(--pine)}
 .badge.public{background:#F6E9D8;color:var(--clay-deep)}
+.badge.best{background:var(--clay);color:#fff;margin-left:8px}
+[hidden]{display:none!important}
+.srch{margin:18px 0 4px}.srch input{width:100%;max-width:440px;padding:10px 18px;border:1px solid var(--line);border-radius:99px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.cy-grp{margin:0 0 26px}.cy-grp h3{font-size:18px;margin:18px 0 8px}
+.cy-list{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 22px}
+.cy-list li{font-size:14.5px;border-bottom:1px dashed var(--line);padding:5px 0;line-height:1.45}
+.cy-list .m{display:block;font-size:12px;color:var(--stone)}
+.dr p.m{font-size:13.5px;color:#4a443a;margin:4px 0 6px}
+[dir=rtl] .badge.best{margin-left:0;margin-right:8px}
 dl.facts{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:15px;margin:0 0 20px}
 dl.facts dt{color:var(--stone)}dl.facts dd{margin:0}
 .notice{background:#FFF8EC;border:1px solid #F0DDB8;border-radius:8px;padding:12px 16px;font-size:14px;margin:0 0 26px}
@@ -333,7 +342,8 @@ export function llmsTxt(list: Article[]): string {
 
 ## Partner clinics and doctors (Seoul)
 Pages are available in 8 languages: English at /clinics, and /ko/clinics, /ja/clinics, /zh/clinics, /mn/clinics, /vi/clinics, /ar/clinics, /th/clinics (AI-translated from the English source; each clinic's official website is the source of record).
-${CLINICS.map((c) => `- [${c.name} (${c.nameKo})](${SITE}/clinics/${c.slug}): ${c.type}, ${c.area}. Doctors: ${c.doctors.map((d) => d.name).join(', ')}. Official site: ${c.officialUrl}`).join('\n')}
+${[...BEST, ...CHECKED].map((c) => `- [${c.name}${c.nameKo ? ` (${c.nameKo})` : ''}](${SITE}/clinics/${c.slug}): ${c.type}, ${c.area}. Doctors: ${c.doctors.map((d) => d.name).join(', ')}.${c.officialUrl ? ` Official site: ${c.officialUrl}` : ''}`).join('\n')}
+- The full directory lists ${CLINICS.length} Seoul clinics and ${CLINICS.reduce((n, c) => n + c.doctors.length, 0)} doctors grouped by neighbourhood: [${SITE}/clinics](${SITE}/clinics). Every clinic has its own page at ${SITE}/clinics/<slug> (see the sitemap).
 
 ## Guides
 ${list.map((a) => `- [${a.title}](${SITE}/articles/${a.slug}): ${a.description}`).join('\n')}
@@ -367,11 +377,13 @@ Sitemap: ${SITE}/sitemap.xml
 
 // ───────── Clinics & doctors directory (8 languages) ─────────
 const LATEST = CLINICS.map((c) => c.verified).sort().pop() || '2026-12-14'
+// 홈 화면/위젯에 노출하는 클리닉: BEST → 공식 홈페이지 확인 클리닉
+const HOME = [...BEST, ...CHECKED]
 
-const cName = (c: Clinic, lang: Lang) => (lang === 'ko' ? c.nameKo : c.name)
-const cAlt = (c: Clinic, lang: Lang) => (lang === 'ko' ? c.name : c.nameKo)
-const dName = (d: Doctor, lang: Lang) => (lang === 'ko' ? d.nameKo : d.name)
-const dAlt = (d: Doctor, lang: Lang) => (lang === 'ko' ? d.name : d.nameKo)
+const cName = (c: Clinic, lang: Lang) => (lang === 'ko' ? c.nameKo || c.name : c.name)
+const cAlt = (c: Clinic, lang: Lang) => (lang === 'ko' ? (c.nameKo ? c.name : '') : c.nameKo)
+const dName = (d: Doctor, lang: Lang) => (lang === 'ko' ? d.nameKo || d.name : d.name)
+const dAlt = (d: Doctor, lang: Lang) => (lang === 'ko' ? (d.nameKo ? d.name : '') : d.nameKo)
 
 // "Dr." 같은 약어에서 끊기지 않도록 첫 문장을 추출
 const firstSentence = (s: string) => {
@@ -395,7 +407,34 @@ type View = {
   relatedTitle: string
 }
 
+const cyLabel = (lang: Lang, p: string, k: string) => t(lang, p + k)
+function cylView(c: Clinic, lang: Lang): View {
+  const r = c.rk || ''
+  const area = r ? t(lang, 'cy_area', { r: t(lang, 'r_' + r) }) : t(lang, 'r_x')
+  const type = t(lang, 'cy_c_' + (c.cyl?.c || 'plastic'))
+  const main = (c.cyl?.m || []).map((k) => cyLabel(lang, 'cy_t_', k))
+  const vars = { nm: cName(c, lang), type: lang === 'en' ? type.toLowerCase() : type, area, n: c.doctors.length, list: main.join(', ') }
+  return {
+    type,
+    area,
+    hours: '',
+    summary: main.length ? t(lang, 'cy_summary', vars) : t(lang, 'cy_summary2', vars),
+    mainTreatments: main,
+    highlights: [],
+    note: '',
+    doctors: c.doctors.map((d) => ({
+      d,
+      role: t(lang, 'cy_p_' + (d.cy?.pos || 'director')),
+      specialty: d.cy?.spec ? t(lang, 'cy_s_' + d.cy.spec) : '',
+      credentials: (d.cy?.f || []).map((k) => cyLabel(lang, 'cy_t_', k)),
+    })),
+    extraFaq: [],
+    relatedTitle: '',
+  }
+}
+
 function view(c: Clinic, lang: Lang): View {
+  if (!isCurated(c)) return cylView(c, lang)
   const x = clinicTr(lang, c.slug)
   if (!x) {
     return {
@@ -435,14 +474,23 @@ const alts = (path: string) => [...LANGS.map((l) => ({ hl: HL[l], href: langPath
 const bodyCls = (lang: Lang) => (lang === 'en' ? '' : ' class="nl"')
 const aiNote = (lang: Lang) => (lang === 'en' ? '' : `<p class="ainote">${esc(t(lang, 'ai_note'))}</p>`)
 
-const clinicCard = (c: Clinic, lang: Lang) => {
+const bestBadge = (c: Clinic, lang: Lang) => (c.cyl && c.cyl.best >= 0 ? `<span class="badge best">${esc(t(lang, 'cy_best_badge'))}</span>` : '')
+const areaLabel = (c: Clinic, lang: Lang) => t(lang, 'r_' + (c.rk || 'x'))
+const qAttr = (c: Clinic, lang: Lang) =>
+  esc([c.name, c.nameKo, areaLabel(c, 'en'), areaLabel(c, lang), c.rk || '', ...c.doctors.flatMap((d) => [d.name, d.nameKo])].join(' ').toLowerCase())
+const nDocs = (c: Clinic, lang: Lang) => {
+  const n = t(lang, 'l_doctors_n', { n: c.doctors.length })
+  return lang === 'en' && c.doctors.length === 1 ? n.replace('1 doctors', '1 doctor') : n
+}
+
+const clinicCard = (c: Clinic, lang: Lang, withQ = false) => {
   const v = view(c, lang)
   let n = t(lang, 'l_doctors_n', { n: c.doctors.length })
   if (lang === 'en' && c.doctors.length === 1) n = n.replace('1 doctors', '1 doctor')
-  return `<a class="card" href="${langPath(lang, '/clinics/' + c.slug)}">
-<span class="cat">${esc(v.type)}</span>
+  return `<a class="card" href="${langPath(lang, '/clinics/' + c.slug)}"${withQ ? ` data-q="${qAttr(c, lang)}"` : ''}>
+<span class="cat">${esc(v.type)}</span>${bestBadge(c, lang)}
 <h3>${esc(cName(c, lang))}</h3>
-<p class="m">${esc(cAlt(c, lang))} &middot; ${esc(v.area)}</p>
+<p class="m">${[cAlt(c, lang), v.area].filter(Boolean).map(esc).join(' &middot; ')}</p>
 <p>${esc(firstSentence(v.summary))}</p>
 <div class="chips">${c.tags.slice(0, 4).map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
 <span class="m">${esc(n)}</span>
@@ -451,17 +499,38 @@ const clinicCard = (c: Clinic, lang: Lang) => {
 
 const doctorBlock = (dv: DocView, c: Clinic, lang: Lang) => {
   const d = dv.d
+  const alt = dAlt(d, lang)
+  const cyl = d.source === 'cyl'
+  const badge = cyl ? '' : `<span class="badge ${d.source}">${esc(t(lang, d.source === 'official' ? 'd_official' : 'd_public'))}</span>`
+  const body = cyl
+    ? dv.credentials.length
+      ? `<p class="m"><b>${esc(t(lang, 'cy_fields'))}</b> ${esc(dv.credentials.join(' · '))}</p>`
+      : ''
+    : `<ul>${dv.credentials.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
+  const link = cyl
+    ? ''
+    : d.profileUrl
+      ? `<a href="${esc(d.profileUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'd_view'))}</a>`
+      : c.officialUrl
+        ? `<a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'd_check'))}</a>`
+        : ''
   return `<div class="dr">
-<h3>${esc(dName(d, lang))} <span lang="${lang === 'ko' ? 'en' : 'ko'}">(${esc(dAlt(d, lang))})</span><span class="badge ${d.source}">${esc(t(lang, d.source === 'official' ? 'd_official' : 'd_public'))}</span></h3>
+<h3>${esc(dName(d, lang))}${alt ? ` <span lang="${lang === 'ko' ? 'en' : 'ko'}">(${esc(alt)})</span>` : ''}${badge}</h3>
 <p class="role">${esc(dv.role)}${dv.specialty ? ' &middot; ' + esc(dv.specialty) : ''}</p>
-<ul>${dv.credentials.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${d.profileUrl ? `<a href="${esc(d.profileUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'd_view'))}</a>` : `<a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'd_check'))}</a>`}
+${body}
+${link}
 </div>`
 }
 
 const clinicFaq = (c: Clinic, v: View, lang: Lang) => {
   const name = cName(c, lang)
   const address = lang === 'ko' ? c.addressKo : c.address
+  if (!isCurated(c))
+    return [
+      { q: t(lang, 'faq_q2', { name }), a: t(lang, 'faq_a2', { docs: v.doctors.map((x) => `${dName(x.d, lang)} (${x.role})`).join('; ') }) },
+      { q: t(lang, 'faq_q3', { name }), a: t(lang, 'faq_a3', { address, area: v.area }) },
+      { q: t(lang, 'faq_q4'), a: t(lang, 'faq_a4') },
+    ]
   return [
     { q: t(lang, 'faq_q1', { name }), a: v.summary },
     { q: t(lang, 'faq_q2', { name }), a: t(lang, 'faq_a2', { docs: v.doctors.map((x) => `${dName(x.d, lang)} (${x.role})`).join('; ') }) },
@@ -471,9 +540,35 @@ const clinicFaq = (c: Clinic, v: View, lang: Lang) => {
   ]
 }
 
+const SEARCH_JS = `<script>(function(){var i=document.getElementById('cy-q');if(!i)return;var n=document.getElementById('cy-none');i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),c=0;document.querySelectorAll('[data-q]').forEach(function(e){var h=q&&e.getAttribute('data-q').indexOf(q)<0;e.hidden=!!h;if(!h)c++});document.querySelectorAll('.cy-grp').forEach(function(g){g.hidden=!g.querySelector('[data-q]:not([hidden])')});if(n)n.hidden=!q||c>0})})();</script>`
+
+const groupedAll = (lang: Lang) => {
+  const groups = new Map<string, Clinic[]>()
+  for (const c of CLINICS) {
+    if (c.cyl && c.cyl.best >= 0) continue
+    if (isCurated(c)) continue
+    const k = c.rk || ''
+    if (!groups.has(k)) groups.set(k, [])
+    groups.get(k)!.push(c)
+  }
+  const order = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+  return order
+    .map(([k, list]) => {
+      const label = t(lang, 'r_' + (k || 'x'))
+      return `<section class="cy-grp"><h3>${esc(label)} (${list.length})</h3><ul class="cy-list">${list
+        .map(
+          (c) =>
+            `<li data-q="${qAttr(c, lang)}"><a href="${langPath(lang, '/clinics/' + c.slug)}">${esc(cName(c, lang))}</a><span class="m">${[cAlt(c, lang), nDocs(c, lang)].filter(Boolean).map(esc).join(' &middot; ')}</span></li>`,
+        )
+        .join('')}</ul></section>`
+    })
+    .join('\n')
+}
+
 export function clinicsListPage(lang: Lang = 'en'): string {
   const path = langPath(lang, '/clinics')
   const url = SITE + path
+  const featured = [...BEST, ...CHECKED]
   const ld = [
     {
       '@context': 'https://schema.org',
@@ -482,7 +577,7 @@ export function clinicsListPage(lang: Lang = 'en'): string {
       url,
       inLanguage: HL[lang],
       numberOfItems: CLINICS.length,
-      itemListElement: CLINICS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${langPath(lang, '/clinics/' + c.slug)}`, name: cName(c, lang) })),
+      itemListElement: featured.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${langPath(lang, '/clinics/' + c.slug)}`, name: cName(c, lang) })),
     },
     {
       '@context': 'https://schema.org',
@@ -495,9 +590,10 @@ export function clinicsListPage(lang: Lang = 'en'): string {
   ]
   const cats = Object.keys(TREATMENT_LABELS).filter((k) => CLINICS.some((c) => (c.tags as string[]).includes(k)))
   const date = fmtDateL(LATEST, lang)
+  const rest = CLINICS.length - featured.length
   return `${head({
     title: `${t(lang, 'l_title')} | ${SITE_NAME}`,
-    desc: t(lang, 'l_desc', { n: CLINICS.length }),
+    desc: t(lang, 'cy_l_desc', { n: CLINICS.length }),
     path,
     lang,
     alts: alts('/clinics'),
@@ -508,20 +604,31 @@ ${headerL(lang, '/clinics')}
 <main><div class="wrap wide">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(t(lang, 'crumb_home'))}</a> / ${esc(t(lang, 'nav_clinics'))}</nav>
 <h1>${esc(t(lang, 'l_title'))}</h1>
-<p class="meta">${esc(t(lang, 'l_meta', { n: CLINICS.length, date }))}</p>
+<p class="meta">${esc(t(lang, 'cy_l_meta', { n: CLINICS.length, date }))}</p>
 ${aiNote(lang)}
 <section class="takeaways" aria-label="${esc(t(lang, 'key_takeaways'))}"><h2>${esc(t(lang, 'key_takeaways'))}</h2><ul>
-<li>${esc(t(lang, 'l_k1'))}</li>
-<li>${esc(t(lang, 'l_k2'))}</li>
-<li>${esc(t(lang, 'l_k3'))}</li>
+<li>${esc(t(lang, 'cy_l_k1'))}</li>
+<li>${esc(t(lang, 'cy_l_k2'))}</li>
+<li>${esc(t(lang, 'cy_l_k3'))}</li>
 </ul></section>
+<div class="srch"><input id="cy-q" type="search" placeholder="${esc(t(lang, 'cy_search_ph'))}" aria-label="${esc(t(lang, 'cy_search_ph'))}"></div>
+<p id="cy-none" hidden>${esc(t(lang, 'cy_no_result'))}</p>
+<section id="best-clinics" aria-label="${esc(t(lang, 'cy_best_title'))}"><h2>${esc(t(lang, 'cy_best_title'))}</h2>
+<p class="meta">${esc(t(lang, 'cy_best_sub'))}</p>
+<div class="grid">${BEST.map((c) => clinicCard(c, lang, true)).join('')}</div></section>
+<section id="checked-clinics" aria-label="${esc(t(lang, 'cy_ver_title'))}"><h2>${esc(t(lang, 'cy_ver_title'))}</h2>
+<p class="meta">${esc(t(lang, 'cy_ver_sub'))}</p>
 <div class="chips">${cats.map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
-<section class="grid">${CLINICS.map((c) => clinicCard(c, lang)).join('')}</section>
+<div class="grid">${CHECKED.map((c) => clinicCard(c, lang, true)).join('')}</div></section>
+<section id="all-clinics" aria-label="${esc(t(lang, 'cy_all_title', { n: rest }))}"><h2>${esc(t(lang, 'cy_all_title', { n: rest }))}</h2>
+<p class="meta">${esc(t(lang, 'cy_all_sub'))}</p>
+${groupedAll(lang)}</section>
 <div class="cta-box"><p>${esc(t(lang, 'l_cta'))}</p><a href="/#consult">${esc(t(lang, 'btn_consult'))}</a></div>
 <section class="klw-quick" data-quick></section>
-<p class="disclaimer">${esc(t(lang, 'l_disc', { date }))}</p>
+<p class="disclaimer">${esc(t(lang, 'cy_l_disc', { date }))}</p>
 </div></main>
 ${footerL(lang, 'K-LONGEVITY clinics directory')}
+${SEARCH_JS}
 </body></html>`
 }
 
@@ -539,19 +646,18 @@ export function clinicPage(c: Clinic, lang: Lang = 'en'): string {
       '@type': ['MedicalClinic', 'LocalBusiness'],
       '@id': url + '#clinic',
       name: c.name,
-      alternateName: c.nameKo,
+      ...(c.nameKo ? { alternateName: c.nameKo } : {}),
       description: firstSentence(v.summary),
       inLanguage: HL[lang],
-      url: c.officialUrl,
-      sameAs: [c.officialUrl],
+      ...(c.officialUrl ? { url: c.officialUrl, sameAs: [c.officialUrl] } : { url }),
       medicalSpecialty: c.schemaSpecialty,
       ...(c.phoneIntl ? { telephone: c.phoneIntl } : {}),
       address: { '@type': 'PostalAddress', streetAddress: c.address, addressLocality: 'Seoul', addressCountry: 'KR' },
-      availableService: v.mainTreatments.map((x) => ({ '@type': 'MedicalProcedure', name: x })),
+      ...(v.mainTreatments.length ? { availableService: v.mainTreatments.map((x) => ({ '@type': 'MedicalProcedure', name: x })) } : {}),
       employee: v.doctors.map((x) => ({
         '@type': 'Physician',
         name: x.d.name,
-        alternateName: x.d.nameKo,
+        ...(x.d.nameKo ? { alternateName: x.d.nameKo } : {}),
         jobTitle: x.role,
         worksFor: { '@id': url + '#clinic' },
       })),
@@ -572,12 +678,13 @@ export function clinicPage(c: Clinic, lang: Lang = 'en'): string {
       ],
     },
   ]
-  const others = CLINICS.filter((x) => x.slug !== c.slug).slice(0, 3)
+const sameArea = CLINICS.filter((x) => x.slug !== c.slug && (x.rk || '') === (c.rk || '') && !(x.cyl && x.cyl.best >= 0) === !(c.cyl && c.cyl.best >= 0))
+  const others = [...sameArea, ...CLINICS.filter((x) => x.slug !== c.slug && !sameArea.includes(x))].slice(0, 3)
   const phone = c.phoneIntl ? `<a href="tel:${esc(c.phoneIntl)}">${esc(c.phone)}</a>` : esc(t(lang, 'see_official'))
   const addr = lang === 'ko' ? esc(c.addressKo) : `${esc(c.address)}<br><span lang="ko">${esc(c.addressKo)}</span>`
   return `${head({
-    title: `${t(lang, 'c_title', { name: c.name, nameKo: c.nameKo })} | ${SITE_NAME}`,
-    desc: t(lang, 'c_desc', { name, area: v.area, docs: docNames }).slice(0, 300),
+    title: `${c.nameKo ? t(lang, 'c_title', { name: c.name, nameKo: c.nameKo }) : t(lang, 'cy_title', { nm: c.name })} | ${SITE_NAME}`,
+    desc: (isCurated(c) ? t(lang, 'c_desc', { name, area: v.area, docs: docNames }) : t(lang, 'cy_desc', { name, area: v.area, n: c.doctors.length })).slice(0, 300),
     path,
     lang,
     alts: alts('/clinics/' + c.slug),
@@ -589,13 +696,13 @@ ${headerL(lang, '/clinics/' + c.slug)}
 <main><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(t(lang, 'crumb_home'))}</a> / <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a> / ${esc(name)}</nav>
 <article>
-<span class="cat">${esc(v.type)}</span>
-<h1>${esc(name)} <span lang="${lang === 'ko' ? 'en' : 'ko'}" class="alt">${esc(cAlt(c, lang))}</span></h1>
-<p class="meta">${esc(v.area)} &middot; ${esc(t(lang, 'c_checked'))} <time datetime="${c.verified}">${esc(date)}</time></p>
+<span class="cat">${esc(v.type)}</span>${bestBadge(c, lang)}
+<h1>${esc(name)}${cAlt(c, lang) ? ` <span lang="${lang === 'ko' ? 'en' : 'ko'}" class="alt">${esc(cAlt(c, lang))}</span>` : ''}</h1>
+<p class="meta">${esc(v.area)} &middot; ${esc(t(lang, isCurated(c) ? 'c_checked' : 'cy_checked'))} <time datetime="${c.verified}">${esc(date)}</time></p>
 ${aiNote(lang)}
 <section class="takeaways" aria-label="${esc(t(lang, 'key_takeaways'))}"><h2>${esc(t(lang, 'key_takeaways'))}</h2><ul>
 <li>${esc(firstSentence(v.summary))}</li>
-<li>${esc(t(lang, 'c_k2', { list: v.mainTreatments.slice(0, 3).join('; ') }))}</li>
+${v.mainTreatments.length ? `<li>${esc(t(lang, 'c_k2', { list: v.mainTreatments.slice(0, 3).join('; ') }))}</li>` : ''}
 <li>${esc(t(lang, 'c_k3', { n: c.doctors.length, docs: docNames }))}</li>
 </ul></section>
 <h2>${esc(t(lang, 'c_about'))}</h2>
@@ -603,15 +710,15 @@ ${aiNote(lang)}
 <dl class="facts">
 <dt>${esc(t(lang, 'f_location'))}</dt><dd>${addr}</dd>
 <dt>${esc(t(lang, 'f_area'))}</dt><dd>${esc(v.area)}</dd>
-<dt>${esc(t(lang, 'f_phone'))}</dt><dd>${phone}</dd>
+${c.phoneIntl || isCurated(c) ? `<dt>${esc(t(lang, 'f_phone'))}</dt><dd>${phone}</dd>` : ''}
 ${v.hours ? `<dt>${esc(t(lang, 'f_hours'))}</dt><dd>${esc(v.hours)}</dd>` : ''}
-<dt>${esc(t(lang, 'f_official'))}</dt><dd><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(c.officialUrl)}</a></dd>
+${c.officialUrl ? `<dt>${esc(t(lang, 'f_official'))}</dt><dd><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(c.officialUrl)}</a></dd>` : ''}
 </dl>
 ${v.note ? `<p class="notice">${esc(v.note)}</p>` : ''}
-<h2>${esc(t(lang, 'c_main'))}</h2>
-<ul>${v.mainTreatments.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-<div class="chips">${c.tags.map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
-<h2>${esc(t(lang, 'c_doctors'))}</h2>
+${v.mainTreatments.length ? `<h2>${esc(t(lang, 'c_main'))}</h2>
+<ul>${v.mainTreatments.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+${isCurated(c) ? `<div class="chips">${c.tags.map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>` : ''}
+<h2>${esc(isCurated(c) ? t(lang, 'c_doctors') : t(lang, 'cy_doctors_h', { n: c.doctors.length }))}</h2>
 ${v.doctors.map((x) => doctorBlock(x, c, lang)).join('')}
 ${c.doctorsUrl ? `<p><a href="${esc(c.doctorsUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'c_fullteam'))}</a></p>` : ''}
 ${c.relatedArticle ? `<p>${esc(t(lang, 'c_related'))}: <a href="${esc(c.relatedArticle.url)}">${esc(v.relatedTitle)}</a></p>` : ''}
@@ -619,11 +726,11 @@ ${c.relatedArticle ? `<p>${esc(t(lang, 'c_related'))}: <a href="${esc(c.relatedA
 ${faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
 </section>
 <section class="sources" aria-label="${esc(t(lang, 'c_sources'))}"><h2>${esc(t(lang, 'c_sources'))}</h2><ul>
-<li><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'c_official_src', { nameKo: c.nameKo }))}</a></li>
+${c.officialUrl ? `<li><a href="${esc(c.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'c_official_src', { nameKo: c.nameKo }))}</a></li>` : `<li>${esc(t(lang, 'cy_src'))}</li>`}
 ${c.doctorsUrl ? `<li><a href="${esc(c.doctorsUrl)}" rel="noopener nofollow" target="_blank">${esc(t(lang, 'c_team_src'))}</a></li>` : ''}
 ${(c.extraSources || []).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.name)}</a></li>`).join('')}
 </ul></section>
-<p class="disclaimer">${esc(t(lang, 'c_disc', { date }))}</p>
+<p class="disclaimer">${esc(t(lang, isCurated(c) ? 'c_disc' : 'cy_disc', { date }))}</p>
 </article>
 <div class="cta-box"><p>${esc(t(lang, 'c_cta', { name }))}</p><a href="/#consult">${esc(t(lang, 'btn_consult'))}</a></div>
 <section class="klw-quick" data-quick></section>
@@ -641,11 +748,11 @@ export function clinicsHomeBlock(): string {
 <h2 data-wi18n="h_h2" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,42px);margin:8px 0 8px;font-weight:600">Meet the doctors behind the clinics</h2>
 <p data-wi18n="h_p" style="margin:0 0 24px;color:#4a443a;font-size:15px">Doctor introductions and main treatments, summarised from each clinic's official website.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
-${CLINICS.map(
+${HOME.map(
   (c) => `<a href="/clinics/${c.slug}" data-lp="/clinics/${c.slug}" style="display:block;background:#fff;border:1px solid #E2DACC;border-radius:12px;padding:18px;text-decoration:none;color:#16130E">
 <span data-ct="${c.slug}" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#C25A2B;font-weight:600">${esc(c.type)}</span>
 <h3 data-cn="${c.slug}" style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.25;margin:5px 0 4px;font-weight:600">${esc(c.name)}</h3>
-<span data-ca="${c.slug}" style="font-size:13px;color:#8B8272">${esc(c.nameKo)} &middot; ${esc(c.area)}</span></a>`,
+<span data-ca="${c.slug}" style="font-size:13px;color:#8B8272">${[c.nameKo, c.area].filter(Boolean).map(esc).join(' &middot; ')}</span></a>`,
 ).join('')}
 </div>
 <p style="margin-top:22px"><a href="/clinics" data-lp="/clinics" data-wi18n="h_all" style="color:#9E4318;font-weight:600">View all clinics and doctors &rarr;</a></p>
@@ -658,9 +765,9 @@ export function klBootstrap(): string {
     LANGS.map((l) => [
       l,
       Object.fromEntries(
-        CLINICS.map((c) => {
+        HOME.map((c) => {
           const v = view(c, l)
-          return [c.slug, { n: cName(c, l), t: v.type, a: `${cAlt(c, l)} · ${v.area}` }]
+          return [c.slug, { n: cName(c, l), t: v.type, a: [cAlt(c, l), v.area].filter(Boolean).join(' · ') }]
         }),
       ),
     ]),

@@ -92,3 +92,12 @@ npm run deploy     # Cloudflare Pages 배포
   - `wechatId` -> copy-ID button (WeChat has no URL scheme); `lineId` -> LINE link
   - `kakaoUrl` (KakaoTalk open chat), `phone`, `email`, plus the `/#consult` form
 - **TODO**: fill `whatsapp`, `wechatId` (and `lineId`) in `src/contact.ts`, then redeploy.
+
+## CYL directory merge (added 2026-12-15)
+- **Source**: `https://cyl.co.kr/static/data/clinics.json` (522 clinics, 1,315 doctors), snapshot kept in `scripts/cyl_raw.json`; normalised to `src/data/cyl.json` (compact records; Korean names romanised via `scripts/names_cyl.py`, addresses via `scripts/addr_cyl.py`). Build chain: `scripts/build_cyl.py` -> `names_cyl.py` -> `addr_cyl.py` -> `translate_cyl.py` (labels in 8 languages).
+- **Merge** (`src/clinics.ts`): hand-checked clinics (10, official-site data) + 512 CYL-only clinics. Sinsang, Nana and Easy Dongan exist in both; the hand-checked data wins and only the CYL metadata (BEST order) is attached. `CLINICS` order = BEST (CYL order) -> official-checked -> rest.
+- **BEST**: the 11 clinics CYL pins on top (Sinsang, WOOA, UVOM, WANNA, THE PRIDE, IRUMI, NOTE, MOOD ON, Restory, DOY JUN, LOG), shown first on `/clinics`, home and the widget. It is described as an editorial selection, not a quality ranking.
+- **Compliance**: CYL star ratings are NOT copied (medical-ad rules). CYL clinic pages carry only name, area, address, doctors, position/specialty and treatment fields, plus a "compiled from CYL, please confirm with the clinic" disclaimer.
+- **Pages**: `/clinics` (search box, BEST, official-checked, then 500+ clinics grouped by neighbourhood), `/clinics/<slug>` for all 522 in 8 languages; sitemap now ~4,200 URLs.
+- **Refresh**: re-download the JSON, then re-run the scripts above.
+- **Contact channels** (`src/contact.ts`): WhatsApp +82 10-6735-5659, WeChat `wxid_vcqg4nhcdrjk12`, KakaoTalk open chat, phone, email. LINE ID still empty (hidden).

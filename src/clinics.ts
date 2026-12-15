@@ -1,4 +1,6 @@
-import type { Clinic, TreatmentKey } from './types'
+import type { Clinic, Doctor, TreatmentKey } from './types'
+import { t } from './i18n'
+import cylData from './data/cyl.json'
 
 // 데이터 기준일: 각 클리닉 공식 홈페이지에서 직접 확인한 날짜
 const V = '2026-12-14'
@@ -15,7 +17,7 @@ export const TREATMENT_LABELS: Record<TreatmentKey, string> = {
   'eye-care': 'Vision correction',
 }
 
-export const CLINICS: Clinic[] = [
+const CURATED: Clinic[] = [
   {
     slug: 'sinsang-plastic-surgery',
     name: 'Sinsang Plastic Surgery',
@@ -560,4 +562,58 @@ export const CLINICS: Clinic[] = [
   },
 ]
 
-export const getClinic = (slug: string) => CLINICS.find((c) => c.slug === slug)
+// ───────── CYL directory (cyl.co.kr) 522 clinics, merged with the hand-checked clinics above ─────────
+// 큐레이션(공식 홈페이지 확인) 클리닉과 겹치는 3곳(신상/나나/이지동안)은 큐레이션 데이터를 우선 사용
+const CY_TAG: Record<string, TreatmentKey> = { eyes: 'eyes', nose: 'nose', contour: 'contouring', lifting: 'lifting', skin: 'skin', injectables: 'injectables', lipo: 'body', breast: 'body', stemcell: 'regen' }
+type CyRec = { s: string; u: string; cur: boolean; n: string; k: string; r: string; a: string; ae: string; c: 'plastic' | 'derm'; m: string[]; d: [string, string, string, string, string[]][]; b: number }
+const CY_DATE = '2026-12-15'
+
+const fromCyl = (x: CyRec): Clinic => ({
+  slug: x.s,
+  name: x.n,
+  nameKo: x.k,
+  type: t('en', 'cy_c_' + x.c),
+  schemaSpecialty: x.c === 'derm' ? 'Dermatology' : 'PlasticSurgery',
+  area: x.r ? t('en', 'cy_area', { r: t('en', 'r_' + x.r) }) : 'Seoul',
+  address: x.ae || x.a,
+  addressKo: x.a,
+  phone: '',
+  phoneIntl: '',
+  officialUrl: '',
+  summary: '',
+  mainTreatments: [],
+  tags: [...new Set(x.m.map((k) => CY_TAG[k]).filter(Boolean))] as TreatmentKey[],
+  doctors: x.d.map(([name, nameKo, pos, spec, f]): Doctor => ({ name, nameKo, role: t('en', 'cy_p_' + pos), credentials: [], source: 'cyl', cy: { pos, spec, f } })),
+  highlights: [],
+  verified: CY_DATE,
+  rk: x.r,
+  cyl: { u: x.u, r: x.r, c: x.c, m: x.m, best: x.b },
+})
+
+const REC = cylData as unknown as CyRec[]
+const curBySlug = new Map(CURATED.map((c) => [c.slug, c]))
+// 큐레이션 클리닉에 CYL 메타(BEST 순서 등)를 연결
+for (const x of REC) {
+  if (x.cur) {
+    const c = curBySlug.get(x.s)
+    if (c) c.cyl = { u: x.u, r: x.r, c: x.c, m: x.m, best: x.b }
+  }
+}
+const CUR_RK: Record<string, string> = { 'onlymi-clinic': '압구정', 'goodline-plastic-surgery': '압구정', 'delight-dermatology': '논현', 'dr-petit-hongdae': '홍대', 'renewme-dermatology-hongje': '', 'cheongdam-cell-clinic': '청담', 'seoul-bright-world-eye-clinic': '삼성' }
+for (const c of CURATED) c.rk = c.cyl ? c.cyl.r : CUR_RK[c.slug] ?? ''
+const cylOnly = REC.filter((x) => !x.cur).map(fromCyl)
+
+const bestKey = (c: Clinic) => (c.cyl && c.cyl.best >= 0 ? c.cyl.best : -1)
+const everyone = [...CURATED, ...cylOnly]
+
+/** CYL 상단 BEST 클리닉 (CYL 지정 순서) */
+export const BEST: Clinic[] = everyone.filter((c) => bestKey(c) >= 0).sort((a, b) => bestKey(a) - bestKey(b))
+/** 공식 홈페이지에서 직접 확인한 클리닉 중 BEST 가 아닌 곳 */
+export const CHECKED: Clinic[] = CURATED.filter((c) => bestKey(c) < 0)
+const rest = cylOnly.filter((c) => bestKey(c) < 0)
+/** 전체 클리닉: BEST → 공식 확인 → 나머지(CYL 순서) */
+export const CLINICS: Clinic[] = [...BEST, ...CHECKED, ...rest]
+export const isCurated = (c: Clinic) => curBySlug.has(c.slug)
+
+const BY_SLUG = new Map(CLINICS.map((c) => [c.slug, c]))
+export const getClinic = (slug: string) => BY_SLUG.get(slug)
