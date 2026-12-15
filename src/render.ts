@@ -72,6 +72,8 @@ th{background:var(--paper)}
 a.chip:hover{border-color:var(--clay)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .grid .card{margin:0}
+.cimg{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:0 0 14px}
+.cimg.hero{max-width:420px;margin:6px 0 18px}
 .dr{border:1px solid var(--line);background:#fff;border-radius:10px;padding:16px 18px;margin:0 0 14px}
 .dr h3{margin:0 0 2px!important;font-size:19px!important}
 .dr .role{font-size:13.5px;color:var(--stone);margin:0 0 8px!important}
@@ -129,6 +131,7 @@ const head = (o: {
   modified?: string
   lang?: Lang
   alts?: { hl: string; href: string }[]
+  image?: string
 }) => {
   const lang = o.lang || 'en'
   const font = FONT_FAM[lang]
@@ -147,9 +150,10 @@ ${(o.alts || []).map((a) => `<link rel="alternate" hreflang="${a.hl}" href="${SI
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${SITE}${o.path}">
+${o.image ? `<meta property="og:image" content="${SITE}${o.image}">` : ''}
 ${o.published ? `<meta property="article:published_time" content="${o.published}T00:00:00+09:00">` : ''}
 ${o.modified ? `<meta property="article:modified_time" content="${o.modified}T00:00:00+09:00">` : ''}
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="${o.image ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(o.title)}">
 <meta name="twitter:description" content="${esc(o.desc)}">
 <link rel="alternate" type="application/rss+xml" title="${SITE_NAME} Articles" href="${SITE}/feed.xml">
@@ -379,6 +383,13 @@ Sitemap: ${SITE}/sitemap.xml
 const LATEST = CLINICS.map((c) => c.verified).sort().pop() || '2026-12-14'
 // 홈 화면/위젯에 노출하는 클리닉: BEST → 공식 홈페이지 확인 클리닉
 const HOME = [...BEST, ...CHECKED]
+// 대표 병원(HOME)만 카드 이미지 보유: /static/clinics/<slug>.webp (800x600, 사이트 톤 통일 타일)
+const IMG_SET = new Set(HOME.map((c) => c.slug))
+const imgUrl = (c: Clinic) => (IMG_SET.has(c.slug) ? `/static/clinics/${c.slug}.webp` : '')
+const imgTag = (c: Clinic, lang: Lang, cls = 'cimg') => {
+  const u = imgUrl(c)
+  return u ? `<img class="${cls}" src="${u}" width="800" height="600" loading="lazy" decoding="async" alt="${esc(cName(c, lang))}">` : ''
+}
 
 const cName = (c: Clinic, lang: Lang) => (lang === 'ko' ? c.nameKo || c.name : c.name)
 const cAlt = (c: Clinic, lang: Lang) => (lang === 'ko' ? (c.nameKo ? c.name : '') : c.nameKo)
@@ -488,7 +499,7 @@ const clinicCard = (c: Clinic, lang: Lang, withQ = false) => {
   let n = t(lang, 'l_doctors_n', { n: c.doctors.length })
   if (lang === 'en' && c.doctors.length === 1) n = n.replace('1 doctors', '1 doctor')
   return `<a class="card" href="${langPath(lang, '/clinics/' + c.slug)}"${withQ ? ` data-q="${qAttr(c, lang)}"` : ''}>
-<span class="cat">${esc(v.type)}</span>${bestBadge(c, lang)}
+${imgTag(c, lang)}<span class="cat">${esc(v.type)}</span>${bestBadge(c, lang)}
 <h3>${esc(cName(c, lang))}</h3>
 <p class="m">${[cAlt(c, lang), v.area].filter(Boolean).map(esc).join(' &middot; ')}</p>
 <p>${esc(firstSentence(v.summary))}</p>
@@ -649,6 +660,7 @@ export function clinicPage(c: Clinic, lang: Lang = 'en'): string {
       ...(c.nameKo ? { alternateName: c.nameKo } : {}),
       description: firstSentence(v.summary),
       inLanguage: HL[lang],
+      ...(imgUrl(c) ? { image: SITE + imgUrl(c) } : {}),
       ...(c.officialUrl ? { url: c.officialUrl, sameAs: [c.officialUrl] } : { url }),
       medicalSpecialty: c.schemaSpecialty,
       ...(c.phoneIntl ? { telephone: c.phoneIntl } : {}),
@@ -689,6 +701,7 @@ const sameArea = CLINICS.filter((x) => x.slug !== c.slug && (x.rk || '') === (c.
     lang,
     alts: alts('/clinics/' + c.slug),
     modified: c.verified,
+    image: imgUrl(c),
     extra: ld.map(jsonld).join('\n'),
   })}
 <body${bodyCls(lang)}>
@@ -699,6 +712,7 @@ ${headerL(lang, '/clinics/' + c.slug)}
 <span class="cat">${esc(v.type)}</span>${bestBadge(c, lang)}
 <h1>${esc(name)}${cAlt(c, lang) ? ` <span lang="${lang === 'ko' ? 'en' : 'ko'}" class="alt">${esc(cAlt(c, lang))}</span>` : ''}</h1>
 <p class="meta">${esc(v.area)} &middot; ${esc(t(lang, isCurated(c) ? 'c_checked' : 'cy_checked'))} <time datetime="${c.verified}">${esc(date)}</time></p>
+${imgTag(c, lang, 'cimg hero')}
 ${aiNote(lang)}
 <section class="takeaways" aria-label="${esc(t(lang, 'key_takeaways'))}"><h2>${esc(t(lang, 'key_takeaways'))}</h2><ul>
 <li>${esc(firstSentence(v.summary))}</li>
@@ -750,6 +764,7 @@ export function clinicsHomeBlock(): string {
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
 ${HOME.map(
   (c) => `<a href="/clinics/${c.slug}" data-lp="/clinics/${c.slug}" style="display:block;background:#fff;border:1px solid #E2DACC;border-radius:12px;padding:18px;text-decoration:none;color:#16130E">
+<img src="${imgUrl(c)}" width="800" height="600" loading="lazy" decoding="async" alt="${esc(c.name)}" style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid #E2DACC;border-radius:8px;background:#F3EEE5;margin:0 0 12px">
 <span data-ct="${c.slug}" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#C25A2B;font-weight:600">${esc(c.type)}</span>
 <h3 data-cn="${c.slug}" style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.25;margin:5px 0 4px;font-weight:600">${esc(c.name)}</h3>
 <span data-ca="${c.slug}" style="font-size:13px;color:#8B8272">${[c.nameKo, c.area].filter(Boolean).map(esc).join(' &middot; ')}</span></a>`,

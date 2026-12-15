@@ -101,3 +101,10 @@ npm run deploy     # Cloudflare Pages 배포
 - **Pages**: `/clinics` (search box, BEST, official-checked, then 500+ clinics grouped by neighbourhood), `/clinics/<slug>` for all 522 in 8 languages; sitemap now ~4,200 URLs.
 - **Refresh**: re-download the JSON, then re-run the scripts above.
 - **Contact channels** (`src/contact.ts`): WhatsApp +82 10-6735-5659, WeChat `wxid_vcqg4nhcdrjk12`, KakaoTalk open chat, phone, email. LINE ID still empty (hidden).
+
+## 대표 병원 이미지 (카드/상세/홈)
+- 대상: 대표 병원 20곳 (BEST 11 + 공식 홈페이지 확인 9) — `HOME` 목록과 동일. 나머지 병원은 이미지 없음(목록이 가볍게 유지됨).
+- 파일: `public/static/clinics/<slug>.webp` (800x600, 약 8~11KB). 사이트 톤(ivory/paper/clay/pine, Cormorant Garamond)으로 통일한 자체 제작 워드마크 타일.
+- 생성: `python3 scripts/make_tiles.py` (병원 실제 사진/로고를 받으면 같은 파일명으로 교체하면 자동 반영).
+- 적용: `/clinics` 카드, 병원 상세 상단, 홈 "Partner clinics" 블록, og:image / JSON-LD image.
+- 주의: CYL 사이트의 배너/로고는 모델 인물 광고 배너, 타 병원 로고 혼입 등 문제가 있어 사용하지 않음. 실제 병원 사진·로고는 병원(또는 CYL) 사용 허락 후 교체 권장.
