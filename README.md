@@ -127,3 +127,7 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - Cloudflare → Worker `k-longevity` → Settings → Runtime variables and secrets 에 Secret `NOTIFY_NTFY_TOPIC` (남이 추측하기 어려운 긴 영문·숫자) 를 넣고, 휴대폰 ntfy 앱에서 같은 이름의 주제를 구독하면 새 문의마다 푸시가 옵니다.
 - 푸시에는 이름·이메일·상담 내용이 들어가지 않습니다(국가·관심 분야·언어만). 내용은 관리자 화면에서 확인합니다.
 - Slack 을 쓰려면 기존 `NOTIFY_WEBHOOK_URL` 을 그대로 쓰면 됩니다.
+
+## 이달의 추천 병원 · 병원 찾기 (2026-12-15)
+- **이달의 추천 병원** (`featuredBlock`, `src/render.ts`): 제휴 병원을 매월 진료 분야 주제별로 최대 4곳 자동 소개(홈·`/clinics`). 월이 바뀌면 주제와 병원이 자동으로 바뀝니다. 특정 달을 직접 정하려면 `FEATURED_OVERRIDE` 에 `'YYYY-MM': { theme, slugs }` 를 추가. 순위가 아니라는 문구를 함께 표시합니다.
+- **병원 찾기** (`finderBlock`): 질문 3개(고민 분야·체류 기간·수술 여부) → 맞는 제휴 병원 최대 4곳. 답변은 상담 폼 메시지에 자동 입력됩니다. 진단·가격 안내는 하지 않습니다.

@@ -212,6 +212,27 @@
 "a_en_only": "English",
 "h_g_eyebrow": "Guides for international patients",
 "h_g_h2": "Latest from our knowledge hub",
-"h_g_all": "View all articles →"
+"h_g_all": "View all articles →",
+"h_q_eyebrow": "Clinic finder",
+"h_q_title": "Find your clinic in 30 seconds",
+"h_q_sub": "Answer three quick questions and see which partner clinics fit. It is a starting point, not medical advice.",
+"h_q1": "What would you like to focus on?",
+"h_q2": "How long can you stay in Korea?",
+"h_q3": "What kind of treatment are you open to?",
+"h_q2a": "1–3 days",
+"h_q2b": "4–7 days",
+"h_q2c": "8–14 days",
+"h_q2d": "15 days or more",
+"h_q3a": "Non-surgical only",
+"h_q3b": "Open to surgery",
+"h_q3c": "Not sure yet",
+"h_q_res": "Partner clinics that match your answers",
+"h_q_none": "No exact match among our partner clinics yet. Send us your answers and a coordinator will suggest options.",
+"h_q_short": "With a short stay, ask the clinic how many follow-up days your treatment needs before you book flights.",
+"h_q_send": "Send my answers to a coordinator",
+"h_q_again": "Start over",
+"h_q_msg": "Clinic finder answers",
+"h_feat_eyebrow": "Featured this month",
+"h_feat_note": "A monthly feature of our partner clinics by theme. It is not a ranking of medical quality."
 }
 }
