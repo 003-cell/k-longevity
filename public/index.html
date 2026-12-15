@@ -282,7 +282,17 @@ html[dir="rtl"] .hero::before{transform:scaleX(-1)}
 @media(min-width:1181px){.brand{flex-shrink:0}}.nav-links{gap:20px;font-size:13px}
 html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
 .hero h1{max-width:18ch}
-@media(max-width:1180px){.nav-links{display:none}}
+@media(max-width:1180px){
+  .nav{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:0}
+  .nav-links{display:flex;order:3;flex:0 0 100%;gap:24px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:10px;padding:11px 0 12px;border-top:1px solid var(--line);font-size:13.5px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{opacity:.9;flex:0 0 auto}
+  .nav-links a[data-lp="/clinics"]{order:-1;font-weight:600}
+  .nav-links{gap:20px;font-size:13px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);padding-inline-end:28px}
+  html[dir="rtl"] .nav-links{-webkit-mask-image:linear-gradient(270deg,#000 86%,transparent);mask-image:linear-gradient(270deg,#000 86%,transparent)}
+  section,.hero{scroll-margin-top:118px}
+}
+@media(max-width:1180px) and (min-width:761px){.cta-s{display:inline-block}}
 .pillar,.prog{border-radius:12px}
 .pillar{box-shadow:0 1px 2px rgba(42,36,32,.04)}
 .pillar:hover{box-shadow:0 14px 34px rgba(42,36,32,.10)}
