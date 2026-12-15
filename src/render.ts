@@ -1,4 +1,4 @@
-import type { Article, ArticleTr, Clinic, Doctor } from './types'
+import type { Article, ArticleTr, Clinic, Doctor, TreatmentKey } from './types'
 import { CLINICS, BEST, CHECKED, TREATMENT_LABELS, isCurated } from './clinics'
 import { REG } from './contact'
 import { HL, LANGS, LANG_NAMES, clinicTr, fmtDateL, isLang, langPath, t, widgetDict } from './i18n'
@@ -85,6 +85,16 @@ a.chip:hover{border-color:var(--clay)}
 .dr ul{margin:0 0 6px 20px!important;font-size:15px!important}
 .badge{font-size:11.5px;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle;font-weight:600}
 .badge.official{background:#EFE9E4;color:var(--pine)}
+.feat{border:1px solid var(--line);border-radius:14px;background:#fff;padding:22px 22px 16px;margin:34px 0 26px}
+.feat-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px;font-size:16px;color:var(--ink)}
+.feat-tag{background:var(--clay);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;padding:5px 10px}
+.feat-grid,.fq-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.feat-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);text-decoration:none;color:var(--ink);transition:.2s}
+.feat-card:hover{border-color:var(--clay)}
+.feat-card img{width:84px;height:63px;object-fit:cover;border-radius:6px;flex:0 0 auto;border:1px solid var(--line)}
+.feat-card span{display:block;min-width:0}.feat-card i{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clay)}
+.feat-card b{display:block;font-weight:600;font-size:15px;line-height:1.3;margin:2px 0}.feat-card small{display:block;font-size:12.5px;color:var(--stone);line-height:1.4}
+.feat-note{font-size:12px;color:var(--stone);margin:12px 0 0}
 .alangs{font-size:13px;color:var(--stone);margin:-14px 0 18px}.alangs a{color:var(--clay-deep)}
 .badge.public{background:#F2EDE9;color:var(--clay-deep)}
 .badge.best{background:var(--clay);color:#fff;margin-left:8px}
@@ -719,6 +729,7 @@ ${aiNote(lang)}
 </ul></section>
 <div class="srch"><input id="cy-q" type="search" placeholder="${esc(t(lang, 'cy_search_ph'))}" aria-label="${esc(t(lang, 'cy_search_ph'))}"></div>
 <p id="cy-none" hidden>${esc(t(lang, 'cy_no_result'))}</p>
+${featuredBlock(lang)}
 <section id="best-clinics" class="best-sec" aria-label="${esc(t(lang, 'cy_best_title'))}"><h2>${esc(t(lang, 'cy_best_title'))}</h2>
 <p class="meta">${esc(t(lang, 'cy_best_sub'))}</p>
 <div class="chips">${cats.map((k) => `<span class="chip">${esc(tLabel(lang, k))}</span>`).join('')}</div>
@@ -857,6 +868,7 @@ export function clinicsHomeBlock(lang: Lang = 'en'): string {
 <div class="sec-eyebrow" data-wi18n="h_eyebrow">${esc(t(lang, 'h_eyebrow'))}</div>
 <h2 data-wi18n="h_h2">${esc(t(lang, 'h_h2'))}</h2>
 <p class="sec-sub" data-wi18n="h_p">${esc(t(lang, 'h_p'))}</p>
+${featuredBlock(lang)}
 <div class="best-grid">
 ${HOME.map((c) => {
   const v = view(c, lang)
@@ -870,7 +882,95 @@ ${HOME.map((c) => {
 </div>
 <p class="best-all"><a href="${langPath(lang, '/clinics')}" data-lp="/clinics" data-wi18n="h_all">${esc(t(lang, 'h_all'))}</a></p>
 </div></section>
+${finderBlock(lang)}
 ${trustHomeBlock()}`
+}
+
+// ── 이달의 추천 병원: 제휴 병원을 매월 주제(진료 분야)별로 돌아가며 소개. 순위가 아님. 수동 지정은 FEATURED_OVERRIDE 에 'YYYY-MM' 로 추가 ──
+const FEATURE_THEMES: TreatmentKey[] = ['skin', 'lifting', 'eyes', 'injectables', 'contouring', 'regen', 'nose', 'body', 'eye-care']
+const FEATURED_OVERRIDE: Record<string, { theme: TreatmentKey; slugs: string[] }> = {}
+export function featuredNow(now = new Date()): { ym: string; theme: TreatmentKey; clinics: Clinic[] } {
+  const k = new Date(now.getTime() + 9 * 3600 * 1000) // KST
+  const y = k.getUTCFullYear()
+  const m = k.getUTCMonth()
+  const ym = `${y}-${String(m + 1).padStart(2, '0')}`
+  const ov = FEATURED_OVERRIDE[ym]
+  if (ov) return { ym, theme: ov.theme, clinics: ov.slugs.map((x) => HOME.find((c) => c.slug === x)).filter(Boolean) as Clinic[] }
+  const idx = y * 12 + m
+  const theme = FEATURE_THEMES[idx % FEATURE_THEMES.length]
+  const pool = HOME.filter((c) => (c.tags as string[]).includes(theme))
+  const start = pool.length ? idx % pool.length : 0
+  return { ym, theme, clinics: [...pool.slice(start), ...pool.slice(0, start)].slice(0, 4) }
+}
+const monthLabel = (ym: string, lang: Lang) => {
+  try {
+    return new Date(ym + '-01T00:00:00Z').toLocaleDateString(lang === 'zh' ? 'zh-CN' : lang === 'th' ? 'th-TH-u-ca-gregory' : lang, { year: 'numeric', month: 'long', timeZone: 'UTC' })
+  } catch {
+    return ym
+  }
+}
+export function featuredBlock(lang: Lang = 'en'): string {
+  const f = featuredNow()
+  if (!f.clinics.length) return ''
+  return `<div class="feat" id="featured">
+<div class="feat-head"><span class="feat-tag">${esc(t(lang, 'h_feat_eyebrow'))}</span><b>${esc(monthLabel(f.ym, lang))} &middot; ${esc(tLabel(lang, f.theme))}</b></div>
+<div class="feat-grid">
+${f.clinics.map((c) => {
+  const v = view(c, lang)
+  return `<a class="feat-card" href="${langPath(lang, '/clinics/' + c.slug)}">
+<img src="${imgUrl(c)}" width="800" height="600" loading="lazy" decoding="async" alt="${esc(cName(c, lang))}">
+<span><i>${esc(v.type)}</i><b>${esc(cName(c, lang))}</b><small>${esc(firstSentence(v.summary))}</small></span></a>`
+}).join('')}
+</div>
+<p class="feat-note">${esc(t(lang, 'h_feat_note'))}</p>
+</div>`
+}
+
+// ── 병원 찾기: 질문 3개 → 맞는 제휴 병원. 진단이 아니라 상담 준비용 ──
+export function finderBlock(lang: Lang = 'en'): string {
+  const data = HOME.map((c) => {
+    const v = view(c, lang)
+    return { s: c.slug, n: cName(c, lang), t: v.type, a: v.area, g: c.tags, k: c.schemaSpecialty === 'PlasticSurgery' ? 'ps' : 'ns', u: langPath(lang, '/clinics/' + c.slug), i: imgUrl(c) }
+  })
+  const focus = (Object.keys(TREATMENT_LABELS) as TreatmentKey[]).filter((k) => HOME.some((c) => (c.tags as string[]).includes(k)))
+  const opt = (q: number, v: string, label: string) => `<button type="button" class="fq-opt" data-q="${q}" data-v="${v}">${esc(label)}</button>`
+  const L = { res: t(lang, 'h_q_res'), none: t(lang, 'h_q_none'), short: t(lang, 'h_q_short'), msg: t(lang, 'h_q_msg') }
+  return `<section id="finder" class="finder">
+<div class="wrap">
+<div class="sec-eyebrow">${esc(t(lang, 'h_q_eyebrow'))}</div>
+<h2>${esc(t(lang, 'h_q_title'))}</h2>
+<p class="sec-sub">${esc(t(lang, 'h_q_sub'))}</p>
+<div class="fq-box">
+<div class="fq-bar"><i id="fqBar"></i></div>
+<div class="fq-step" data-step="1"><h3><span>1/3</span> ${esc(t(lang, 'h_q1'))}</h3><div class="fq-opts">${focus.map((k) => opt(1, k, tLabel(lang, k))).join('')}</div></div>
+<div class="fq-step" data-step="2" hidden><h3><span>2/3</span> ${esc(t(lang, 'h_q2'))}</h3><div class="fq-opts">${opt(2, 'a', t(lang, 'h_q2a'))}${opt(2, 'b', t(lang, 'h_q2b'))}${opt(2, 'c', t(lang, 'h_q2c'))}${opt(2, 'd', t(lang, 'h_q2d'))}</div></div>
+<div class="fq-step" data-step="3" hidden><h3><span>3/3</span> ${esc(t(lang, 'h_q3'))}</h3><div class="fq-opts">${opt(3, 'ns', t(lang, 'h_q3a'))}${opt(3, 'ps', t(lang, 'h_q3b'))}${opt(3, 'any', t(lang, 'h_q3c'))}</div></div>
+<div class="fq-step" data-step="4" hidden><h3 id="fqTitle"></h3><p class="fq-note" id="fqNote" hidden></p><div class="fq-res" id="fqRes"></div>
+<div class="fq-act"><a class="btn solid" href="#consult" id="fqSend">${esc(t(lang, 'h_q_send'))}</a><button type="button" class="fq-again" id="fqAgain">${esc(t(lang, 'h_q_again'))}</button></div></div>
+</div>
+</div>
+<script type="application/json" id="fqData">${JSON.stringify({ c: data, L }).replace(/</g, '\\u003c')}</script>
+<script>
+(function(){try{
+var D=JSON.parse(document.getElementById('fqData').textContent),A={},T={};
+var box=document.querySelector('.fq-box'),bar=document.getElementById('fqBar');
+function show(n){box.querySelectorAll('.fq-step').forEach(function(s){s.hidden=s.getAttribute('data-step')!=String(n)});bar.style.width=((n-1)/3*100)+'%';}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function result(){
+  var list=D.c.filter(function(c){return c.g.indexOf(A[1])>=0});
+  if(A[3]!=='any')list.sort(function(x,y){return (y.k===A[3])-(x.k===A[3])});
+  list=list.slice(0,4);
+  document.getElementById('fqTitle').textContent=list.length?D.L.res:D.L.none;
+  var note=document.getElementById('fqNote');note.hidden=A[2]!=='a';note.textContent=D.L.short;
+  document.getElementById('fqRes').innerHTML=list.map(function(c){return '<a class="feat-card" href="'+c.u+'"><img src="'+c.i+'" width="800" height="600" alt=""><span><i>'+esc(c.t)+'</i><b>'+esc(c.n)+'</b><small>'+esc(c.a)+'</small></span></a>'}).join('');
+  show(4);bar.style.width='100%';
+}
+box.addEventListener('click',function(e){var b=e.target.closest('.fq-opt');if(!b)return;var q=+b.getAttribute('data-q');A[q]=b.getAttribute('data-v');T[q]=b.textContent;if(q<3)show(q+1);else result();});
+document.getElementById('fqAgain').addEventListener('click',function(){A={};T={};show(1)});
+document.getElementById('fqSend').addEventListener('click',function(){var m=document.getElementById('f_msg');if(m&&!m.value)m.value=D.L.msg+': '+[T[1],T[2],T[3]].filter(Boolean).join(' / ');});
+}catch(e){}})();
+</script>
+</section>`
 }
 
 // 홈 화면 등록·신뢰 블록 (서버 렌더링=영문, 이후 kl-ui.js가 선택 언어로 치환)
