@@ -1,6 +1,7 @@
 import type { Article, ArticleTr, Clinic, Doctor, TreatmentKey } from './types'
 import { CLINICS, BEST, CHECKED, TREATMENT_LABELS, isCurated } from './clinics'
 import { REG } from './contact'
+import { QUESTIONS, HOTELS, SIGHTS } from './content/questions'
 import { HL, LANGS, LANG_NAMES, clinicTr, fmtDateL, isLang, langPath, t, widgetDict } from './i18n'
 // @ts-ignore
 import HOME_T from './i18n/home.json'
@@ -385,7 +386,8 @@ const HT = HOME_T as Record<string, Record<string, string>>
 const strip = (x: string) => x.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 export function renderHome(indexHtml: string, lang: Lang, list: Article[]): string {
   const T = { ...HT.en, ...(HT[lang] || {}) }
-  let s = indexHtml.replace('<!--BEST_CLINICS-->', clinicsHomeBlock(lang)).replace('<!--LATEST_ARTICLES-->', homeBlock(list, lang))
+  // 치환 문자열 안의 `$'` 같은 특수 패턴이 해석되지 않도록 함수로 넣습니다
+  let s = indexHtml.replace('<!--BEST_CLINICS-->', () => clinicsHomeBlock(lang)).replace('<!--LATEST_ARTICLES-->', () => questionsBlock(list, lang) + homeBlock(list, lang)).replace('<!--SEOUL_MAP-->', () => mapBlock(lang))
   const cut = s.indexOf('const T = {')
   const scriptAt = cut > 0 ? s.lastIndexOf('<script', cut) : s.length
   let body = s.slice(0, scriptAt)
@@ -883,6 +885,7 @@ ${HOME.map((c) => {
 <p class="best-all"><a href="${langPath(lang, '/clinics')}" data-lp="/clinics" data-wi18n="h_all">${esc(t(lang, 'h_all'))}</a></p>
 </div></section>
 ${finderBlock(lang)}
+${plannerBlock(lang)}
 ${trustHomeBlock()}`
 }
 
@@ -971,6 +974,123 @@ document.getElementById('fqSend').addEventListener('click',function(){var m=docu
 }catch(e){}})();
 </script>
 </section>`
+}
+
+// ── 여행 플래너: 날짜 틀 + 예산 계산 (진료비는 병원 견적을 직접 입력, 호텔·경비는 바꿀 수 있는 가정값) ──
+const JS_LOCALE: Record<string, string> = { en: 'en-US', ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN', mn: 'mn-MN', vi: 'vi-VN', ar: 'ar', th: 'th-TH-u-ca-gregory' }
+export function plannerBlock(lang: Lang = 'en'): string {
+  const L = { loc: JS_LOCALE[lang] || 'en-US', t: [1, 2, 3, 4, 5, 6].map((i) => t(lang, 'h_p_t' + i)) }
+  const f = (id: string, label: string, inner: string) => `<label class="pl-f" for="${id}"><span>${esc(label)}</span>${inner}</label>`
+  return `<section id="planner" class="planner">
+<div class="wrap">
+<div class="sec-eyebrow">${esc(t(lang, 'h_p_eyebrow'))}</div>
+<h2>${esc(t(lang, 'h_p_title'))}</h2>
+<p class="sec-sub">${esc(t(lang, 'h_p_sub'))}</p>
+<div class="pl-grid">
+<form class="pl-form" id="plForm" onsubmit="return false">
+${f('plArr', t(lang, 'h_p_arr'), '<input type="date" id="plArr">')}
+${f('plN', t(lang, 'h_p_nights'), '<input type="number" id="plN" min="1" max="60" value="7" inputmode="numeric">')}
+${f('plP', t(lang, 'h_p_people'), '<input type="number" id="plP" min="1" max="8" value="1" inputmode="numeric">')}
+${f('plH', t(lang, 'h_p_hotel'), `<select id="plH"><option value="120,60">${esc(t(lang, 'h_p_h1'))}</option><option value="220,100" selected>${esc(t(lang, 'h_p_h2'))}</option><option value="450,180">${esc(t(lang, 'h_p_h3'))}</option></select>`)}
+${f('plR', t(lang, 'h_p_night'), '<input type="number" id="plR" min="0" step="10" value="220" inputmode="numeric">')}
+${f('plD', t(lang, 'h_p_daily'), '<input type="number" id="plD" min="0" step="10" value="100" inputmode="numeric">')}
+${f('plF', t(lang, 'h_p_flight'), '<input type="number" id="plF" min="0" step="50" value="" placeholder="0" inputmode="numeric">')}
+${f('plT', t(lang, 'h_p_treat'), '<input type="number" id="plT" min="0" step="100" value="" placeholder="0" inputmode="numeric">')}
+</form>
+<div class="pl-out">
+<ol class="pl-time" id="plTime"></ol>
+<dl class="pl-bud">
+<div><dt>${esc(t(lang, 'h_p_bh'))}</dt><dd id="plBh"></dd></div>
+<div><dt>${esc(t(lang, 'h_p_bd'))}</dt><dd id="plBd"></dd></div>
+<div><dt>${esc(t(lang, 'h_p_bf'))}</dt><dd id="plBf"></dd></div>
+<div><dt>${esc(t(lang, 'h_p_bt'))}</dt><dd id="plBt"></dd></div>
+<div class="tot"><dt>${esc(t(lang, 'h_p_total'))}</dt><dd id="plTot"></dd></div>
+</dl>
+<p class="pl-note">${esc(t(lang, 'h_p_note'))}</p>
+</div>
+</div>
+</div>
+<script type="application/json" id="plData">${JSON.stringify(L).replace(/</g, '\\u003c')}</script>
+<script>
+(function(){try{
+var L=JSON.parse(document.getElementById('plData').textContent),$=function(i){return document.getElementById(i)};
+var arr=$('plArr'),d0=new Date(Date.now()+30*864e5);arr.value=d0.toISOString().slice(0,10);
+function num(i,min,max){var v=parseFloat($(i).value);if(isNaN(v))v=0;return Math.max(min,Math.min(max,v));}
+function money(v){try{return new Intl.NumberFormat(L.loc,{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v)}catch(e){return '$'+Math.round(v)}}
+function day(base,n){var d=new Date(base.getTime()+n*864e5);try{return d.toLocaleDateString(L.loc,{month:'short',day:'numeric',weekday:'short',timeZone:'UTC'})}catch(e){return d.toISOString().slice(0,10)}}
+function calc(){
+  var n=Math.round(num('plN',1,60)),p=Math.round(num('plP',1,8)),r=num('plR',0,1e5),dd=num('plD',0,1e5),f=num('plF',0,1e6),tr=num('plT',0,1e8);
+  var base=new Date((arr.value||d0.toISOString().slice(0,10))+'T00:00:00Z');if(isNaN(base))base=d0;
+  var rows=[[0,L.t[0]],[1,L.t[1]]],treat=n<=3?1:2;
+  rows.push([treat,L.t[2]]);
+  if(n>=5)rows.push([treat+1,L.t[3]]);
+  if(n>=4)rows.push([n-1,L.t[4]]);
+  rows.push([n,L.t[5]]);
+  $('plTime').innerHTML=rows.map(function(x){return '<li><b>'+day(base,x[0])+'</b><span>'+x[1].replace(/</g,'&lt;')+'</span></li>'}).join('');
+  var h=r*n*Math.ceil(p/2),e=dd*p*(n+1),fl=f*p;
+  $('plBh').textContent=money(h);$('plBd').textContent=money(e);$('plBf').textContent=money(fl);$('plBt').textContent=money(tr);$('plTot').textContent=money(h+e+fl+tr);
+}
+$('plH').addEventListener('change',function(){var v=this.value.split(',');$('plR').value=v[0];$('plD').value=v[1];calc()});
+$('plForm').addEventListener('input',calc);calc();
+}catch(e){}})();
+</script>
+</section>`
+}
+
+// ── 강남 중심 지도: 병원 지역·호텔·관광지 (구글 지도 임베드 + 이름 목록). 위치 참고용, 제휴 아님 ──
+export function mapBlock(lang: Lang = 'en'): string {
+  const hl = lang === 'zh' ? 'zh-CN' : lang
+  const emb = (q: string, z = 13) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=${z}&hl=${hl}&output=embed`
+  const link = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+  const tabs = [
+    { k: 'c', label: t(lang, 'h_m_c'), src: emb('Apgujeong Rodeo Station, Gangnam-gu, Seoul', 14), items: HOME.map((c) => ({ n: cName(c, lang), q: `${c.nameKo || c.name} ${c.addressKo || c.address}` })) },
+    { k: 'h', label: t(lang, 'h_m_h'), src: emb('5 star hotels in Gangnam-gu, Seoul'), items: HOTELS.map((n) => ({ n, q: n + ' Seoul' })) },
+    { k: 's', label: t(lang, 'h_m_s'), src: emb('tourist attractions in Gangnam-gu, Seoul'), items: SIGHTS.map((n) => ({ n, q: n + ' Seoul' })) },
+  ]
+  return `<section id="map" class="map-sec">
+<div class="wrap">
+<div class="sec-eyebrow">${esc(t(lang, 'h_m_eyebrow'))}</div>
+<h2>${esc(t(lang, 'h_m_title'))}</h2>
+<p class="sec-sub">${esc(t(lang, 'h_m_sub'))}</p>
+<div class="map-tabs" role="tablist">${tabs.map((x, i) => `<button type="button" class="map-tab${i ? '' : ' on'}" data-k="${x.k}" data-src="${esc(x.src)}">${esc(x.label)}</button>`).join('')}</div>
+<div class="map-grid">
+<div class="map-frame"><iframe id="mapFrame" title="${esc(t(lang, 'h_m_eyebrow'))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="${esc(tabs[0].src)}" allowfullscreen></iframe></div>
+<div class="map-lists">${tabs.map((x, i) => `<ul class="map-list" data-k="${x.k}"${i ? ' hidden' : ''}>${x.items.map((it) => `<li><a href="${esc(link(it.q))}" target="_blank" rel="noopener nofollow">${esc(it.n)}<small>${esc(t(lang, 'h_m_open'))} &#8599;</small></a></li>`).join('')}</ul>`).join('')}</div>
+</div>
+</div>
+<script>
+(function(){try{
+var fr=document.getElementById('mapFrame'),sec=document.getElementById('map');
+function load(){if(!fr.src)fr.src=fr.getAttribute('data-src')}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){load();io.disconnect()}},{rootMargin:'300px'});io.observe(sec)}else load();
+sec.querySelectorAll('.map-tab').forEach(function(b){b.addEventListener('click',function(){
+  sec.querySelectorAll('.map-tab').forEach(function(x){x.classList.toggle('on',x===b)});
+  var k=b.getAttribute('data-k');sec.querySelectorAll('.map-list').forEach(function(u){u.hidden=u.getAttribute('data-k')!==k});
+  fr.setAttribute('data-src',b.getAttribute('data-src'));fr.src=b.getAttribute('data-src');
+})});
+}catch(e){}})();
+</script>
+</section>`
+}
+
+// ── 해외 환자가 가장 많이 묻는 질문 (src/content/questions.ts) ──
+export function questionsBlock(list: Article[], lang: Lang = 'en'): string {
+  const items = QUESTIONS.map((x) => {
+    let href = x.href
+    if (href.startsWith('/articles/')) {
+      const a = list.find((y) => '/articles/' + y.slug === href)
+      if (!a) return ''
+      href = aPath(a, lang)
+    }
+    return `<li><a href="${esc(href)}"><span>${esc(x.q[lang] || x.q.en)}</span><i aria-hidden="true">&rarr;</i></a></li>`
+  }).filter(Boolean)
+  if (!items.length) return ''
+  return `<section id="questions" class="qa-sec">
+<div class="wrap">
+<div class="sec-eyebrow">${esc(t(lang, 'h_qa_eyebrow'))}</div>
+<h2>${esc(t(lang, 'h_qa_title'))}</h2>
+<ol class="qa-list">${items.join('')}</ol>
+</div></section>`
 }
 
 // 홈 화면 등록·신뢰 블록 (서버 렌더링=영문, 이후 kl-ui.js가 선택 언어로 치환)
