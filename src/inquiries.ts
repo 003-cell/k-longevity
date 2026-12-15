@@ -1,0 +1,141 @@
+// 상담 문의 서버 저장 (Cloudflare D1) + 관리자 조회 API
+// - POST   /api/consult               방문자 문의 저장 (공개)
+// - GET    /api/admin/inquiries       문의 목록 (Authorization: Bearer <ADMIN_PASSWORD>)
+// - DELETE /api/admin/inquiries/:id   문의 1건 삭제 (동일 인증)
+//
+// 필요한 설정
+// - D1 바인딩 `DB` (wrangler.jsonc)
+// - 환경변수(Secret) `ADMIN_PASSWORD` — Cloudflare 대시보드에서 설정. 코드/저장소에 절대 넣지 않는다.
+// - (선택) `NOTIFY_WEBHOOK_URL` — 새 문의 시 Slack 호환 웹훅({text})으로 알림
+import { Hono } from 'hono'
+
+type Env = {
+  Bindings: {
+    DB?: D1Database
+    ADMIN_PASSWORD?: string
+    NOTIFY_WEBHOOK_URL?: string
+  }
+}
+
+// 최소 타입 (@cloudflare/workers-types 미설치 환경 대응)
+interface D1Database {
+  prepare(sql: string): {
+    bind(...v: unknown[]): any
+    run(): Promise<any>
+    all(): Promise<{ results: any[] }>
+  }
+}
+
+const LIMITS = { name: 120, country: 120, email: 200, interest: 120, lang: 8, msg: 4000, page: 300 }
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const SCHEMA = `CREATE TABLE IF NOT EXISTS inquiries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts TEXT NOT NULL,
+  name TEXT NOT NULL,
+  country TEXT,
+  email TEXT NOT NULL,
+  interest TEXT,
+  lang TEXT,
+  msg TEXT,
+  page TEXT,
+  ip_country TEXT
+)`
+
+let schemaReady = false
+async function ensureSchema(db: D1Database) {
+  if (schemaReady) return
+  await db.prepare(SCHEMA).run()
+  schemaReady = true
+}
+
+const clean = (v: unknown, max: number) => String(v ?? '').replace(/\u0000/g, '').trim().slice(0, max)
+
+// 길이·내용이 달라도 비교 시간이 일정하도록 SHA-256 해시끼리 비교
+async function safeEqual(a: string, b: string) {
+  const enc = new TextEncoder()
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(a)),
+    crypto.subtle.digest('SHA-256', enc.encode(b)),
+  ])
+  const x = new Uint8Array(ha), y = new Uint8Array(hb)
+  let diff = 0
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i]
+  return diff === 0
+}
+
+export const inquiries = new Hono<Env>()
+
+inquiries.post('/consult', async (c) => {
+  let body: any
+  try { body = await c.req.json() } catch { return c.json({ ok: false, error: 'bad_request' }, 400) }
+
+  // 허니팟: 사람에게 보이지 않는 칸이 채워져 있으면 봇으로 보고 조용히 성공 처리
+  if (clean(body?.website, 200)) return c.json({ ok: true })
+
+  const rec = {
+    name: clean(body?.name, LIMITS.name),
+    country: clean(body?.country, LIMITS.country),
+    email: clean(body?.email, LIMITS.email),
+    interest: clean(body?.interest, LIMITS.interest),
+    lang: clean(body?.lang, LIMITS.lang),
+    msg: clean(body?.msg, LIMITS.msg),
+    page: clean(body?.page, LIMITS.page),
+  }
+  if (!rec.name || !EMAIL_RE.test(rec.email)) return c.json({ ok: false, error: 'invalid' }, 400)
+
+  const db = c.env.DB
+  if (!db) return c.json({ ok: false, error: 'storage_unavailable' }, 503)
+
+  const ts = new Date().toISOString()
+  const ipCountry = clean(c.req.header('cf-ipcountry'), 4)
+  try {
+    await ensureSchema(db)
+    await db
+      .prepare('INSERT INTO inquiries (ts,name,country,email,interest,lang,msg,page,ip_country) VALUES (?,?,?,?,?,?,?,?,?)')
+      .bind(ts, rec.name, rec.country, rec.email, rec.interest, rec.lang, rec.msg, rec.page, ipCountry)
+      .run()
+  } catch (e) {
+    console.error('consult insert failed', e)
+    return c.json({ ok: false, error: 'storage_failed' }, 500)
+  }
+
+  // 알림은 실패해도 저장 결과에 영향 없음
+  const hook = c.env.NOTIFY_WEBHOOK_URL
+  if (hook) {
+    const text = `[K-LONGEVITY 새 상담 문의]\n이름: ${rec.name}\n국가: ${rec.country}\n이메일: ${rec.email}\n관심: ${rec.interest}\n언어: ${rec.lang}\n내용: ${rec.msg}`
+    const p = fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => {})
+    try { c.executionCtx.waitUntil(p) } catch { await p }
+  }
+
+  return c.json({ ok: true })
+})
+
+// ── 관리자 인증 ──
+inquiries.use('/admin/*', async (c, next) => {
+  const expected = c.env.ADMIN_PASSWORD
+  if (!expected) return c.json({ ok: false, error: 'admin_not_configured' }, 503)
+  const auth = c.req.header('authorization') || ''
+  const given = auth.startsWith('Bearer ') ? auth.slice(7) : ''
+  if (!given || !(await safeEqual(given, expected))) return c.json({ ok: false, error: 'unauthorized' }, 401)
+  c.header('Cache-Control', 'no-store')
+  await next()
+})
+
+inquiries.get('/admin/inquiries', async (c) => {
+  const db = c.env.DB
+  if (!db) return c.json({ ok: false, error: 'storage_unavailable' }, 503)
+  await ensureSchema(db)
+  const { results } = await db.prepare('SELECT id,ts,name,country,email,interest,lang,msg,page,ip_country FROM inquiries ORDER BY id DESC LIMIT 2000').all()
+  return c.json({ ok: true, items: results })
+})
+
+inquiries.delete('/admin/inquiries/:id', async (c) => {
+  const db = c.env.DB
+  if (!db) return c.json({ ok: false, error: 'storage_unavailable' }, 503)
+  const id = Number(c.req.param('id'))
+  if (!Number.isInteger(id) || id <= 0) return c.json({ ok: false, error: 'bad_request' }, 400)
+  await ensureSchema(db)
+  await db.prepare('DELETE FROM inquiries WHERE id = ?').bind(id).run()
+  return c.json({ ok: true })
+})

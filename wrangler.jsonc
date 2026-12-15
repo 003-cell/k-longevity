@@ -1,11 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "webapp",
+  "name": "k-longevity",
   "compatibility_date": "2026-07-30",
   "pages_build_output_dir": "./dist",
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  // 상담 문의 저장소 (Cloudflare D1). 테이블은 첫 문의 저장 시 자동 생성됩니다.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "k-longevity-inquiries",
+      "database_id": "71a4e29f-792c-4525-b2e9-f68583474aa0"
+    }
   ]
+  // 비밀값은 이 파일에 넣지 않습니다. Cloudflare 대시보드 → Settings → Variables and Secrets 에서 설정:
+  //   ADMIN_PASSWORD      (필수) 관리자 화면 비밀번호
+  //   NOTIFY_WEBHOOK_URL  (선택) 새 문의 알림용 Slack 호환 웹훅 주소
   // "vars": {
   //   "MY_VAR": "my-variable"
   // },

@@ -9,21 +9,21 @@
 ## 주요 기능
 - 🌏 **8개 언어 지원**: KO, EN, JA, ZH, MN, VI, AR, TH (아랍어 RTL 포함)
 - 🏥 **4가지 프로그램**: 줄기세포, 심미 피부과, 건강검진, 장수 케어
-- 📋 **상담 신청 폼**: mailto 방식 (ko.longevity@gmail.com)
-- 🔐 **관리자 패널**: 비밀번호 보호, 콘텐츠 편집, 데이터 관리
+- 📋 **상담 신청 폼**: 서버(Cloudflare D1) 저장 — `POST /api/consult`. 서버 저장 실패 시에만 mailto 폴백
+- 🔐 **관리자 패널**: 서버 측 비밀번호 인증(`ADMIN_PASSWORD`), 전체 문의 조회·CSV, 콘텐츠 미리보기 편집
 - 📊 **해외환자 공식 통계 섹션 (`#news`)**: 보건복지부·KHIDI 공식 연간 통계 (KPI, 연도별/국적별/진료과별/지역별 차트), 8개 언어
 - 💬 **Reddit 블록 (선택)**: `/api/reddit-news`로 실제 게시글을 가져올 수 있을 때만 표시 (불가 시 `source: unavailable`, 가짜 데이터 없음)
-- 🔎 **네이버 서치어드바이저 소유확인 파일**: `/naverfc7fc983d5795dbe9fac3db667e4de87.html` (삭제 금지)
+- 🔎 **네이버 서치어드바이저 소유확인 주소**: `/naverfc7fc983d5795dbe9fac3db667e4de87.html` (`src/index.tsx` 라우트, 삭제 금지)
 - 📱 **반응형 디자인**: 모바일/태블릿/데스크탑 지원
 
 ## 관리자 패널
-- **접속**: `#admin` 또는 하단 "관리자" 링크
-- **기본 비밀번호**: `kl-admin-2026`
+- **접속**: `#admin` 또는 하단 ⚙ 링크
+- **비밀번호**: 서버 환경변수(Secret) `ADMIN_PASSWORD`. **저장소·코드에 비밀번호를 적지 않습니다.**
+  - 설정/변경: Cloudflare 대시보드 → 프로젝트 → Settings → Variables and Secrets → 저장 후 재배포
+  - 미설정 상태에서는 관리자 로그인이 불가합니다(503)
 - **기능**:
-  - 상담 문의 DB (CSV 내보내기)
-  - 언어별 콘텐츠 편집기 (JSON 내보내기/가져오기)
-  - 연락처 설정
-  - 백업/복원
+  - 상담 문의 DB: 모든 방문자의 문의 조회, 개별 삭제, CSV 내보내기 (서버 저장)
+  - 언어별 콘텐츠 편집기 / 연락처 설정 / 백업·복원: **해당 브라우저에서만 적용되는 미리보기**. 전체 반영은 JSON을 내보내 저장소에 반영 후 배포
 
 ## 해외환자 통계 데이터 (중요)
 - **일별 입국 환자 수는 공개 데이터가 없습니다.** 공식 통계는 연 1회(보건복지부/KHIDI) 발표됩니다.
@@ -39,7 +39,7 @@
 - 서버 렌더링 HTML + JSON-LD(Article/FAQPage/BreadcrumbList), 핵심요약(Key takeaways), FAQ, 출처 목록
 - 경로: `/articles`, `/articles/:slug`, `/sitemap.xml`, `/feed.xml`, `/robots.txt`(AI 크롤러 허용), `/llms.txt`
 - 알 수 없는 경로는 404 반환
-- 새 글 추가 → 빌드 → `gsk hosted deploy` (크론 미지원이므로 글은 배포로 추가, 공개 시점만 날짜로 제어)
+- 새 글 추가 → `main` 병합 시 자동 배포 (공개 시점은 `date`로 제어)
 
 ## URL 구조
 | 경로 | 설명 |
@@ -54,28 +54,28 @@
 | `/#admin` | 관리자 패널 |
 
 ## 데이터 아키텍처
-- **저장소**: 브라우저 localStorage (서버리스)
-- **상담 폼**: mailto 방식 (백엔드 불필요)
-- **콘텐츠**: JSON 형식 localStorage 저장
+- **상담 문의**: Cloudflare D1 `k-longevity-inquiries` (바인딩 `DB`, `wrangler.jsonc`). 테이블 `inquiries`는 첫 저장 시 자동 생성
+- **API** (`src/inquiries.ts`)
+  - `POST /api/consult` — 문의 저장 (이름·이메일 필수, 길이 제한, 허니팟 스팸 차단)
+  - `GET /api/admin/inquiries`, `DELETE /api/admin/inquiries/:id` — `Authorization: Bearer <ADMIN_PASSWORD>`
+- **환경변수(Secret)**: `ADMIN_PASSWORD`(필수), `NOTIFY_WEBHOOK_URL`(선택, 새 문의 시 Slack 호환 웹훅 알림)
+- **콘텐츠 미리보기 수정값**: 브라우저 localStorage (해당 브라우저 한정)
 
 ## 로컬 개발
 ```bash
-npm run build      # Vite 빌드
-pm2 start ecosystem.config.cjs  # PM2로 시작
-# http://localhost:3000 접속
+npm ci
+npm run build
+echo "ADMIN_PASSWORD=<로컬 테스트용 값>" > .dev.vars   # git에 올라가지 않음
+npx wrangler pages dev dist --port 3000              # 로컬 D1 사용
 ```
 
 ## 배포
-```bash
-npm run deploy     # Cloudflare Pages 배포
-```
-
-## 배포 상태
-- **플랫폼**: Cloudflare Workers (Genspark Hosted)
-- **프로덕션 URL**: https://b2ac2425-42e1-4c11-a686-a64b3efd44ed.vip.gensparksite.com
-- **상태**: ✅ 운영 중
-- **커스텀 도메인**: https://www.k-longevity.com (apex `k-longevity.com`은 미연결)
-- **마지막 업데이트**: 2026-11-30
+- **원본**: GitHub `003-cell/k-longevity` (`main` = 운영)
+- **방식**: Cloudflare Pages Git 연동 — `main`에 병합되면 자동 배포, PR/브랜치마다 미리보기 주소 생성
+- **빌드 설정**: Build command `npm run build`, Output `dist` (프로젝트 이름은 `wrangler.jsonc`의 `name`과 동일한 `k-longevity`)
+- **수정 절차**: 작업 브랜치 → PR → 미리보기 확인 → `main` 병합
+- **도메인**: `www.k-longevity.com` (DNS: 가비아)
+- 네이버 서치어드바이저 소유확인 주소 `/naverfc7fc983d5795dbe9fac3db667e4de87.html` 는 `src/index.tsx` 라우트가 응답합니다 (라우트 삭제 금지)
 
 ## Partner clinics & doctors directory (added 2026-12-14)
 - **Routes**: `/clinics` (ItemList), `/clinics/:slug` (MedicalClinic + Physician + FAQPage + BreadcrumbList JSON-LD). Unknown slug returns a real 404.
