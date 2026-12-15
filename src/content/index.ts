@@ -3,9 +3,16 @@ import { visa } from './visa'
 import { vat } from './vat'
 import { regen } from './regen'
 import { kahf } from './kahf'
+import { rejuran } from './rejuran'
+import { exosome } from './exosome'
+import { lifting } from './lifting'
+import { rfmn } from './rfmn'
+import { cctv } from './cctv'
+import { flying } from './flying'
+import { dispute } from './dispute'
 
 // 새 아티클은 여기에 추가하세요. date가 미래이면 해당 날짜(KST)가 되기 전까지 노출되지 않습니다.
-export const ALL_ARTICLES: Article[] = [visa, vat, regen, kahf]
+export const ALL_ARTICLES: Article[] = [visa, vat, regen, kahf, rejuran, exosome, lifting, rfmn, cctv, flying, dispute]
 
 // 한국시간(KST) 기준 오늘 날짜 YYYY-MM-DD
 export const todayKST = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
