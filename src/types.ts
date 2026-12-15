@@ -11,6 +11,8 @@ export type Article = {
   body: string // trusted HTML (h2, p, ul, table ...)
   faq: { q: string; a: string }[]
   sources: { name: string; url: string }[]
+  // 대표 이미지 (선택). src = /static/articles/<slug>.webp (1200x630, 글자 없는 자체 제작 일러스트), alt = 영어 설명
+  cover?: { src: string; alt: string }
   // 번역본 (선택). 키 = 언어 코드(ko, ja, zh, mn, vi, ar, th). 없는 언어는 영어 원문으로 연결됩니다.
   tr?: Record<string, ArticleTr>
 }
@@ -22,6 +24,7 @@ export type ArticleTr = {
   takeaways: string[]
   body: string
   faq: { q: string; a: string }[]
+  coverAlt?: string // 대표 이미지 설명 번역 (선택, 없으면 영어 alt)
 }
 
 export type TreatmentKey = 'contouring' | 'eyes' | 'nose' | 'lifting' | 'skin' | 'injectables' | 'body' | 'regen' | 'eye-care'

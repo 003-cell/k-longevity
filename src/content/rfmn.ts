@@ -9,6 +9,7 @@ export const rfmn: Article = {
   updated: '2026-12-19',
   category: 'Dermatology',
   readMins: 6,
+  cover: { src: '/static/articles/rf-microneedling-korea-acne-scars-safety.webp', alt: 'Illustration of a microneedle array entering a skin cross-section' },
   keywords: [
     'RF microneedling Korea',
     'radiofrequency microneedling acne scars',

@@ -9,6 +9,7 @@ export const vat: Article = {
   updated: '2026-11-30',
   category: 'Costs & Policy',
   readMins: 5,
+  cover: { src: '/static/articles/korea-vat-refund-ended-2026-cosmetic-surgery-cost.webp', alt: 'Illustration of a clinic receipt and a crossed-out percent sign' },
   keywords: ['Korea VAT refund', 'plastic surgery Korea cost', 'medical tourism Korea 2026', 'Korea cosmetic surgery tax refund'],
   takeaways: [
     'From 2016 until the end of 2025, foreign patients who had cosmetic or plastic surgery in Korea could receive a 10 percent VAT refund. The special provision was not renewed.',

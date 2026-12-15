@@ -9,6 +9,7 @@ export const kahf: Article = {
   updated: '2026-12-01',
   category: 'Safety & Hospitals',
   readMins: 5,
+  cover: { src: '/static/articles/how-to-verify-korean-hospital-for-foreign-patients-kahf.webp', alt: 'Illustration of a hospital building next to a shield with a check mark' },
   keywords: ['KAHF Korea', 'verify Korean hospital', 'Korea medical tourism safety', 'Medical Korea accredited hospitals', 'KOIHA accreditation'],
   takeaways: [
     'KAHF (Korean Accreditation Program for Hospitals Serving Foreign Patients) is a certification run through Medical Korea (KHIDI) that evaluates service quality and patient safety at institutions that attract foreign patients.',

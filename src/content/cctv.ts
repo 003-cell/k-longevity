@@ -9,6 +9,7 @@ export const cctv: Article = {
   updated: '2026-12-20',
   category: 'Plastic Surgery',
   readMins: 6,
+  cover: { src: '/static/articles/korea-operating-room-cctv-law-ghost-surgery-foreign-patients.webp', alt: 'Illustration of a ceiling camera above an operating table' },
   keywords: [
     'Korea operating room CCTV law',
     'ghost surgery Korea',
