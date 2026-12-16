@@ -26,3 +26,8 @@
 - `npm ci && npm run build` 가 통과해야 합니다.
 - 브랜치 `claude/articles-<YYYY-MM-DD>` 로 푸시하고 PR 을 엽니다(`gh api repos/003-cell/k-longevity/pulls ...`). PR 설명에 글 7편의 제목·공개일·주제를 고른 근거·출처 수·번역된 언어를 적습니다.
 - **병합(=운영 반영)은 하지 않습니다.** 대표 확인 후 병합합니다.
+
+## 5. 홈 "가장 많이 묻는 질문" 갱신
+- 매주 글 7편과 함께 `src/content/questions.ts` 의 `QUESTIONS` 5개를 이번 주 주제에서 가장 많이 반복된 질문으로 바꾸고 `QUESTIONS_UPDATED` 를 고칩니다.
+- 각 질문은 실제로 답이 있는 글(`/articles/<slug>`)이나 홈 안 위치(`#finder`, `#planner`)로 연결합니다. **아직 공개되지 않은(미래 날짜) 글로 연결한 질문은 그 글이 공개될 때까지 자동으로 숨겨지므로**, 5개 중 최소 3개는 이미 공개된 글이나 홈 안 위치로 연결합니다.
+- 질문 문장은 8개 언어(en, ko, ja, zh, mn, vi, ar, th)로 적습니다. Reddit 글을 그대로 옮기지 않고 일반화한 질문으로 씁니다.
