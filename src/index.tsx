@@ -6,11 +6,12 @@ import indexHtml from '../public/index.html?raw'
 import { publishedArticles } from './content'
 import { getClinic } from './clinics'
 import { isLang } from './i18n'
+import { hasPartnerTr } from './partners'
 import type { Lang } from './i18n'
 // @ts-ignore
 import uiJs from './client/ui.js?raw'
 import { inquiries } from './inquiries'
-import { clinicsListPage, clinicPage, klBootstrap, articlePage, listPage, notFoundPage, renderHome, hasTr, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
+import { partnersPage, clinicsListPage, clinicPage, klBootstrap, articlePage, listPage, notFoundPage, renderHome, hasTr, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
@@ -187,6 +188,17 @@ app.get('/:lang/clinics/:slug', (c) => {
   if (l === 'en' && cl) return c.redirect('/clinics/' + cl.slug, 301)
   if (!isLang(l) || !cl) return c.html(notFoundPage(), 404)
   return c.html(clinicPage(cl, l), 200, { 'Cache-Control': CACHE })
+})
+
+// K-LONGEVITY Crew (파트너 모집): 번역이 있는 언어만 해당 언어 주소, 나머지는 영어로 연결
+app.get('/partners', (c) => c.html(partnersPage('en'), 200, { 'Cache-Control': CACHE }))
+app.get('/crew', (c) => c.redirect('/partners', 301))
+app.get('/:lang/partners', (c) => {
+  const l = c.req.param('lang')
+  if (l === 'en') return c.redirect('/partners', 301)
+  if (!isLang(l)) return c.html(notFoundPage(), 404)
+  if (!hasPartnerTr(l)) return c.redirect('/partners', 302)
+  return c.html(partnersPage(l), 200, { 'Cache-Control': CACHE })
 })
 
 // 문의 위젯 스크립트 (언어별 문구 + 공개 연락처를 서버에서 주입)
