@@ -209,6 +209,15 @@ app.get('/:lang/articles/:slug', (c) => {
   return c.html(articlePage(a, others, l), 200, { 'Cache-Control': CACHE })
 })
 
+// 관리자 화면 바로가기: /admin → 한국어 홈의 관리자 패널(#admin). 검색엔진에는 노출하지 않음
+const toAdmin = (c: any) => {
+  c.header('X-Robots-Tag', 'noindex, nofollow')
+  c.header('Cache-Control', 'no-store')
+  return c.redirect('/ko#admin', 302)
+}
+app.get('/admin', toAdmin)
+app.get('/admin/', toAdmin)
+
 // 홈: / = English, /ko /ja /zh /mn /vi /ar /th = 각 언어 (본문을 서버에서 채워 내려줌)
 const home = (lang: Lang) => (c: any) => c.html(renderHome(indexHtml, lang, publishedArticles()), 200, { 'Cache-Control': 'public, max-age=120' })
 app.get('/', home('en'))
