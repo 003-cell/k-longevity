@@ -368,3 +368,190 @@ const ko: ModelCopy = {
 
 const COPY: Partial<Record<Lang, ModelCopy>> = { en, vi, zh, ko }
 export const modelCopy = (l: Lang): ModelCopy => COPY[l] || en
+
+// ── 2차 보완 (2026-12-19): 모집 공고, 미선발 시 일반 상담 동선, 신뢰 블록, 사전 문의, 추가 지원 항목 ──
+// 확정된 모집 공고. clinic = src/clinics.ts 의 slug, deadline = YYYY-MM-DD.
+// 병원이 후원을 서면으로 확정한 건만 넣습니다. 비어 있으면 트랙별 "상시 접수"만 표시됩니다.
+export type Casting = { track: (typeof MODEL_AREAS)[number]; clinic?: string; deadline?: string }
+export const CASTINGS: Casting[] = []
+export const MODEL_WHEN = ['0-3m', '3-6m', '6-12m', 'unsure'] as const
+export const MODEL_FACE = ['full', 'partial', 'undecided'] as const
+
+export type ModelExtra = {
+  castH: string
+  castP: string
+  castOpen: string
+  castBtn: string
+  castDeadline: string
+  castClinic: string
+  planH: string
+  planP: string
+  planL: string[]
+  trustH: string
+  trustL: string[]
+  trustCert: string
+  trustClinics: string
+  askH: string
+  askP: string
+  fContact: string
+  fContactPh: string
+  fWhen: string
+  whenOpts: string[]
+  fFace: string
+  faceOpts: string[]
+  fConsult: string
+  faq2: [string, string][]
+  clinicLine: string
+  clinicLink: string
+}
+
+const xEn: ModelExtra = {
+  castH: 'Open castings',
+  castP: 'Three tracks are open now. Applications are reviewed in the order they arrive.',
+  castOpen: 'Open · rolling review',
+  castBtn: 'Apply for this track',
+  castDeadline: 'Apply by {d}',
+  castClinic: 'Partner clinic',
+  planH: 'Not selected? You still leave with something.',
+  planP: 'Most applicants will not be selected as models. If you tick the box in the form, you can still use K-LONGEVITY as an ordinary visitor.',
+  planL: [
+    'A consultation in your language about what you actually want to treat.',
+    'Written estimates from partner clinics before you decide anything.',
+    'No obligation, and no pressure to book.',
+  ],
+  trustH: 'Who is behind this casting',
+  trustL: [
+    'IDEAFIRST Co., Ltd. is registered with the Seoul Metropolitan Government as a Foreign Patient Attraction Agency (No. {no}).',
+    'Partner clinics are licensed Korean medical institutions, listed by name on this site.',
+    'You never pay K-LONGEVITY to apply, to be reviewed, or to be selected.',
+  ],
+  trustCert: 'View registration certificate',
+  trustClinics: 'See partner clinics',
+  askH: 'Questions before you apply?',
+  askP: 'Message the team directly. A person answers, in your language.',
+  fContact: 'WhatsApp / WeChat / Zalo (optional)',
+  fContactPh: 'So we can reach you faster',
+  fWhen: 'When could you travel?',
+  whenOpts: ['Within 3 months', 'In 3–6 months', 'In 6–12 months', 'Not sure yet'],
+  fFace: 'Showing your face in content',
+  faceOpts: ['Comfortable', 'Partly (no close-ups)', 'Not decided'],
+  fConsult: 'If I am not selected, I would like a regular consultation and written estimate.',
+  faq2: [
+    ['Are flights and hotel included?', 'It depends on the offer. Your written offer lists treatment, stay and flights line by line, so you know before you commit.'],
+    ['Do I have to show my face or the procedure?', 'No. You choose what you are comfortable showing, and it is written into your agreement. We do not ask for before-and-after claims.'],
+  ],
+  clinicLine: 'Are you a clinic that wants to host a K-LONGEVITY model?',
+  clinicLink: 'Contact the partner team',
+}
+
+const xVi: ModelExtra = {
+  castH: 'Các đợt tuyển chọn đang mở',
+  castP: 'Ba hạng mục đang mở. Hồ sơ được xét theo thứ tự gửi đến.',
+  castOpen: 'Đang mở · xét duyệt liên tục',
+  castBtn: 'Đăng ký hạng mục này',
+  castDeadline: 'Hạn đăng ký {d}',
+  castClinic: 'Phòng khám đối tác',
+  planH: 'Không được chọn? Bạn vẫn nhận được giá trị.',
+  planP: 'Phần lớn ứng viên sẽ không được chọn làm người mẫu. Nếu bạn đánh dấu vào ô trong biểu mẫu, bạn vẫn có thể sử dụng K-LONGEVITY như một khách thông thường.',
+  planL: [
+    'Tư vấn bằng tiếng Việt về điều bạn thực sự muốn cải thiện.',
+    'Báo giá bằng văn bản từ các phòng khám đối tác trước khi bạn quyết định.',
+    'Không ràng buộc, không thúc ép đặt lịch.',
+  ],
+  trustH: 'Ai đứng sau chương trình này',
+  trustL: [
+    'IDEAFIRST Co., Ltd. đã đăng ký với Chính quyền Thành phố Seoul là Đơn vị Thu hút Bệnh nhân Nước ngoài (Số {no}).',
+    'Phòng khám đối tác là các cơ sở y tế Hàn Quốc có giấy phép, được nêu tên trên trang này.',
+    'Bạn không bao giờ phải trả tiền cho K-LONGEVITY để đăng ký, được xét duyệt hay được chọn.',
+  ],
+  trustCert: 'Xem giấy chứng nhận đăng ký',
+  trustClinics: 'Xem phòng khám đối tác',
+  askH: 'Có câu hỏi trước khi đăng ký?',
+  askP: 'Nhắn trực tiếp cho đội ngũ. Người thật trả lời, bằng ngôn ngữ của bạn.',
+  fContact: 'Zalo / WhatsApp / WeChat (không bắt buộc)',
+  fContactPh: 'Để chúng tôi liên hệ nhanh hơn',
+  fWhen: 'Khi nào bạn có thể đi?',
+  whenOpts: ['Trong 3 tháng', 'Sau 3–6 tháng', 'Sau 6–12 tháng', 'Chưa chắc chắn'],
+  fFace: 'Lộ mặt trong nội dung',
+  faceOpts: ['Thoải mái', 'Một phần (không cận cảnh)', 'Chưa quyết định'],
+  fConsult: 'Nếu không được chọn, tôi muốn nhận tư vấn thông thường và báo giá bằng văn bản.',
+  faq2: [
+    ['Vé máy bay và khách sạn có được bao gồm không?', 'Tùy theo từng đề nghị. Thư đề nghị bằng văn bản liệt kê điều trị, lưu trú và vé máy bay theo từng dòng để bạn biết rõ trước khi cam kết.'],
+    ['Tôi có phải lộ mặt hoặc quay quá trình điều trị không?', 'Không. Bạn chọn những gì mình thoải mái chia sẻ và điều đó được ghi trong thỏa thuận. Chúng tôi không yêu cầu nội dung so sánh trước và sau.'],
+  ],
+  clinicLine: 'Bạn là phòng khám muốn tiếp đón người mẫu K-LONGEVITY?',
+  clinicLink: 'Liên hệ bộ phận đối tác',
+}
+
+const xZh: ModelExtra = {
+  castH: '正在开放的甄选',
+  castP: '目前开放三个方向，按收到申请的先后顺序审核。',
+  castOpen: '开放中 · 滚动审核',
+  castBtn: '申请这个方向',
+  castDeadline: '截止日期 {d}',
+  castClinic: '合作诊所',
+  planH: '没有入选？你依然有所收获。',
+  planP: '大多数申请者不会入选为模特。只要在表单中勾选相应选项，你仍然可以作为普通访客使用 K-LONGEVITY 的服务。',
+  planL: ['用中文沟通你真正想改善的问题。', '在做任何决定之前，先拿到合作诊所的书面报价。', '没有义务，也不会催促你预约。'],
+  trustH: '谁在运营这次甄选',
+  trustL: [
+    'IDEAFIRST Co., Ltd. 是在首尔特别市注册的外国患者招揽机构（注册号 {no}）。',
+    '合作诊所均为持有执照的韩国医疗机构，并在本网站实名列出。',
+    '申请、审核和入选，都不需要向 K-LONGEVITY 支付任何费用。',
+  ],
+  trustCert: '查看注册证书',
+  trustClinics: '查看合作诊所',
+  askH: '申请前有疑问？',
+  askP: '直接联系团队，由真人用中文回复。',
+  fContact: '微信 / WhatsApp（选填）',
+  fContactPh: '方便我们更快联系你',
+  fWhen: '你什么时候可以出行？',
+  whenOpts: ['3个月内', '3–6个月后', '6–12个月后', '还不确定'],
+  fFace: '内容中是否露脸',
+  faceOpts: ['可以', '部分露出（不拍特写）', '尚未决定'],
+  fConsult: '如果没有入选，我希望获得普通咨询和书面报价。',
+  faq2: [
+    ['机票和酒店包含在内吗？', '视具体邀约而定。书面邀约会逐项列明项目、住宿和机票，让你在承诺之前就清楚。'],
+    ['必须露脸或拍摄项目过程吗？', '不需要。由你决定愿意展示什么，并写入协议。我们不要求做术前术后对比。'],
+  ],
+  clinicLine: '您是希望接待 K-LONGEVITY 模特的诊所吗？',
+  clinicLink: '联系合作团队',
+}
+
+const xKo: ModelExtra = {
+  castH: '모집 중인 캐스팅',
+  castP: '현재 세 가지 트랙을 모집합니다. 지원서는 접수 순서대로 검토합니다.',
+  castOpen: '모집 중 · 상시 검토',
+  castBtn: '이 트랙에 지원',
+  castDeadline: '마감 {d}',
+  castClinic: '제휴 병원',
+  planH: '선발되지 않아도 얻는 것이 있습니다.',
+  planP: '지원자 대부분은 모델로 선발되지 않습니다. 지원서에서 항목을 선택하시면 일반 방문객으로 케이롱제비티를 이용하실 수 있습니다.',
+  planL: ['실제로 개선하고 싶은 부분에 대한 모국어 상담.', '결정하기 전에 받는 제휴 병원의 서면 견적.', '의무도, 예약 권유도 없습니다.'],
+  trustH: '이 선발을 운영하는 곳',
+  trustL: [
+    '(주)아이디어퍼스트는 서울특별시에 등록된 외국인환자 유치사업자입니다(등록번호 {no}).',
+    '제휴 병원은 면허를 가진 한국 의료기관이며 이 사이트에 실명으로 소개되어 있습니다.',
+    '지원, 검토, 선발 어느 단계에서도 케이롱제비티에 비용을 내지 않습니다.',
+  ],
+  trustCert: '등록증 보기',
+  trustClinics: '제휴 병원 보기',
+  askH: '지원 전에 궁금한 점이 있나요?',
+  askP: '팀에 바로 메시지를 보내 주세요. 사람이 직접, 모국어로 답합니다.',
+  fContact: 'WhatsApp / WeChat / Zalo (선택)',
+  fContactPh: '더 빨리 연락드리기 위해',
+  fWhen: '언제 방문할 수 있나요?',
+  whenOpts: ['3개월 이내', '3–6개월 후', '6–12개월 후', '아직 미정'],
+  fFace: '콘텐츠에서 얼굴 공개',
+  faceOpts: ['가능', '부분 공개(클로즈업 제외)', '미정'],
+  fConsult: '선발되지 않으면 일반 상담과 서면 견적을 받고 싶습니다.',
+  faq2: [
+    ['항공권과 숙박도 포함되나요?', '제안마다 다릅니다. 서면 제안서에 시술, 숙박, 항공을 항목별로 적어 드리므로 결정 전에 알 수 있습니다.'],
+    ['얼굴이나 시술 과정을 꼭 공개해야 하나요?', '아닙니다. 공개 범위는 본인이 정하고 계약서에 적습니다. 시술 전후 비교는 요청하지 않습니다.'],
+  ],
+  clinicLine: '케이롱제비티 모델을 맞이하고 싶은 병원이신가요?',
+  clinicLink: '파트너팀에 문의',
+}
+
+const EXTRA: Partial<Record<Lang, ModelExtra>> = { en: xEn, vi: xVi, zh: xZh, ko: xKo }
+export const modelExtra = (l: Lang): ModelExtra => EXTRA[l] || xEn

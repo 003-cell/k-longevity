@@ -231,6 +231,8 @@ inquiries.post('/partner-apply', async (c) => {
 // channel = "플랫폼 · 계정 · 팔로워 구간", market = 관심 트랙
 const M_FOLLOWERS = ['<10k', '10k-50k', '50k-200k', '200k-1m', '1m+']
 const M_AREAS = ['skin', 'aesthetic', 'longevity', 'open']
+const M_WHEN = ['0-3m', '3-6m', '6-12m', 'unsure']
+const M_FACE = ['full', 'partial', 'undecided']
 inquiries.post('/model-apply', async (c) => {
   let body: any
   try { body = await c.req.json() } catch { return c.json({ ok: false, error: 'bad_request' }, 400) }
@@ -245,7 +247,11 @@ inquiries.post('/model-apply', async (c) => {
     country: clean(body?.country, 120),
     channel: [clean(body?.platform, 40), handle, M_FOLLOWERS.includes(followers) ? followers : ''].filter(Boolean).join(' · ').slice(0, 300),
     market: M_AREAS.includes(area) ? area : 'open',
-    msg: clean(body?.msg, 2500),
+    msg: [
+      clean(body?.msg, 2500),
+      // 추가 항목은 별도 칼럼 없이 메시지 끝에 붙여 저장합니다.
+      '[' + ['travel: ' + (M_WHEN.includes(clean(body?.when, 12)) ? clean(body?.when, 12) : '-'), 'face: ' + (M_FACE.includes(clean(body?.face, 12)) ? clean(body?.face, 12) : '-'), 'consult-if-not-selected: ' + (body?.consult ? 'yes' : 'no'), 'messenger: ' + (clean(body?.contact, 120) || '-')].join(' | ') + ']',
+    ].filter(Boolean).join('\n').slice(0, 3000),
     lang: clean(body?.lang, 8),
     page: clean(body?.page, 300),
   }

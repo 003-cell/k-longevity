@@ -8,7 +8,7 @@ import HOME_T from './i18n/home.json'
 import { CONTACT } from './contact'
 import type { Lang } from './i18n'
 import { PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
-import { MODEL_AREAS, MODEL_FOLLOWERS, MODEL_LANGS, MODEL_PLATFORMS, hasModelTr, modelCopy } from './models'
+import { CASTINGS, MODEL_AREAS, MODEL_FACE, MODEL_FOLLOWERS, MODEL_LANGS, MODEL_PLATFORMS, MODEL_WHEN, hasModelTr, modelCopy, modelExtra } from './models'
 
 export const SITE = 'https://www.k-longevity.com'
 export const SITE_NAME = 'K-LONGEVITY'
@@ -1361,6 +1361,29 @@ const MODEL_CSS = `<style>
 .mform .mbtn{width:100%}
 .mmsg{margin:16px 0 0;font-size:15.5px;font-weight:600}
 .mmsg.err{color:#9A3324}
+.mcast{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mcast article{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:#fff;display:flex;flex-direction:column}
+.mcast em{font-style:normal;font-size:12px;font-weight:600;color:#2F6B4F;background:#E8F2EC;border-radius:99px;padding:4px 11px;align-self:flex-start}
+.mcast em:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#2F6B4F;margin-right:7px;vertical-align:middle}
+.mcast h3{font-family:'Jost',serif;font-weight:500;font-size:26px;margin:16px 0 8px}
+.mcast p{font-size:15px;line-height:1.6;color:#4E4540;margin:0 0 6px;flex:1}
+.mcast small{display:block;font-size:13px;color:var(--stone);margin:6px 0 0}
+.mcast a.go{margin-top:18px;font-weight:700;text-decoration:none;color:var(--clay-deep);border-top:1px solid var(--line);padding-top:14px}
+.mcast a.go:after{content:' →'}
+.mplan{display:grid;grid-template-columns:1fr 1fr;gap:44px;background:var(--paper);border-radius:20px;padding:44px}
+.mplan h2{margin-bottom:14px}.mplan p{font-size:16px;color:#4E4540;margin:0}
+.mplan ul{margin:0;padding:0;list-style:none}
+.mplan li{padding:14px 0 14px 30px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+.mplan li:before{content:'✓';position:absolute;left:0;color:#2F6B4F;font-weight:700}
+.mtrust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 20px;padding:0;list-style:none}
+.mtrust li{border-top:2px solid var(--ink);padding-top:16px;font-size:15.5px;line-height:1.6}
+.mlinks a{display:inline-block;margin:0 18px 8px 0;font-weight:600;font-size:15px}
+.mask{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.mask b{display:block;font-size:17px;margin-bottom:4px}.mask p{font-size:14.5px;color:#4E4540;margin:0 0 14px}
+.mask a,.mask button{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;margin:0 8px 8px 0;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+.mask a:hover,.mask button:hover{border-color:var(--clay)}
+.mclin{max-width:1120px;margin:56px auto 0;padding:0 24px;font-size:15px;color:#4E4540}
+@media(max-width:900px){.mcast,.mtrust{grid-template-columns:1fr}.mplan{grid-template-columns:1fr;gap:20px;padding:28px 22px}}
 .mnote{max-width:1120px;margin:40px auto 0;padding:0 24px 64px;font-size:12.5px;color:var(--stone)}
 .msticky{display:none}
 [dir=rtl] .mband li{padding-left:0;padding-right:18px}
@@ -1391,7 +1414,7 @@ export function modelsPage(lang: Lang = 'en'): string {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      mainEntity: [...c.faq, ...modelExtra(L).faq2].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
     {
       '@context': 'https://schema.org',
@@ -1404,10 +1427,26 @@ export function modelsPage(lang: Lang = 'en'): string {
   ]
   const opt = (vals: readonly string[], labels: readonly string[]) => vals.map((v, i) => `<option value="${esc(v)}">${esc(labels[i] ?? v)}</option>`).join('')
   const js = `(function(){var f=document.getElementById('mform');if(!f)return;var m=document.getElementById('mmsg');var OK=${JSON.stringify(c.ok)},FAIL=${JSON.stringify(c.fail.split('{email}').join(CONTACT.email))};
-var st=document.querySelector('.msticky');if(st){var tick=function(){var a=f.getBoundingClientRect();st.classList.toggle('on',window.scrollY>500&&a.top>window.innerHeight)};window.addEventListener('scroll',tick,{passive:true});tick()}
+document.querySelectorAll('[data-track]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('m-area');if(s)s.value=a.getAttribute('data-track')})});document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy');try{navigator.clipboard.writeText(v);b.textContent=v+' ✓'}catch(e){}})});var st=document.querySelector('.msticky');if(st){var tick=function(){var a=f.getBoundingClientRect();st.classList.toggle('on',window.scrollY>500&&a.top>window.innerHeight)};window.addEventListener('scroll',tick,{passive:true});tick()}
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.lang=${JSON.stringify(L)};d.page=location.pathname;
 fetch('/api/model-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})}).catch(function(){return false}).then(function(ok){m.hidden=false;m.className='mmsg'+(ok?'':' err');m.textContent=ok?OK:FAIL;if(ok){f.reset();f.querySelectorAll('input,select,textarea,button').forEach(function(x){x.disabled=true})}else{b.disabled=false}})})})();`
   const whoImg = ['p-en', 'p-vi', 'p-zh']
+  const x = modelExtra(L)
+  const faqAll = [...c.faq, ...x.faq2]
+  // 모집 공고: 확정된 공고(CASTINGS)가 있으면 그것을, 없으면 트랙별 상시 접수 3건을 보여 줍니다.
+  const tracks = ['skin', 'aesthetic', 'longevity'] as const
+  const slots = CASTINGS.length ? CASTINGS.filter((k) => k.track !== 'open') : tracks.map((tk) => ({ track: tk } as { track: (typeof tracks)[number]; clinic?: string; deadline?: string }))
+  const castHtml = slots
+    .map((k) => {
+      const i = tracks.indexOf(k.track as (typeof tracks)[number])
+      const [name, blurb] = c.areas[i < 0 ? 0 : i]
+      const cl = k.clinic ? CLINICS.find((q) => q.slug === k.clinic) : undefined
+      return `<article><em>${esc(x.castOpen)}</em><h3>${esc(name)}</h3><p>${esc(blurb)}</p>${cl ? `<small>${esc(x.castClinic)}: <a href="${langPath(L, '/clinics/' + cl.slug)}">${esc(cl.name)}</a></small>` : ''}${k.deadline ? `<small>${esc(x.castDeadline.split('{d}').join(fmtDateL(k.deadline, L)))}</small>` : ''}<a class="go" href="#apply" data-track="${k.track}">${esc(x.castBtn)}</a></article>`
+    })
+    .join('')
+  const wa = CONTACT.whatsapp ? `<a href="https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hi K-LONGEVITY, I have a question about Model Casting.')}" target="_blank" rel="noopener">WhatsApp</a>` : ''
+  const wc = CONTACT.wechatId ? `<button type="button" data-copy="${esc(CONTACT.wechatId)}">WeChat: ${esc(CONTACT.wechatId)}</button>` : ''
+  const askHtml = `<div class="mask"><b>${esc(x.askH)}</b><p>${esc(x.askP)}</p>${wa}${wc}<a href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Model Casting')}">${esc(CONTACT.email)}</a></div>`
   return `${head({ title: c.title, desc: c.desc, path, lang: L, alts: modelAlts(), image: img + 'hero.webp', extra: ld.map(jsonld).join('\n') + MODEL_CSS })}
 <body${bodyCls(L)}>
 ${headerL(L)}
@@ -1420,14 +1459,17 @@ ${headerL(L)}
 <div class="moffer">${c.offer.map(([b, s], i) => `<div><i>0${i + 1}</i><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div></section>
 <section class="msec"><h2>${esc(c.whoH)}</h2><p class="sub">${esc(c.whoP)}</p>
 <div class="mwho">${c.who.map(([b, s], i) => `<figure><img src="${img}${whoImg[i]}.webp" width="800" height="1000" alt="" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(s)}</span></figcaption></figure>`).join('')}</div></section>
-<section class="msec"><div class="msplit"><img src="${img}creator.webp" width="1200" height="800" alt="" loading="lazy">
-<div><h2>${esc(c.areaH)}</h2><ul class="mareas">${c.areas.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ul></div></div></section>
+<section class="msec" id="castings"><h2>${esc(x.castH)}</h2><p class="sub">${esc(x.castP)}</p><div class="mcast">${castHtml}</div></section>
 <section class="msec" id="how"><h2>${esc(c.stepH)}</h2><p class="sub"></p>
 <ol class="msteps">${c.steps.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ol></section>
 <section class="mband"><img src="${img}seoul.webp" width="1200" height="800" alt="" loading="lazy">
 <div class="in"><h2>${esc(c.ruleH)}</h2><ul>${rules.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
-<section class="msec mfaq"><h2>${esc(c.faqH)}</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
-<section class="msec" id="apply"><div class="mapply"><div><p class="mk" style="color:var(--clay)">${esc(c.kicker)}</p><h2>${esc(c.formH)}</h2><p class="sub">${esc(c.formP)}</p></div>
+<section class="msec"><div class="mplan"><div><h2>${esc(x.planH)}</h2><p>${esc(x.planP)}</p></div><ul>${x.planL.map((v) => `<li>${esc(v)}</li>`).join('')}</ul></div></section>
+<section class="msec"><div class="msplit"><img src="${img}creator.webp" width="1200" height="800" alt="" loading="lazy">
+<div><h2>${esc(x.trustH)}</h2><ul class="mareas">${x.trustL.map((v) => `<li><span>${esc(v.split('{no}').join(REG.no))}</span></li>`).join('')}</ul>
+<p class="mlinks" style="margin-top:18px"><a href="${REG.cert}" target="_blank" rel="noopener">${esc(x.trustCert)}</a><a href="${langPath(L, '/clinics')}">${esc(x.trustClinics)}</a></p></div></div></section>
+<section class="msec mfaq"><h2>${esc(c.faqH)}</h2>${faqAll.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="msec" id="apply"><div class="mapply"><div><p class="mk" style="color:var(--clay)">${esc(c.kicker)}</p><h2>${esc(c.formH)}</h2><p class="sub">${esc(c.formP)}</p>${askHtml}</div>
 <form class="mform" id="mform">
 <div class="row"><div><label for="m-name">${esc(c.fName)}</label><input id="m-name" name="name" required maxlength="120" autocomplete="name"></div>
 <div><label for="m-email">${esc(c.fEmail)}</label><input id="m-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
@@ -1436,12 +1478,17 @@ ${headerL(L)}
 <label for="m-handle">${esc(c.fHandle)}</label><input id="m-handle" name="handle" required maxlength="250" placeholder="${esc(c.fHandlePh)}">
 <div class="row"><div><label for="m-fol">${esc(c.fFollowers)}</label><select id="m-fol" name="followers" required>${opt(MODEL_FOLLOWERS, c.followers)}</select></div>
 <div><label for="m-area">${esc(c.fArea)}</label><select id="m-area" name="area" required>${opt(MODEL_AREAS, c.areaOpts)}</select></div></div>
+<div class="row"><div><label for="m-when">${esc(x.fWhen)}</label><select id="m-when" name="when">${opt(MODEL_WHEN, x.whenOpts)}</select></div>
+<div><label for="m-face">${esc(x.fFace)}</label><select id="m-face" name="face">${opt(MODEL_FACE, x.faceOpts)}</select></div></div>
+<label for="m-contact">${esc(x.fContact)}</label><input id="m-contact" name="contact" maxlength="120" placeholder="${esc(x.fContactPh)}">
 <label for="m-msg">${esc(c.fMsg)}</label><textarea id="m-msg" name="msg" rows="4" maxlength="2500" placeholder="${esc(c.fMsgPh)}"></textarea>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk" style="margin-bottom:0"><input type="checkbox" name="consult" value="1" checked><span>${esc(x.fConsult)}</span></label>
 <label class="chk"><input type="checkbox" name="agree" value="1" required><span>${esc(c.agree)}</span></label>
 <button class="mbtn dark" type="submit">${esc(c.submit)}</button>
 <p class="mmsg" id="mmsg" role="status" hidden></p>
 </form></div></section>
+<p class="mclin">${esc(x.clinicLine)} <a href="${partnersPath(L)}">${esc(x.clinicLink)}</a></p>
 <p class="mnote">${esc(c.imgNote)}</p>
 <div class="msticky"><a href="#apply">${esc(c.cta)}</a></div>
 </main>
