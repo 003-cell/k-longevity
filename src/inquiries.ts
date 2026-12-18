@@ -152,3 +152,84 @@ inquiries.delete('/admin/inquiries/:id', async (c) => {
   await db.prepare('DELETE FROM inquiries WHERE id = ?').bind(id).run()
   return c.json({ ok: true })
 })
+
+// ── K-LONGEVITY Crew (파트너) 지원서 ──
+// - POST /api/partner-apply            지원서 저장 (공개)
+// - GET  /api/admin/partners           지원서 목록 (관리자 인증)
+const P_TYPES = ['creator', 'agency', 'travel', 'interpreter', 'clinic', 'community', 'other']
+const P_SCHEMA = `CREATE TABLE IF NOT EXISTS partner_applications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts TEXT NOT NULL,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  country TEXT,
+  ptype TEXT,
+  channel TEXT,
+  market TEXT,
+  msg TEXT,
+  lang TEXT,
+  page TEXT,
+  ip_country TEXT,
+  status TEXT DEFAULT 'new'
+)`
+let pSchemaReady = false
+async function ensurePartnerSchema(db: D1Database) {
+  if (pSchemaReady) return
+  await db.prepare(P_SCHEMA).run()
+  pSchemaReady = true
+}
+
+inquiries.post('/partner-apply', async (c) => {
+  let body: any
+  try { body = await c.req.json() } catch { return c.json({ ok: false, error: 'bad_request' }, 400) }
+  if (clean(body?.website, 200)) return c.json({ ok: true })
+
+  const ptype = clean(body?.ptype, 20)
+  const rec = {
+    name: clean(body?.name, 120),
+    email: clean(body?.email, 200),
+    country: clean(body?.country, 120),
+    ptype: P_TYPES.includes(ptype) ? ptype : 'other',
+    channel: clean(body?.channel, 300),
+    market: clean(body?.market, 200),
+    msg: clean(body?.msg, 3000),
+    lang: clean(body?.lang, 8),
+    page: clean(body?.page, 300),
+  }
+  if (!rec.name || !EMAIL_RE.test(rec.email) || !body?.agree) return c.json({ ok: false, error: 'invalid' }, 400)
+
+  const db = c.env.DB
+  if (!db) return c.json({ ok: false, error: 'storage_unavailable' }, 503)
+  const ipCountry = clean(c.req.header('cf-ipcountry'), 4)
+  try {
+    await ensurePartnerSchema(db)
+    await db
+      .prepare('INSERT INTO partner_applications (ts,name,email,country,ptype,channel,market,msg,lang,page,ip_country) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(new Date().toISOString(), rec.name, rec.email, rec.country, rec.ptype, rec.channel, rec.market, rec.msg, rec.lang, rec.page, ipCountry)
+      .run()
+  } catch (e) {
+    console.error('partner insert failed', e)
+    return c.json({ ok: false, error: 'storage_failed' }, 500)
+  }
+
+  // 휴대폰 푸시: 이름·이메일·내용은 보내지 않고 유형과 국가만 보냅니다.
+  const topic = c.env.NOTIFY_NTFY_TOPIC
+  if (topic) {
+    const where = [rec.ptype, rec.country || ipCountry, rec.lang].filter(Boolean).join(' / ')
+    const p = fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
+      method: 'POST',
+      headers: { Title: 'K-LONGEVITY: new Crew application', Tags: 'handshake', Priority: 'default' },
+      body: 'New Crew (partner) application' + (where ? ' (' + where + ')' : '') + '.',
+    }).catch(() => {})
+    try { c.executionCtx.waitUntil(p) } catch { await p }
+  }
+  return c.json({ ok: true })
+})
+
+inquiries.get('/admin/partners', async (c) => {
+  const db = c.env.DB
+  if (!db) return c.json({ ok: false, error: 'storage_unavailable' }, 503)
+  await ensurePartnerSchema(db)
+  const { results } = await db.prepare('SELECT id,ts,name,email,country,ptype,channel,market,msg,lang,page,ip_country,status FROM partner_applications ORDER BY id DESC LIMIT 2000').all()
+  return c.json({ ok: true, items: results })
+})

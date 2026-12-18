@@ -138,3 +138,10 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - **강남 지도** (`mapBlock`): 구글 지도 임베드(키 없이 `output=embed`) + 병원·호텔·관광지 목록(이름으로 구글 지도 검색). 목록은 `src/content/questions.ts` 의 `HOTELS`, `SIGHTS`. 호텔·관광지는 제휴가 아니라고 표시합니다. 호텔 이름이 바뀌면 목록만 고치면 됩니다.
 - **가장 많이 묻는 질문** (`questionsBlock`): `src/content/questions.ts` 의 `QUESTIONS` 5개. 주간 아티클 작업 때 함께 갱신합니다.
 - 주의: 홈에 블록을 끼워 넣을 때는 `String.replace(자리, () => 블록)` 처럼 함수로 넣습니다(블록 안의 `$'` 가 특수 패턴으로 해석되는 문제 방지).
+
+## K-LONGEVITY Crew · 파트너 모집 페이지 (2026-12-19)
+- **경로**: `/partners` (영어), `/ko/partners` `/zh/partners` `/ja/partners` `/vi/partners`. 번역이 없는 언어(mn, ar, th)는 `/partners` 로 302. `/crew` → `/partners` 301. 사이트맵·llms.txt·모든 페이지 푸터에 연결.
+- **문구**: `src/partners.ts` (언어별 한 묶음). 언어를 추가하려면 같은 모양으로 한 묶음을 더하고 `PARTNER_LANGS` 에 넣습니다.
+- **원칙(수정 시 유지)**: 수수료율·수익·환자 수를 약속하지 않음. 환자 상담·병원 소개·계약은 등록 유치사업자인 (주)아이디어퍼스트가 수행한다고 명시. 크루는 의료 상담·결과 약속·전후 사진·후기 게시를 하지 않음. 조건은 서면 계약으로만 정함.
+- **지원서 저장**: `POST /api/partner-apply` → D1 `partner_applications` (첫 저장 시 자동 생성). 조회는 `GET /api/admin/partners` (관리자 인증). 관리자 화면 표에는 아직 연결하지 않았습니다.
+- **알림**: `NOTIFY_NTFY_TOPIC` 이 있으면 유형·국가만 담은 푸시가 갑니다(이름·이메일·내용 제외).

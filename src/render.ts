@@ -7,6 +7,7 @@ import { HL, LANGS, LANG_NAMES, clinicTr, fmtDateL, isLang, langPath, t, widgetD
 import HOME_T from './i18n/home.json'
 import { CONTACT } from './contact'
 import type { Lang } from './i18n'
+import { PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
 
 export const SITE = 'https://www.k-longevity.com'
 export const SITE_NAME = 'K-LONGEVITY'
@@ -243,7 +244,7 @@ const headerL = (lang: Lang, switchPath?: string) => `<header class="site"><div 
 
 const footerL = (lang: Lang, ctx = '') => `<footer class="site"><div class="wrap wide">
 <p class="reg"><b>${esc(t(lang, 'h_reg_short'))}</b> &middot; ${esc(t(lang, 'h_reg_no_l'))} ${REG.no} &middot; <a href="${REG.cert}" target="_blank" rel="noopener">${esc(t(lang, 'h_reg_cert'))}</a><br>${esc(t(lang, 'h_reg_co'))}${lang === 'ko' ? '' : ' ' + REG.companyKo} &middot; ${esc(t(lang, 'h_reg_rep_l'))} ${esc(t(lang, 'h_reg_rep'))} &middot; ${esc(t(lang, 'h_reg_addr'))}</p>
-&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="${langPath(lang, '/articles')}">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
+&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="${langPath(lang, '/articles')}">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="${partnersPath(lang)}">${esc(partnerCopy(lang).nav)}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
 <script src="/kl-ui.js" defer${ctx ? ` data-ctx="${esc(ctx)}"` : ''}></script>`
 
 const siteHeader = headerL('en')
@@ -445,6 +446,7 @@ export function sitemapXml(list: Article[], homeLastmod: string): string {
 ${LANGS.map((l) => `<url><loc>${SITE}${homePath(l)}</loc><lastmod>${homeLastmod}</lastmod><changefreq>weekly</changefreq><priority>${l === 'en' ? '1.0' : '0.8'}</priority>${[...LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${HL[x]}" href="${SITE}${homePath(x)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`].join('')}</url>`).join('\n')}
 ${multi('/articles', list[0]?.date || homeLastmod, '0.9')}
 ${multi('/clinics', latest, '0.9')}
+${partnersSitemap()}
 ${CLINICS.map((c) => multi('/clinics/' + c.slug, c.verified, '0.8')).join('\n')}
 ${list.map((a) => { const ls = aLangs(a); const al = [...ls.map((x) => `<xhtml:link rel="alternate" hreflang="${HL[x]}" href="${SITE}${langPath(x, '/articles/' + a.slug)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/articles/${a.slug}"/>`].join(''); return ls.map((l) => `<url><loc>${SITE}${langPath(l, '/articles/' + a.slug)}</loc><lastmod>${a.updated}</lastmod><changefreq>monthly</changefreq><priority>${l === 'en' ? '0.8' : '0.6'}</priority>${al}</url>`).join('\n') }).join('\n')}
 </urlset>`
@@ -480,6 +482,7 @@ ${[...BEST, ...CHECKED].map((c) => `- [${c.name}${c.nameKo ? ` (${c.nameKo})` : 
 ${list.map((a) => `- [${a.title}](${SITE}/articles/${a.slug}): ${a.description}`).join('\n')}
 
 ## Other
+- [K-LONGEVITY Crew (partner programme)](${SITE}/partners): How creators, agencies, travel companies, interpreters and overseas clinics apply to work with K-LONGEVITY. No income is promised; terms are set by written agreement.
 - [Patient statistics (official annual data)](${SITE}/#news): Foreign patient statistics from Korea's Ministry of Health and Welfare and KHIDI.
 - [RSS feed](${SITE}/feed.xml)
 - [Sitemap](${SITE}/sitemap.xml)
@@ -1149,4 +1152,113 @@ export function klBootstrap(): string {
     ]),
   )
   return 'window.KL=' + JSON.stringify({ ui: widgetDict(), cards, contact: CONTACT }) + ';\n'
+}
+
+// ───────── K-LONGEVITY Crew (파트너 모집) ─────────
+// 번역이 있는 언어(PARTNER_LANGS)만 해당 언어 주소가 있고, 나머지는 영어(/partners)로 연결됩니다.
+export const PARTNERS_UPDATED = '2026-12-19'
+// function 선언(호이스팅): 모듈 초기화 때 footerL 이 먼저 호출됩니다.
+export function partnersPath(lang: Lang): string {
+  return hasPartnerTr(lang) ? langPath(lang, '/partners') : '/partners'
+}
+const partnerAlts = () => [...PARTNER_LANGS.map((l) => ({ hl: HL[l], href: langPath(l, '/partners') })), { hl: 'x-default', href: '/partners' }]
+const partnersSitemap = () =>
+  PARTNER_LANGS.map(
+    (l) =>
+      `<url><loc>${SITE}${langPath(l, '/partners')}</loc><lastmod>${PARTNERS_UPDATED}</lastmod><changefreq>monthly</changefreq><priority>${l === 'en' ? '0.8' : '0.6'}</priority>${partnerAlts()
+        .map((a) => `<xhtml:link rel="alternate" hreflang="${a.hl}" href="${SITE}${a.href}"/>`)
+        .join('')}</url>`,
+  ).join('\n')
+
+const PARTNER_CSS = `<style>
+h1,.plead,.pwho span{word-break:keep-all}
+.pk{font-size:12px;letter-spacing:.18em;font-weight:600;color:var(--clay)}
+.plead{font-size:18px;color:#4E4540;margin:0 0 30px;max-width:640px}
+.pbtn{display:inline-block;background:var(--clay);color:#fff!important;padding:13px 28px;border-radius:99px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.pbtn:hover{background:var(--clay-deep)}
+.psec{margin:52px 0 0}
+.psec h2{font-family:'Jost',Georgia,serif;font-size:28px;line-height:1.25;font-weight:600;margin:0 0 16px}
+.pwho{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pwho div{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+.pwho b{display:block;font-size:16px;margin-bottom:4px}
+.pwho span{font-size:14.5px;color:#4E4540;line-height:1.55;display:block}
+.ptwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.psec ul,.psec ol{margin:0 0 0 20px;font-size:16px}
+.psec li{margin-bottom:8px}
+.prule{background:var(--paper);border-left:4px solid var(--clay);border-radius:6px;padding:22px 24px}
+.prule h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-family:inherit;color:var(--pine)}
+.prule li{font-size:15px}
+.pform{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff}
+.pform label{display:block;font-size:13px;font-weight:600;color:var(--pine);margin:16px 0 6px}
+.pform input,.pform select,.pform textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 13px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.pform input:focus,.pform select:focus,.pform textarea:focus{outline:2px solid var(--clay);outline-offset:1px}
+.pform .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;margin:18px 0}
+.pform .chk input{width:auto;margin-top:5px}
+.pform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pmsg{margin:16px 0 0;font-size:15.5px;font-weight:600}
+.pmsg.err{color:#9A3324}
+[dir=rtl] .prule{border-left:0;border-right:4px solid var(--clay)}
+@media(max-width:600px){.pform{padding:20px}.pform .row{grid-template-columns:1fr}}
+</style>`
+
+export function partnersPage(lang: Lang = 'en'): string {
+  const L: Lang = hasPartnerTr(lang) ? lang : 'en'
+  const c = partnerCopy(L)
+  const path = langPath(L, '/partners')
+  const rules = c.rules.map((r) => r.split('{no}').join(REG.no))
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: c.h1,
+      description: c.desc,
+      url: SITE + path,
+      inLanguage: HL[L],
+      dateModified: PARTNERS_UPDATED,
+      publisher,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t(L, 'crumb_home'), item: SITE + homePath(L) },
+        { '@type': 'ListItem', position: 2, name: c.nav, item: SITE + path },
+      ],
+    },
+  ]
+  const js = `(function(){var f=document.getElementById('pform');if(!f)return;var m=document.getElementById('pmsg');var OK=${JSON.stringify(c.ok)},FAIL=${JSON.stringify(c.fail.split('{email}').join(CONTACT.email))};
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.lang=${JSON.stringify(L)};d.page=location.pathname;
+fetch('/api/partner-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})}).catch(function(){return false}).then(function(ok){m.hidden=false;m.className='pmsg'+(ok?'':' err');m.textContent=ok?OK:FAIL;if(ok){f.reset();f.querySelectorAll('input,select,textarea,button').forEach(function(x){x.disabled=true})}else{b.disabled=false}})})})();`
+  return `${head({ title: c.title, desc: c.desc, path, lang: L, alts: partnerAlts(), extra: ld.map(jsonld).join('\n') + PARTNER_CSS })}
+<body${bodyCls(L)}>
+${headerL(L)}
+<main><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="${homePath(L)}">${esc(t(L, 'crumb_home'))}</a> / ${esc(c.nav)}</nav>
+<p class="pk">${esc(c.kicker)}</p>
+<h1>${esc(c.h1)}</h1>
+<p class="plead">${esc(c.lead)}</p>
+<a class="pbtn" href="#apply">${esc(c.formH)}</a>
+<section class="psec"><h2>${esc(c.whoH)}</h2><div class="pwho">${c.who.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div></section>
+<section class="psec ptwo"><div><h2>${esc(c.doH)}</h2><ul>${c.doL.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h2>${esc(c.weH)}</h2><ul>${c.weL.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
+<section class="psec"><h2>${esc(c.stepH)}</h2><ol>${c.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
+<section class="psec prule"><h2>${esc(c.ruleH)}</h2><ul>${rules.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+<section class="psec" id="apply"><h2>${esc(c.formH)}</h2><p class="meta">${esc(c.formP)}</p>
+<form class="pform" id="pform">
+<div class="row"><div><label for="p-name">${esc(c.fName)}</label><input id="p-name" name="name" required maxlength="120" autocomplete="name"></div>
+<div><label for="p-email">${esc(c.fEmail)}</label><input id="p-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
+<div class="row"><div><label for="p-country">${esc(c.fCountry)}</label><input id="p-country" name="country" maxlength="120"></div>
+<div><label for="p-type">${esc(c.fType)}</label><select id="p-type" name="ptype" required>${PARTNER_TYPES.map((v, i) => `<option value="${v}">${esc(c.types[i])}</option>`).join('')}</select></div></div>
+<label for="p-channel">${esc(c.fChannel)}</label><input id="p-channel" name="channel" maxlength="300" placeholder="${esc(c.fChannelPh)}">
+<label for="p-market">${esc(c.fMarket)}</label><input id="p-market" name="market" maxlength="200">
+<label for="p-msg">${esc(c.fMsg)}</label><textarea id="p-msg" name="msg" rows="4" maxlength="3000"></textarea>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" name="agree" value="1" required><span>${esc(c.agree)}</span></label>
+<button class="pbtn" type="submit">${esc(c.submit)}</button>
+<p class="pmsg" id="pmsg" role="status" hidden></p>
+</form></section>
+</div></main>
+${footerL(L, 'K-LONGEVITY Crew')}
+<script>${js}</script>
+</body></html>`
 }
