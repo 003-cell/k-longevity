@@ -9,6 +9,7 @@ export const visa: Article = {
   updated: '2026-11-30',
   category: 'Visa & Travel',
   readMins: 6,
+  cover: { src: '/static/articles/korea-medical-visa-c-3-3-g-1-10-guide.webp', alt: 'Illustration of a passport, an approval stamp and a plane' },
   keywords: ['Korea medical visa', 'C-3-3 visa', 'G-1-10 visa', 'medical tourism Korea visa', 'Korea visa for treatment'],
   takeaways: [
     'Korea has two medical-tourism visas: C-3-3 for treatment and travel of 90 days or less, and G-1-10 for long-term treatment or recuperation of up to one year.',

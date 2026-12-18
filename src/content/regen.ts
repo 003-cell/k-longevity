@@ -9,6 +9,7 @@ export const regen: Article = {
   updated: '2026-11-30',
   category: 'Stem Cell & Regenerative',
   readMins: 7,
+  cover: { src: '/static/articles/korea-stem-cell-law-regenerative-medicine-treatment-2025.webp', alt: 'Illustration of cells of different sizes' },
   keywords: ['Korea stem cell treatment law', 'advanced regenerative medicine Korea', 'ARMT Korea', 'Advanced Regenerative Bio Act', 'stem cell therapy Korea safety'],
   takeaways: [
     'Korea\'s Advanced Regenerative Bio Act was enacted in 2019, amended in February 2024, and the amendment took effect in February 2025.',

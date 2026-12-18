@@ -73,6 +73,17 @@ th{background:var(--paper)}
 .card h3{font-family:'Jost',Georgia,serif;font-size:24px;line-height:1.25;margin:6px 0 8px;font-weight:600}
 .card p{font-size:15px;color:#4E4540;margin:0 0 8px}
 .card .m{font-size:12.5px;color:var(--stone)}
+.card .thumb{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;background:var(--paper)}
+.card.has-thumb{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+@media(max-width:640px){.card.has-thumb{grid-template-columns:1fr;gap:14px}}
+figure.cover{margin:0 0 30px}
+figure.cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;background:var(--paper)}
+article figure.fig{margin:26px 0 30px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+article figure.fig{overflow-x:auto}
+article figure.fig svg,article figure.fig img{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+article figure.fig svg{min-width:440px}
+article figure.fig figcaption{font-size:13.5px;color:var(--stone);margin-top:12px;line-height:1.5}
+@media(max-width:640px){article figure.fig{padding:12px 10px 10px;margin-left:-6px;margin-right:-6px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--pine);text-decoration:none}
 a.chip:hover{border-color:var(--clay)}
@@ -246,14 +257,19 @@ const aV = (a: Article, lang: Lang): ArticleTr => (lang !== 'en' && a.tr && a.tr
 const aPath = (a: Article, lang: Lang) => (hasTr(a, lang) ? langPath(lang, '/articles/' + a.slug) : '/articles/' + a.slug)
 const aLangs = (a: Article) => LANGS.filter((l) => hasTr(a, l))
 
+const coverAlt = (a: Article, lang: Lang) => (lang !== 'en' && a.tr && a.tr[lang] && a.tr[lang].coverAlt) || (a.cover ? a.cover.alt : '')
+const coverImg = (a: Article, lang: Lang, cls: string, lazy = true, style = '') =>
+  a.cover ? `<img class="${cls}" src="${esc(a.cover.src)}" alt="${esc(coverAlt(a, lang))}" width="1200" height="630"${lazy ? ' loading="lazy"' : ''} decoding="async"${style ? ` style="${style}"` : ''}>` : ''
+
 const card = (a: Article, lang: Lang = 'en') => {
   const v = aV(a, lang)
-  return `<a class="card" href="${aPath(a, lang)}">
+  return `<a class="card${a.cover ? ' has-thumb' : ''}" href="${aPath(a, lang)}">
+${coverImg(a, lang, 'thumb')}<div>
 <span class="cat">${esc(v.category)}</span>${hasTr(a, lang) ? '' : ` <span class="badge public">${esc(t(lang, 'a_en_only'))}</span>`}
 <h3>${esc(v.title)}</h3>
 <p>${esc(v.description)}</p>
 <span class="m">${esc(fmtDateL(a.date, lang))} &middot; ${esc(t(lang, 'a_min', { n: a.readMins }))}</span>
-</a>`
+</div></a>`
 }
 
 export function articlePage(a: Article, others: Article[], lang: Lang = 'en'): string {
@@ -272,6 +288,7 @@ export function articlePage(a: Article, others: Article[], lang: Lang = 'en'): s
       inLanguage: HL[lang],
       mainEntityOfPage: url,
       keywords: a.keywords.join(', '),
+      ...(a.cover ? { image: SITE + a.cover.src } : {}),
       author: publisher,
       publisher,
     },
@@ -294,7 +311,7 @@ export function articlePage(a: Article, others: Article[], lang: Lang = 'en'): s
   const langs = aLangs(a)
   const altLinks = [...langs.map((l) => ({ hl: HL[l], href: langPath(l, '/articles/' + a.slug) })), { hl: 'x-default', href: '/articles/' + a.slug }]
   const upd = fmtDateL(a.updated, lang)
-  return `${head({ title: `${v.title} | ${SITE_NAME}`, desc: v.description, path, type: 'article', extra: ld.map(jsonld).join('\n'), published: a.date, modified: a.updated, lang, alts: altLinks })}
+  return `${head({ title: `${v.title} | ${SITE_NAME}`, desc: v.description, path, type: 'article', extra: ld.map(jsonld).join('\n'), published: a.date, modified: a.updated, lang, alts: altLinks, image: a.cover ? a.cover.src : undefined })}
 <body${bodyCls(lang)}>
 ${headerL(lang, '/articles/' + a.slug)}
 <main><div class="wrap">
@@ -305,6 +322,7 @@ ${headerL(lang, '/articles/' + a.slug)}
 <p class="meta">${esc(t(lang, 'a_by'))} &middot; ${esc(t(lang, 'a_published'))} <time datetime="${a.date}">${esc(fmtDateL(a.date, lang))}</time> &middot; ${esc(t(lang, 'a_updated'))} <time datetime="${a.updated}">${esc(upd)}</time> &middot; ${esc(t(lang, 'a_min', { n: a.readMins }))}</p>
 ${langs.length > 1 ? `<p class="alangs">${langs.map((l) => (l === lang ? `<b>${LANG_NAMES[l]}</b>` : `<a href="${langPath(l, '/articles/' + a.slug)}" hreflang="${HL[l]}">${LANG_NAMES[l]}</a>`)).join(' &middot; ')}</p>` : ''}
 ${lang === 'en' ? '' : `<p class="ainote">${esc(t(lang, 'a_translated'))}</p>`}
+${a.cover ? `<figure class="cover">${coverImg(a, lang, '', false)}</figure>` : ''}
 <section class="takeaways" aria-label="${esc(t(lang, 'key_takeaways'))}"><h2>${esc(t(lang, 'key_takeaways'))}</h2><ul>${v.takeaways.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 ${v.body}
 <section class="faq" aria-label="${esc(t(lang, 'c_faq'))}"><h2>${esc(t(lang, 'c_faq'))}</h2>
@@ -370,6 +388,7 @@ ${list
   .map((a) => {
     const v = aV(a, lang)
     return `<a class="guide-card" href="${aPath(a, lang)}">
+${coverImg(a, lang, '', true, 'display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;margin:0 0 16px')}
 <span class="bc-type" style="margin:0">${esc(v.category)}</span>
 <h3>${esc(v.title)}</h3>
 <p>${esc(v.description)}</p>

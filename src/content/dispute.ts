@@ -9,6 +9,7 @@ export const dispute: Article = {
   updated: '2026-12-22',
   category: 'Safety & Hospitals',
   readMins: 6,
+  cover: { src: '/static/articles/medical-dispute-mediation-korea-foreign-patients-k-medi.webp', alt: 'Illustration of a balance scale and a document' },
   keywords: [
     'medical dispute Korea foreigner',
     'K-MEDI mediation',

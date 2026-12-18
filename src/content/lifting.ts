@@ -9,6 +9,7 @@ export const lifting: Article = {
   updated: '2026-12-18',
   category: 'Dermatology',
   readMins: 6,
+  cover: { src: '/static/articles/ultherapy-vs-thermage-korea-ultrasound-radiofrequency-lifting.webp', alt: 'Illustration of a skin cross-section with focused ultrasound points on one side and broad radiofrequency heating on the other' },
   keywords: [
     'Ultherapy vs Thermage',
     'HIFU lifting Korea',

@@ -40,6 +40,7 @@
 - 경로: `/articles`, `/articles/:slug`, `/sitemap.xml`, `/feed.xml`, `/robots.txt`(AI 크롤러 허용), `/llms.txt`
 - 알 수 없는 경로는 404 반환
 - 새 글 추가 → `main` 병합 시 자동 배포 (공개 시점은 `date`로 제어)
+- 이미지: 글마다 대표 이미지(`cover`, `public/static/articles/<slug>.webp`, `scripts/make_article_covers.py` 로 생성한 글자 없는 자체 제작 일러스트)와 본문 도해(`<figure class="fig">` 인라인 SVG, 번역본에도 포함). 실제 시술·환자·병원 사진은 쓰지 않음. 규칙은 `docs/ARTICLE_PLAYBOOK.md` 3-1
 
 ## URL 구조
 | 경로 | 설명 |

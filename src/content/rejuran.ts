@@ -9,6 +9,7 @@ export const rejuran: Article = {
   updated: '2026-12-16',
   category: 'Dermatology',
   readMins: 5,
+  cover: { src: '/static/articles/rejuran-polynucleotide-salmon-dna-injections-korea-evidence-safety.webp', alt: 'Illustration of a DNA double helix and a droplet' },
   keywords: ['Rejuran Korea', 'polynucleotide injection', 'salmon DNA skin booster', 'PDRN vs PN', 'Rejuran side effects', 'Rejuran FDA status'],
   takeaways: [
     'Polynucleotide (PN) injections such as Rejuran are purified fish-derived DNA fragments injected into the skin. In Korea, PN is designated as a medical device, according to a 2025 review in Pharmaceutics.',

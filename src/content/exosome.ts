@@ -9,6 +9,7 @@ export const exosome: Article = {
   updated: '2026-12-17',
   category: 'Dermatology',
   readMins: 6,
+  cover: { src: '/static/articles/exosome-skin-treatment-korea-approved-safe.webp', alt: 'Illustration of a cell releasing small vesicles' },
   keywords: ['exosome treatment Korea', 'exosome skin booster safety', 'are exosomes FDA approved', 'exosome injection Korea', 'exosome microneedling'],
   takeaways: [
     'Exosome skin treatments are not approved medicines. The US FDA states that there are currently no FDA-approved exosome products, and a 2024 regulatory review reported that Korea had approved no medicinal exosome product.',
