@@ -153,7 +153,7 @@ html[lang="ar"] .pillar .tag, html[lang="th"] .pillar .tag{letter-spacing:.06em}
 
 /* Footer */
 footer{background:var(--ink);color:rgba(255,255,255,.7);padding:72px 0 44px;font-size:13.5px}
-.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
 .f-top img{height:60px;width:auto;filter:invert(1) brightness(1.6);margin-bottom:18px}
 .f-top h5{color:var(--ivory);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
 .f-top a{display:block;padding:5px 0;opacity:.75}
@@ -162,7 +162,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:72px 0 44px;font
 .copy{margin-top:26px;font-size:12px;color:rgba(255,255,255,.4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .adm-dot{opacity:.35;cursor:pointer}
 .adm-dot:hover{opacity:.9;color:var(--clay)}
+@media(max-width:1080px){.f-top{grid-template-columns:1fr 1fr 1fr}.f-top>div:first-child{grid-column:1/-1}}
 @media(max-width:860px){.f-top{grid-template-columns:1fr 1fr}}
+html[lang=ko] .f-reg .co-ko{display:none}
 
 /* ══════════ ADMIN ══════════ */
 #admin{display:none;position:fixed;inset:0;z-index:1000;background:#F5F2EB;overflow-y:auto;font-family:'Figtree','Noto Sans KR',sans-serif}
@@ -727,13 +729,19 @@ html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
         <a href="/partners">Crew · Partners</a>
       </div>
       <div>
+        <h5>Model</h5>
+        <a href="/model" data-lp="/model">Model Casting</a>
+        <a href="/model#castings" data-lp="/model#castings">Open Castings</a>
+        <a href="/model#apply" data-lp="/model#apply">Apply</a>
+      </div>
+      <div>
         <h5>Contact</h5>
         <a class="cfg-email-link" href="mailto:ko.longevity@gmail.com"><span class="cfg-email">ko.longevity@gmail.com</span></a>
         <a href="https://ideafirst.co.kr" target="_blank" rel="noopener">ideafirst.co.kr</a>
         <a data-i18n="ci_locv" style="cursor:default"></a>
       </div>
     </div>
-    <p class="f-reg"><b data-wi18n="h_reg_short">Registered Foreign Patient Attraction Agency (Seoul)</b> &middot; <span data-wi18n="h_reg_no_l">Registration No.</span> A-2026-01-01-07273 &middot; <span data-wi18n="h_reg_valid_l">Valid</span> 2026-09-23 – 2029-09-22 &middot; <a href="/static/brand/registration-certificate.webp" target="_blank" rel="noopener" data-wi18n="h_reg_cert">View registration certificate</a><br><span data-wi18n="h_reg_co">IDEAFIRST Co., Ltd.</span> (주)아이디어퍼스트 &middot; <span data-wi18n="h_reg_rep_l">Representative</span> <span data-wi18n="h_reg_rep">Noah Yun</span> &middot; <span data-wi18n="h_reg_addr">6F, 602 Yeongdong-daero, Gangnam-gu, Seoul, Republic of Korea</span></p>
+    <p class="f-reg"><b data-wi18n="h_reg_short">Registered Foreign Patient Attraction Agency (Seoul)</b> &middot; <span data-wi18n="h_reg_no_l">Registration No.</span> A-2026-01-01-07273 &middot; <span data-wi18n="h_reg_valid_l">Valid</span> 2026-09-23 – 2029-09-22 &middot; <a href="/static/brand/registration-certificate.webp" target="_blank" rel="noopener" data-wi18n="h_reg_cert">View registration certificate</a><br><span data-wi18n="h_reg_co">IDEAFIRST Co., Ltd.</span> <span class="co-ko">(주)아이디어퍼스트</span> &middot; <span data-wi18n="h_reg_rep_l">Representative</span> <span data-wi18n="h_reg_rep">Noah Yun</span> &middot; <span data-wi18n="h_reg_addr">6F, 602 Yeongdong-daero, Gangnam-gu, Seoul, Republic of Korea</span></p>
     <p class="disclaimer" data-i18n="ft_disclaimer"></p>
     <div class="copy">
       <span>© 2026 IDEAFIRST · K-LONGEVITY. All Rights Reserved.</span>
