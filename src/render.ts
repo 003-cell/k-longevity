@@ -9,7 +9,7 @@ import { CONTACT } from './contact'
 import type { Lang } from './i18n'
 import { PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
 import { CREATOR_CATEGORY, PLAN_SLUG_HINTS, creatorCopy } from './creators'
-import { ELLA_CSS, ELLA_IMG, ELLA_LANGS, ELLA_UPDATED, FILMS, ellaCopy, hasEllaTr } from './goods'
+import { ELLA_FIX, ELLA_IMG, ELLA_LANGS, ELLA_UPDATED, FILMS, ellaCopy, ellaCss, hasEllaTr } from './goods'
 import { CASTINGS, MODEL_AREAS, MODEL_FACE, MODEL_FOLLOWERS, MODEL_LANGS, MODEL_PLATFORMS, MODEL_WHEN, hasModelTr, modelCopy, modelExtra } from './models'
 
 export const SITE = 'https://www.k-longevity.com'
@@ -1592,9 +1592,10 @@ function ellaSitemap() {
 export function ellaPage(lang: Lang = 'en'): string {
   const L: Lang = hasEllaTr(lang) ? lang : 'en'
   const c = ellaCopy(L)
+  const F = ELLA_FIX
   const path = langPath(L, '/goods/ella')
   const img = ELLA_IMG
-  const other: Lang = L === 'en' ? 'ko' : 'en'
+  const allNotes = F.notes.flat()
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebPage', name: c.title, description: c.desc, url: SITE + path, inLanguage: HL[L], dateModified: ELLA_UPDATED, publisher },
     {
@@ -1605,8 +1606,9 @@ export function ellaPage(lang: Lang = 'en'): string {
       description: c.desc,
       image: [SITE + img + 'special-edition.webp', SITE + img + 'gift-edition.webp'],
       brand: { '@type': 'Brand', name: 'ELLA by K-LONGEVITY' },
-      size: '50 mL',
+      size: F.volume,
       url: SITE + path,
+      additionalProperty: F.notes.map((n, i) => ({ '@type': 'PropertyValue', name: c.tiers[i], value: n.join(', ') })),
     },
     {
       '@context': 'https://schema.org',
@@ -1617,49 +1619,53 @@ export function ellaPage(lang: Lang = 'en'): string {
       ],
     },
   ]
-  const films = FILMS.map((f) => {
-    const [k, name, sub] = c.films[f.key]
+  const films = FILMS.map((f, i) => {
+    const label = F.filmLabel[f.key]
+    const name = F.filmName[f.key]
     return `<figure class="efilm erv"><button type="button" class="eyt" data-yt="${f.id}" aria-label="${esc(c.play + ': ' + name)}" style="background-image:url(https://i.ytimg.com/vi/${f.id}/hqdefault.jpg),url(${img}film-${f.key}.webp)"><span class="pl"></span></button>
-<figcaption><div><em>${esc(k)}</em><b>${esc(name)}</b><span>${esc(sub)}</span></div><a href="https://youtu.be/${f.id}" target="_blank" rel="noopener">YouTube &#8599;</a></figcaption></figure>`
+<figcaption><div><em>${esc(label)}</em><b>${esc(name)}</b><span>${esc(c.filmSubs[i])}</span></div><a href="https://youtu.be/${f.id}" target="_blank" rel="noopener">YouTube &#8599;</a></figcaption></figure>`
   }).join('')
   const js = `(function(){document.querySelectorAll('.eyt').forEach(function(b){var id=b.getAttribute('data-yt');var im=new Image();im.onload=function(){if(im.naturalWidth>320)b.style.backgroundImage='url('+im.src+'),'+b.style.backgroundImage};im.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.innerHTML='';b.appendChild(f)},{once:true})});
 var r=document.querySelectorAll('.erv');if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){io.observe(e)});
 var v=document.querySelector('.estory video');if(v&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))){v.removeAttribute('autoplay');v.pause()}})();`
-  return `${head({ title: c.title, desc: c.desc, path, lang: L, alts: ellaAlts(), image: img + 'film-origin.webp', type: 'product', extra: ld.map(jsonld).join('\n') + ELLA_CSS })}
+  return `${head({ title: c.title, desc: c.desc, path, lang: L, alts: ellaAlts(), image: img + 'film-origin.webp', type: 'product', extra: ld.map(jsonld).join('\n') + ellaCss(L) })}
 <body class="ella">
 <header class="ebar"><div class="in">
 <a class="wm" href="${path}" aria-label="ELLA by K-LONGEVITY"><b>ella</b><i>BY K-LONGEVITY</i></a>
-<nav><a class="hm" href="#story">${esc(c.navStory)}</a><a class="hm" href="#films">${esc(c.navFilms)}</a><a class="hm" href="#edition">${esc(c.navEdition)}</a><a class="lg" href="${langPath(other, '/goods/ella')}" hreflang="${HL[other]}" onclick="try{localStorage.setItem('kl_lang','${other}')}catch(e){}">${other === 'ko' ? '한국어' : 'EN'}</a><a href="${homePath(L)}">${esc(c.back)} &#8599;</a></nav>
+<nav><a class="hm" href="#story">${esc(c.nav[0])}</a><a class="hm" href="#films">${esc(c.nav[1])}</a><a class="hm" href="#edition">${esc(c.nav[2])}</a>${langSwitch(L, '/goods/ella')}<a class="hm" href="${homePath(L)}">${esc(c.back)} &#8599;</a></nav>
 </div></header>
 <main>
 <section class="ehero egrain"><div class="in">
-<div><p class="ek">${esc(c.kicker)}</p><h1>ella</h1><p class="by">By K-Longevity</p>
-<p class="tg">${esc(c.tagline)}</p><p class="ts">${esc(c.taglineSub)}</p>
+<div><p class="ek">${esc(F.kicker)}</p><h1>ella</h1><p class="by">By K-Longevity</p>
+<p class="tg" dir="ltr">${esc(F.tagline)}</p><p class="ts">${esc(c.taglineSub)}</p>
 <div class="ebtns"><a class="ebtn" href="#films">${esc(c.cta1)}</a><a class="ebtn gh" href="#story">${esc(c.cta2)}</a></div></div>
-<div class="eshot"><img src="${img}special-edition.webp" width="1122" height="1402" alt="ELLA by K-LONGEVITY Special Edition, 50 mL" fetchpriority="high"></div>
+<div class="eshot"><img src="${img}special-edition.webp" width="1122" height="1402" alt="ELLA by K-LONGEVITY Special Edition, ${F.volume}" fetchpriority="high"></div>
 </div></section>
-<section class="ecamp"><div class="in erv"><p class="ek">${esc(c.campaignK)}</p><p class="sc" aria-hidden="true">I love you</p><h2>${esc(c.campaign)}</h2><p class="s">${esc(c.campaignSub)}</p></div></section>
+<section class="ecamp"><div class="in erv"><p class="ek">${esc(F.eyebrow.campaign)}</p><p class="sc" aria-hidden="true">${esc(F.script)}</p><h2 dir="ltr">${esc(F.campaign)}</h2><p class="s">${esc(c.campaignSub)}</p></div></section>
 <section class="esec" style="padding-top:0"><div class="in">
-<div class="ehead erv"><div><p class="ek">${esc(c.essenceK)}</p><h2>${esc(c.essenceH)}</h2></div><p>${esc(c.essenceP)}</p></div>
-<div class="evals">${c.values.map(([b, s, f]) => `<figure class="erv"><img src="${img}${f}.webp" width="960" height="1200" alt="" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(s)}</span></figcaption></figure>`).join('')}</div>
+<div class="ehead erv"><div><p class="ek">${esc(F.eyebrow.essence)}</p><h2>${esc(c.essenceH)}</h2></div><p>${esc(c.essenceP)}</p></div>
+<div class="evals">${F.values.map((b, i) => `<figure class="erv"><img src="${img}${F.valueImg[i]}.webp" width="960" height="1200" alt="" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(c.valueSubs[i])}</span></figcaption></figure>`).join('')}</div>
 </div></section>
 <section class="estory egrain" id="story" style="margin-top:34px"><video autoplay muted loop playsinline preload="metadata" poster="${img}story.webp" aria-hidden="true"><source src="${img}story.mp4" type="video/mp4"></video>
-<div class="in"><div class="tx erv"><p class="ek">${esc(c.storyK)}</p><h2>${esc(c.storyH)}</h2>${c.story.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="sg" aria-hidden="true">${esc(c.storySign)}</p></div></div></section>
+<div class="in"><div class="tx erv"><p class="ek">${esc(F.eyebrow.story)}</p><h2 dir="ltr">${esc(F.storyH)}</h2>${c.story.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="sg" aria-hidden="true">${esc(F.sign)}</p></div></div></section>
+<section class="escent egrain" id="scent"><img class="bg" src="${img}scent.webp" width="1600" height="900" alt="" loading="lazy">
+<div class="in erv"><p class="ek">${esc(F.eyebrow.scent)}</p><h2>${esc(c.scentH)}</h2><p class="sub">${esc(c.scentP)}</p>
+<dl class="enotes">${F.notes.map((n, i) => `<div><dt>${esc(c.tiers[i])}</dt>${n.map((x) => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl></div></section>
 <section class="esec" id="films"><div class="in">
-<div class="ehead erv"><div><p class="ek">${esc(c.filmsK)}</p><h2>${esc(c.filmsH)}</h2></div><p>${esc(c.filmsP)}</p></div>
+<div class="ehead erv"><div><p class="ek">${esc(F.eyebrow.films)}</p><h2>${esc(c.filmsH)}</h2></div><p>${esc(c.filmsP)}</p></div>
 <div class="efilms">${films}</div>
 </div></section>
 <section class="esec eed" id="edition"><div class="in">
-<div class="ehead erv"><div><p class="ek">${esc(c.editionK)}</p><h2>${esc(c.editionH)}</h2></div><p>${esc(c.editionP)}</p></div>
+<div class="ehead erv"><div><p class="ek">${esc(F.eyebrow.edition)}</p><h2>${esc(c.editionH)}</h2></div><p>${esc(c.editionP)}</p></div>
 <div class="eedg">
-<figure class="erv"><img src="${img}special-edition.webp" width="1122" height="1402" alt="ELLA Special Edition" loading="lazy"><figcaption>${esc(c.editions[0][0])}<span>${esc(c.editions[0][1])}</span></figcaption></figure>
-<figure class="erv"><img src="${img}gift-edition.webp" width="1122" height="1402" alt="ELLA Gift Edition" loading="lazy"><figcaption>${esc(c.editions[1][0])}<span>${esc(c.editions[1][1])}</span></figcaption></figure>
-<dl class="especs erv">${c.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<figure class="erv"><img src="${img}special-edition.webp" width="1122" height="1402" alt="ELLA Special Edition" loading="lazy"><figcaption>${esc(F.editions[0])}<span>${esc(c.editionSubs[0])}</span></figcaption></figure>
+<figure class="erv"><img src="${img}gift-edition.webp" width="1122" height="1402" alt="ELLA Gift Edition" loading="lazy"><figcaption>${esc(F.editions[1])}<span>${esc(c.editionSubs[1])}</span></figcaption></figure>
+<dl class="especs erv"><div><dt>${esc(c.specKeys[0])}</dt><dd dir="ltr">${esc(F.volume)}</dd></div>${c.specVals.map((v, i) => `<div><dt>${esc(c.specKeys[i + 1])}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>${esc(F.eyebrow.scent)}</dt><dd dir="ltr">${esc(allNotes.join(' · '))}</dd></div></dl>
 </div></div></section>
 <section class="eband"><img src="${img}texture.webp" width="1600" height="900" alt="" loading="lazy"></section>
 <section class="esec egift"><div class="in">
 <img class="erv" src="${img}poster.webp" width="1122" height="1402" alt="ELLA by K-LONGEVITY campaign poster" loading="lazy">
-<div class="erv"><p class="ek">${esc(c.giftK)}</p><h2>${esc(c.giftH)}</h2><p>${esc(c.giftP)}</p>
+<div class="erv"><p class="ek">${esc(F.eyebrow.gift)}</p><h2>${esc(c.giftH)}</h2><p>${esc(c.giftP)}</p>
 <div class="ebtns"><a class="ebtn dk" href="mailto:${CONTACT.email}?subject=${encodeURIComponent('ELLA by K-LONGEVITY')}">${esc(c.giftCta)}</a><a class="ebtn ln" href="${homePath(L)}">${esc(c.giftCta2)}</a></div></div>
 </div></section>
 <p class="enote">${esc(c.note)}</p>
