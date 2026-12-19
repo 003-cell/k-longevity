@@ -152,3 +152,11 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - **Films**: YouTube IDs in `FILMS` (`src/goods.ts`), loaded only on click (youtube-nocookie).
 - **Images** (`public/static/goods/ella/`): `special-edition`, `gift-edition`, `poster`, `film-*` are supplied brand assets. `trust`, `belonging`, `memory`, `texture`, `story.mp4`/`story.webp` are staged visuals made with Higgsfield (noted on the page).
 - **Not on the page on purpose**: fragrance notes, price, purchase flow, ingredients (not provided). The page is not linked from the main nav/footer yet.
+
+### ELLA 8개 언어 · 향 노트 (2026-12-19 업데이트)
+- **언어**: en, ko, ja, zh, mn, vi, ar(RTL), th. `ELLA_LANGS`(`src/goods.ts`)에 모두 등록, hreflang·사이트맵 포함. 상단 언어 선택 메뉴는 사이트 공통 `langSwitch`.
+- **번역 구조**: 브랜드 고정 문구(로고, `A scent to remember.`, 캠페인 카피, 필름 제목, 에디션 이름, **향 노트**)는 `ELLA_FIX` 에 영어로 한 번만 두고, 번역이 필요한 문장만 언어별 `Copy` 객체에 둡니다. 언어 추가 = `Copy` 객체 하나 추가 + `ELLA_LANGS` 에 코드 추가.
+- **향 노트**: Top = Black Pepper · Mint · Pine Sap / Heart = Spices · Smoky Balsam · Pine / Base = Guaiacwood · Labdanum · Glowing Embers. 모든 언어에서 영어 표기(병·패키지와 동일). 단계 이름(톱/하트/베이스)만 번역. Product JSON-LD 의 `additionalProperty` 로도 발행.
+- **향 섹션**: `#scent` (`.escent`), 배경 이미지 `scent.webp` (Higgsfield 제작 연출 이미지).
+- **RTL(ar)**: `<html dir="rtl">` + 논리 속성(`text-align:end`, `border-inline-start`, `padding-inline-start`). 영어 고정 문구와 `50 mL`, 향 노트 나열에는 `dir="ltr"` 을 넣어 문장부호 위치가 틀어지지 않게 했습니다.
+- **서체**: 제목은 Playfair Display + 언어별 Noto Serif(ko/ja/zh/th/ar). vi·mn 은 Playfair Display 가 직접 지원.
