@@ -46,6 +46,7 @@
 - 글 1편 = `src/content/<짧은이름>.ts` 1개 (`Article` 타입, `src/types.ts`). `src/content/index.ts` 의 `ALL_ARTICLES` 에 등록.
 - `slug` 는 영어 소문자와 하이픈. `date`/`updated` 는 `YYYY-MM-DD`. 7편의 `date` 는 **가장 늦은 기존 글 날짜와 내일(KST) 중 더 늦은 날부터 하루씩**.
 - 번역: `tr: { ko: {...}, ja: {...}, zh: {...}, mn: {...}, vi: {...}, ar: {...}, th: {...} }` (`ArticleTr`: title, description, category, takeaways, body, faq). 본문 HTML 구조와 링크는 그대로 두고 글자만 옮깁니다. 의학 용어는 각 언어의 통용 표기를 쓰고, 확신이 없으면 영어를 괄호로 병기합니다. 번역이 없는 언어는 자동으로 영어 원문으로 연결됩니다.
+- 원고 방식(2026-12-19부터 선택 가능): `scripts/articles/<짧은이름>/en.json` 과 `<언어>.json`(번역)을 쓰고 `python3 scripts/build_articles.py` 로 `src/content/<짧은이름>.ts` 를 만듭니다. 본문의 `{{FIG}}` 자리에 도해가 들어가며, 도해는 글자만 원고에 두므로 번역본에도 같은 도해가 자동으로 들어갑니다(폭 340, 휴대폰에서 가로 스크롤 없음, 아랍어 오른쪽 정렬). 이렇게 만든 글은 `.ts` 를 직접 고치지 말고 원고를 고친 뒤 다시 생성합니다.
 - 분량이 모자라면 영어 7편을 먼저 완성하고, 번역은 zh → ja → ko → vi → th → mn → ar 순서로 가능한 만큼 넣은 뒤 PR 설명에 빠진 것을 적습니다.
 
 ## 3-1. 이미지 (모든 글에 필수)
