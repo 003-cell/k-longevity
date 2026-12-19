@@ -9,6 +9,7 @@ import { CONTACT } from './contact'
 import type { Lang } from './i18n'
 import { PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
 import { CREATOR_CATEGORY, PLAN_SLUG_HINTS, creatorCopy } from './creators'
+import { ELLA_CSS, ELLA_IMG, ELLA_LANGS, ELLA_UPDATED, FILMS, ellaCopy, hasEllaTr } from './goods'
 import { CASTINGS, MODEL_AREAS, MODEL_FACE, MODEL_FOLLOWERS, MODEL_LANGS, MODEL_PLATFORMS, MODEL_WHEN, hasModelTr, modelCopy, modelExtra } from './models'
 
 export const SITE = 'https://www.k-longevity.com'
@@ -450,6 +451,7 @@ ${multi('/articles', list[0]?.date || homeLastmod, '0.9')}
 ${multi('/clinics', latest, '0.9')}
 ${partnersSitemap()}
 ${modelsSitemap()}
+${ellaSitemap()}
 ${creatorsSitemap()}
 ${CLINICS.map((c) => multi('/clinics/' + c.slug, c.verified, '0.8')).join('\n')}
 ${list.map((a) => { const ls = aLangs(a); const al = [...ls.map((x) => `<xhtml:link rel="alternate" hreflang="${HL[x]}" href="${SITE}${langPath(x, '/articles/' + a.slug)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/articles/${a.slug}"/>`].join(''); return ls.map((l) => `<url><loc>${SITE}${langPath(l, '/articles/' + a.slug)}</loc><lastmod>${a.updated}</lastmod><changefreq>monthly</changefreq><priority>${l === 'en' ? '0.8' : '0.6'}</priority>${al}</url>`).join('\n') }).join('\n')}
@@ -489,6 +491,7 @@ ${list.map((a) => `- [${a.title}](${SITE}/articles/${a.slug}): ${a.description}`
 - [K-LONGEVITY Crew (partner programme)](${SITE}/partners): How creators, agencies, travel companies, interpreters and overseas clinics apply to work with K-LONGEVITY. No income is promised; terms are set by written agreement.
 - [Seoul for Creators](${SITE}/creators): Guides for creators visiting Seoul: timing a clinic visit around a concert, festival or shoot, disclosing sponsored treatment, and what Korean medical advertising law allows.
 - [K-LONGEVITY Model Casting](${SITE}/model): Open casting for creators and influencers. Selected models receive a sponsored programme at partner clinics in Seoul and a contracted fee; scope and fee are set only in a written agreement, treatment depends on a doctor's assessment, and all content must be disclosed as sponsored.
+- [ELLA by K-LONGEVITY (goods)](${SITE}/goods/ella): The signature fragrance of K-LONGEVITY, a 50 mL gift edition for overseas guests and partners, with its product film and origin film. A fragrance with no medical purpose.
 - [Patient statistics (official annual data)](${SITE}/#news): Foreign patient statistics from Korea's Ministry of Health and Welfare and KHIDI.
 - [RSS feed](${SITE}/feed.xml)
 - [Sitemap](${SITE}/sitemap.xml)
@@ -1569,5 +1572,99 @@ ${plan.length ? `<h2 style="margin-top:36px">${esc(c.secPlan)}</h2>${plan.map((a
 <a href="${modelsPath(lang)}" style="display:inline-block;background:var(--clay);color:#fff;padding:13px 26px;border-radius:99px;font-weight:700;text-decoration:none">${esc(c.cta)}</a></div>
 </div></main>
 ${footerL(lang, 'Seoul for Creators')}
+</body></html>`
+}
+
+// ── K-LONGEVITY Goods: ELLA (시그니처 향수) ──
+// function 선언(호이스팅): 사이트맵에서 먼저 호출됩니다.
+function ellaAlts() {
+  return [...ELLA_LANGS.map((l) => ({ hl: HL[l], href: langPath(l, '/goods/ella') })), { hl: 'x-default', href: '/goods/ella' }]
+}
+function ellaSitemap() {
+  return ELLA_LANGS.map(
+    (l) =>
+      `<url><loc>${SITE}${langPath(l, '/goods/ella')}</loc><lastmod>${ELLA_UPDATED}</lastmod><changefreq>monthly</changefreq><priority>${l === 'en' ? '0.7' : '0.5'}</priority>${ellaAlts()
+        .map((a) => `<xhtml:link rel="alternate" hreflang="${a.hl}" href="${SITE}${a.href}"/>`)
+        .join('')}</url>`,
+  ).join('\n')
+}
+
+export function ellaPage(lang: Lang = 'en'): string {
+  const L: Lang = hasEllaTr(lang) ? lang : 'en'
+  const c = ellaCopy(L)
+  const path = langPath(L, '/goods/ella')
+  const img = ELLA_IMG
+  const other: Lang = L === 'en' ? 'ko' : 'en'
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: c.title, description: c.desc, url: SITE + path, inLanguage: HL[L], dateModified: ELLA_UPDATED, publisher },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: 'ELLA by K-LONGEVITY',
+      category: 'Fragrance',
+      description: c.desc,
+      image: [SITE + img + 'special-edition.webp', SITE + img + 'gift-edition.webp'],
+      brand: { '@type': 'Brand', name: 'ELLA by K-LONGEVITY' },
+      size: '50 mL',
+      url: SITE + path,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t(L, 'crumb_home'), item: SITE + homePath(L) },
+        { '@type': 'ListItem', position: 2, name: c.crumb + ' · ELLA', item: SITE + path },
+      ],
+    },
+  ]
+  const films = FILMS.map((f) => {
+    const [k, name, sub] = c.films[f.key]
+    return `<figure class="efilm erv"><button type="button" class="eyt" data-yt="${f.id}" aria-label="${esc(c.play + ': ' + name)}" style="background-image:url(https://i.ytimg.com/vi/${f.id}/hqdefault.jpg),url(${img}film-${f.key}.webp)"><span class="pl"></span></button>
+<figcaption><div><em>${esc(k)}</em><b>${esc(name)}</b><span>${esc(sub)}</span></div><a href="https://youtu.be/${f.id}" target="_blank" rel="noopener">YouTube &#8599;</a></figcaption></figure>`
+  }).join('')
+  const js = `(function(){document.querySelectorAll('.eyt').forEach(function(b){var id=b.getAttribute('data-yt');var im=new Image();im.onload=function(){if(im.naturalWidth>320)b.style.backgroundImage='url('+im.src+'),'+b.style.backgroundImage};im.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.innerHTML='';b.appendChild(f)},{once:true})});
+var r=document.querySelectorAll('.erv');if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){io.observe(e)});
+var v=document.querySelector('.estory video');if(v&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))){v.removeAttribute('autoplay');v.pause()}})();`
+  return `${head({ title: c.title, desc: c.desc, path, lang: L, alts: ellaAlts(), image: img + 'film-origin.webp', type: 'product', extra: ld.map(jsonld).join('\n') + ELLA_CSS })}
+<body class="ella">
+<header class="ebar"><div class="in">
+<a class="wm" href="${path}" aria-label="ELLA by K-LONGEVITY"><b>ella</b><i>BY K-LONGEVITY</i></a>
+<nav><a class="hm" href="#story">${esc(c.navStory)}</a><a class="hm" href="#films">${esc(c.navFilms)}</a><a class="hm" href="#edition">${esc(c.navEdition)}</a><a class="lg" href="${langPath(other, '/goods/ella')}" hreflang="${HL[other]}" onclick="try{localStorage.setItem('kl_lang','${other}')}catch(e){}">${other === 'ko' ? '한국어' : 'EN'}</a><a href="${homePath(L)}">${esc(c.back)} &#8599;</a></nav>
+</div></header>
+<main>
+<section class="ehero egrain"><div class="in">
+<div><p class="ek">${esc(c.kicker)}</p><h1>ella</h1><p class="by">By K-Longevity</p>
+<p class="tg">${esc(c.tagline)}</p><p class="ts">${esc(c.taglineSub)}</p>
+<div class="ebtns"><a class="ebtn" href="#films">${esc(c.cta1)}</a><a class="ebtn gh" href="#story">${esc(c.cta2)}</a></div></div>
+<div class="eshot"><img src="${img}special-edition.webp" width="1122" height="1402" alt="ELLA by K-LONGEVITY Special Edition, 50 mL" fetchpriority="high"></div>
+</div></section>
+<section class="ecamp"><div class="in erv"><p class="ek">${esc(c.campaignK)}</p><p class="sc" aria-hidden="true">I love you</p><h2>${esc(c.campaign)}</h2><p class="s">${esc(c.campaignSub)}</p></div></section>
+<section class="esec" style="padding-top:0"><div class="in">
+<div class="ehead erv"><div><p class="ek">${esc(c.essenceK)}</p><h2>${esc(c.essenceH)}</h2></div><p>${esc(c.essenceP)}</p></div>
+<div class="evals">${c.values.map(([b, s, f]) => `<figure class="erv"><img src="${img}${f}.webp" width="960" height="1200" alt="" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(s)}</span></figcaption></figure>`).join('')}</div>
+</div></section>
+<section class="estory egrain" id="story" style="margin-top:34px"><video autoplay muted loop playsinline preload="metadata" poster="${img}story.webp" aria-hidden="true"><source src="${img}story.mp4" type="video/mp4"></video>
+<div class="in"><div class="tx erv"><p class="ek">${esc(c.storyK)}</p><h2>${esc(c.storyH)}</h2>${c.story.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="sg" aria-hidden="true">${esc(c.storySign)}</p></div></div></section>
+<section class="esec" id="films"><div class="in">
+<div class="ehead erv"><div><p class="ek">${esc(c.filmsK)}</p><h2>${esc(c.filmsH)}</h2></div><p>${esc(c.filmsP)}</p></div>
+<div class="efilms">${films}</div>
+</div></section>
+<section class="esec eed" id="edition"><div class="in">
+<div class="ehead erv"><div><p class="ek">${esc(c.editionK)}</p><h2>${esc(c.editionH)}</h2></div><p>${esc(c.editionP)}</p></div>
+<div class="eedg">
+<figure class="erv"><img src="${img}special-edition.webp" width="1122" height="1402" alt="ELLA Special Edition" loading="lazy"><figcaption>${esc(c.editions[0][0])}<span>${esc(c.editions[0][1])}</span></figcaption></figure>
+<figure class="erv"><img src="${img}gift-edition.webp" width="1122" height="1402" alt="ELLA Gift Edition" loading="lazy"><figcaption>${esc(c.editions[1][0])}<span>${esc(c.editions[1][1])}</span></figcaption></figure>
+<dl class="especs erv">${c.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+</div></div></section>
+<section class="eband"><img src="${img}texture.webp" width="1600" height="900" alt="" loading="lazy"></section>
+<section class="esec egift"><div class="in">
+<img class="erv" src="${img}poster.webp" width="1122" height="1402" alt="ELLA by K-LONGEVITY campaign poster" loading="lazy">
+<div class="erv"><p class="ek">${esc(c.giftK)}</p><h2>${esc(c.giftH)}</h2><p>${esc(c.giftP)}</p>
+<div class="ebtns"><a class="ebtn dk" href="mailto:${CONTACT.email}?subject=${encodeURIComponent('ELLA by K-LONGEVITY')}">${esc(c.giftCta)}</a><a class="ebtn ln" href="${homePath(L)}">${esc(c.giftCta2)}</a></div></div>
+</div></section>
+<p class="enote">${esc(c.note)}</p>
+</main>
+${footerL(L, 'ELLA by K-LONGEVITY')}
+<script>${js}</script>
 </body></html>`
 }

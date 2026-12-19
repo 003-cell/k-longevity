@@ -145,3 +145,10 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - **원칙(수정 시 유지)**: 수수료율·수익·환자 수를 약속하지 않음. 환자 상담·병원 소개·계약은 등록 유치사업자인 (주)아이디어퍼스트가 수행한다고 명시. 크루는 의료 상담·결과 약속·전후 사진·후기 게시를 하지 않음. 조건은 서면 계약으로만 정함.
 - **지원서 저장**: `POST /api/partner-apply` → D1 `partner_applications` (첫 저장 시 자동 생성). 조회는 `GET /api/admin/partners` (관리자 인증). 관리자 화면 표에는 아직 연결하지 않았습니다.
 - **알림**: `NOTIFY_NTFY_TOPIC` 이 있으면 유형·국가만 담은 푸시가 갑니다(이름·이메일·내용 제외).
+
+## Goods: ELLA by K-LONGEVITY (added 2026-12-19)
+- **Routes**: `/goods/ella` (en), `/ko/goods/ella` (ko). `/goods` and `/ella` redirect there; other languages fall back to English. If `goods.k-longevity.com` is attached to this Worker it redirects to `/goods/ella`.
+- **Source**: `src/goods.ts` (copy, film IDs, CSS) + `ellaPage()` in `src/render.ts`. Copy follows the ELLA Brand Identity & Tone and Manner guide (Espresso `#241A15`, Ivory `#F4EADB`, Kraft `#B78B5A`, Amber `#C99864`; Playfair Display + Jost + script).
+- **Films**: YouTube IDs in `FILMS` (`src/goods.ts`), loaded only on click (youtube-nocookie).
+- **Images** (`public/static/goods/ella/`): `special-edition`, `gift-edition`, `poster`, `film-*` are supplied brand assets. `trust`, `belonging`, `memory`, `texture`, `story.mp4`/`story.webp` are staged visuals made with Higgsfield (noted on the page).
+- **Not on the page on purpose**: fragrance notes, price, purchase flow, ingredients (not provided). The page is not linked from the main nav/footer yet.

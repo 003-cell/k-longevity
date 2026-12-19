@@ -7,12 +7,13 @@ import { publishedArticles } from './content'
 import { getClinic } from './clinics'
 import { isLang } from './i18n'
 import { hasModelTr } from './models'
+import { hasEllaTr } from './goods'
 import { hasPartnerTr } from './partners'
 import type { Lang } from './i18n'
 // @ts-ignore
 import uiJs from './client/ui.js?raw'
 import { inquiries } from './inquiries'
-import { partnersPage, modelsPage, creatorsPage, clinicsListPage, clinicPage, klBootstrap, articlePage, listPage, notFoundPage, renderHome, hasTr, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
+import { ellaPage, partnersPage, modelsPage, creatorsPage, clinicsListPage, clinicPage, klBootstrap, articlePage, listPage, notFoundPage, renderHome, hasTr, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
@@ -221,6 +222,25 @@ app.get('/:lang/model', (c) => {
   if (!isLang(l)) return c.html(notFoundPage(), 404)
   if (!hasModelTr(l)) return c.redirect('/model', 302)
   return c.html(modelsPage(l, publishedArticles()), 200, { 'Cache-Control': CACHE })
+})
+
+// K-LONGEVITY Goods: ELLA 향수 브랜드 페이지. /goods 는 굿즈가 늘어나면 목록 페이지로 바꿉니다.
+// goods.k-longevity.com 을 이 Worker 에 연결하면 /goods/ella 로 보냅니다.
+app.use('*', async (c, next) => {
+  const u = new URL(c.req.url)
+  if (u.hostname === 'goods.k-longevity.com') return c.redirect('https://www.k-longevity.com' + (u.pathname.startsWith('/goods') ? u.pathname : '/goods/ella'), 301)
+  await next()
+})
+app.get('/goods', (c) => c.redirect('/goods/ella', 302))
+app.get('/ella', (c) => c.redirect('/goods/ella', 301))
+app.get('/goods/ella', (c) => c.html(ellaPage('en'), 200, { 'Cache-Control': CACHE }))
+app.get('/:lang/goods', (c) => (isLang(c.req.param('lang')) ? c.redirect('/' + c.req.param('lang') + '/goods/ella', 302) : c.html(notFoundPage(), 404)))
+app.get('/:lang/goods/ella', (c) => {
+  const l = c.req.param('lang')
+  if (l === 'en') return c.redirect('/goods/ella', 301)
+  if (!isLang(l)) return c.html(notFoundPage(), 404)
+  if (!hasEllaTr(l)) return c.redirect('/goods/ella', 302)
+  return c.html(ellaPage(l), 200, { 'Cache-Control': CACHE })
 })
 
 // 문의 위젯 스크립트 (언어별 문구 + 공개 연락처를 서버에서 주입)
