@@ -8,6 +8,7 @@ import HOME_T from './i18n/home.json'
 import { CONTACT } from './contact'
 import type { Lang } from './i18n'
 import { PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
+import { CREATOR_CATEGORY, PLAN_SLUG_HINTS, creatorCopy } from './creators'
 import { CASTINGS, MODEL_AREAS, MODEL_FACE, MODEL_FOLLOWERS, MODEL_LANGS, MODEL_PLATFORMS, MODEL_WHEN, hasModelTr, modelCopy, modelExtra } from './models'
 
 export const SITE = 'https://www.k-longevity.com'
@@ -245,7 +246,7 @@ const headerL = (lang: Lang, switchPath?: string) => `<header class="site"><div 
 
 const footerL = (lang: Lang, ctx = '') => `<footer class="site"><div class="wrap wide">
 <p class="reg"><b>${esc(t(lang, 'h_reg_short'))}</b> &middot; ${esc(t(lang, 'h_reg_no_l'))} ${REG.no} &middot; <a href="${REG.cert}" target="_blank" rel="noopener">${esc(t(lang, 'h_reg_cert'))}</a><br>${esc(t(lang, 'h_reg_co'))}${lang === 'ko' ? '' : ' ' + REG.companyKo} &middot; ${esc(t(lang, 'h_reg_rep_l'))} ${esc(t(lang, 'h_reg_rep'))} &middot; ${esc(t(lang, 'h_reg_addr'))}</p>
-&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="${langPath(lang, '/articles')}">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="${partnersPath(lang)}">${esc(partnerCopy(lang).nav)}</a> &middot; <a href="${modelsPath(lang)}">${esc(modelCopy(lang).nav)}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
+&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="${langPath(lang, '/articles')}">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="${partnersPath(lang)}">${esc(partnerCopy(lang).nav)}</a> &middot; <a href="${modelsPath(lang)}">${esc(modelCopy(lang).nav)}</a> &middot; <a href="${langPath(lang, '/creators')}">${esc(creatorCopy(lang).nav)}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
 <script src="/kl-ui.js" defer${ctx ? ` data-ctx="${esc(ctx)}"` : ''}></script>`
 
 const siteHeader = headerL('en')
@@ -449,6 +450,7 @@ ${multi('/articles', list[0]?.date || homeLastmod, '0.9')}
 ${multi('/clinics', latest, '0.9')}
 ${partnersSitemap()}
 ${modelsSitemap()}
+${creatorsSitemap()}
 ${CLINICS.map((c) => multi('/clinics/' + c.slug, c.verified, '0.8')).join('\n')}
 ${list.map((a) => { const ls = aLangs(a); const al = [...ls.map((x) => `<xhtml:link rel="alternate" hreflang="${HL[x]}" href="${SITE}${langPath(x, '/articles/' + a.slug)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/articles/${a.slug}"/>`].join(''); return ls.map((l) => `<url><loc>${SITE}${langPath(l, '/articles/' + a.slug)}</loc><lastmod>${a.updated}</lastmod><changefreq>monthly</changefreq><priority>${l === 'en' ? '0.8' : '0.6'}</priority>${al}</url>`).join('\n') }).join('\n')}
 </urlset>`
@@ -485,6 +487,7 @@ ${list.map((a) => `- [${a.title}](${SITE}/articles/${a.slug}): ${a.description}`
 
 ## Other
 - [K-LONGEVITY Crew (partner programme)](${SITE}/partners): How creators, agencies, travel companies, interpreters and overseas clinics apply to work with K-LONGEVITY. No income is promised; terms are set by written agreement.
+- [Seoul for Creators](${SITE}/creators): Guides for creators visiting Seoul: timing a clinic visit around a concert, festival or shoot, disclosing sponsored treatment, and what Korean medical advertising law allows.
 - [K-LONGEVITY Model Casting](${SITE}/model): Open casting for creators and influencers. Selected models receive a sponsored programme at partner clinics in Seoul and a contracted fee; scope and fee are set only in a written agreement, treatment depends on a doctor's assessment, and all content must be disclosed as sponsored.
 - [Patient statistics (official annual data)](${SITE}/#news): Foreign patient statistics from Korea's Ministry of Health and Welfare and KHIDI.
 - [RSS feed](${SITE}/feed.xml)
@@ -1383,6 +1386,7 @@ const MODEL_CSS = `<style>
 .mask b{display:block;font-size:17px;margin-bottom:4px}.mask p{font-size:14.5px;color:#4E4540;margin:0 0 14px}
 .mask a,.mask button{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;margin:0 8px 8px 0;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
 .mask a:hover,.mask button:hover{border-color:var(--clay)}
+.mguides{margin-top:26px}.nl .mcast h3{font-family:inherit;font-weight:700;font-size:21px}
 .mclin{max-width:1120px;margin:56px auto 0;padding:0 24px;font-size:15px;color:#4E4540}
 @media(max-width:900px){.mcast,.mtrust{grid-template-columns:1fr}.mplan{grid-template-columns:1fr;gap:20px;padding:28px 22px}}
 .mnote{max-width:1120px;margin:40px auto 0;padding:0 24px 64px;font-size:12.5px;color:var(--stone)}
@@ -1396,7 +1400,7 @@ const MODEL_CSS = `<style>
 .msticky.on{transform:none}.mnote{padding-bottom:110px}}
 </style>`
 
-export function modelsPage(lang: Lang = 'en'): string {
+export function modelsPage(lang: Lang = 'en', list: Article[] = []): string {
   const L: Lang = hasModelTr(lang) ? lang : 'en'
   const c = modelCopy(L)
   const path = langPath(L, '/model')
@@ -1433,6 +1437,19 @@ document.querySelectorAll('[data-track]').forEach(function(a){a.addEventListener
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.lang=${JSON.stringify(L)};d.page=location.pathname;
 fetch('/api/model-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})}).catch(function(){return false}).then(function(ok){m.hidden=false;m.className='mmsg'+(ok?'':' err');m.textContent=ok?OK:FAIL;if(ok){f.reset();f.querySelectorAll('input,select,textarea,button').forEach(function(x){x.disabled=true})}else{b.disabled=false}})})})();`
   const whoImg = ['p-en', 'p-vi', 'p-zh']
+  const cc = creatorCopy(L)
+  const cList = creatorArticles(list).slice(0, 3)
+  const seoulHtml = `<section class="msec" id="seoul"><h2>${esc(cc.mH)}</h2><p class="sub">${esc(cc.mP)}</p>
+<div class="mcast">${(
+    [
+      [cc.b1, homePath(L) + '#planner'],
+      [cc.b2, langPath(L, '/creators')],
+      [cc.b3, homePath(L) + '#map'],
+    ] as [[string, string, string], string][]
+  )
+    .map(([b, href]) => `<article><h3 style="margin-top:0">${esc(b[0])}</h3><p>${esc(b[1])}</p><a class="go" href="${href}">${esc(b[2])}</a></article>`)
+    .join('')}</div>
+${cList.length ? `<div class="mguides">${cList.map((a) => card(a, L)).join('')}</div>` : ''}</section>`
   const x = modelExtra(L)
   const faqAll = [...c.faq, ...x.faq2]
   // 모집 공고: 확정된 공고(CASTINGS)가 있으면 그것을, 없으면 트랙별 상시 접수 3건을 보여 줍니다.
@@ -1490,11 +1507,67 @@ ${headerL(L, '/model')}
 <button class="mbtn dark" type="submit">${esc(c.submit)}</button>
 <p class="mmsg" id="mmsg" role="status" hidden></p>
 </form></div></section>
+${seoulHtml}
 <p class="mclin">${esc(x.clinicLine)} <a href="${partnersPath(L)}">${esc(x.clinicLink)}</a></p>
 <p class="mnote">${esc(c.imgNote)}</p>
 <div class="msticky"><a href="#apply">${esc(c.cta)}</a></div>
 </main>
 ${footerL(L, 'K-LONGEVITY Model Casting')}
 <script>${js}</script>
+</body></html>`
+}
+
+
+// ── Seoul for Creators (/creators) — 크리에이터 묶음 글 허브 ──
+export const creatorArticles = (list: Article[]) => list.filter((a) => a.category === CREATOR_CATEGORY)
+const planArticles = (list: Article[]) => list.filter((a) => a.category !== CREATOR_CATEGORY && PLAN_SLUG_HINTS.some((h) => a.slug.includes(h)))
+function creatorsSitemap() {
+  return LANGS.map(
+    (l) =>
+      `<url><loc>${SITE}${langPath(l, '/creators')}</loc><lastmod>${MODELS_UPDATED}</lastmod><changefreq>weekly</changefreq><priority>${l === 'en' ? '0.7' : '0.5'}</priority>${alts('/creators')
+        .map((a) => `<xhtml:link rel="alternate" hreflang="${a.hl}" href="${SITE}${a.href}"/>`)
+        .join('')}</url>`,
+  ).join('\n')
+}
+export function creatorsPage(list: Article[], lang: Lang = 'en'): string {
+  const c = creatorCopy(lang)
+  const path = langPath(lang, '/creators')
+  const mine = creatorArticles(list)
+  const plan = planArticles(list)
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: c.h1,
+      description: c.desc,
+      url: SITE + path,
+      inLanguage: HL[lang],
+      publisher,
+      hasPart: [...mine, ...plan].map((a) => ({ '@type': 'Article', headline: aV(a, lang).title, url: SITE + aPath(a, lang), datePublished: a.date })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t(lang, 'crumb_home'), item: SITE + homePath(lang) },
+        { '@type': 'ListItem', position: 2, name: c.h1, item: SITE + path },
+      ],
+    },
+  ]
+  return `${head({ title: c.title, desc: c.desc, path, lang, alts: alts('/creators'), image: '/static/model/seoul.webp', extra: ld.map(jsonld).join('\n') })}
+<body${bodyCls(lang)}>
+${headerL(lang, '/creators')}
+<main><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="${homePath(lang)}">${esc(t(lang, 'crumb_home'))}</a> / ${esc(c.h1)}</nav>
+<h1>${esc(c.h1)}</h1>
+<p class="meta" style="max-width:720px">${esc(c.lead)}</p>
+<h2 style="margin-top:36px">${esc(c.secNew)}</h2>
+${mine.length ? mine.map((a) => card(a, lang)).join('') : `<p class="meta">${esc(c.empty)}</p>`}
+${plan.length ? `<h2 style="margin-top:36px">${esc(c.secPlan)}</h2>${plan.map((a) => card(a, lang)).join('')}` : ''}
+<div style="margin:44px 0 0;padding:30px 26px;border-radius:16px;background:var(--paper)">
+<h2 style="margin:0 0 8px">${esc(c.ctaH)}</h2><p style="margin:0 0 18px;max-width:640px">${esc(c.ctaP)}</p>
+<a href="${modelsPath(lang)}" style="display:inline-block;background:var(--clay);color:#fff;padding:13px 26px;border-radius:99px;font-weight:700;text-decoration:none">${esc(c.cta)}</a></div>
+</div></main>
+${footerL(lang, 'Seoul for Creators')}
 </body></html>`
 }
