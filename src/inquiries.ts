@@ -156,7 +156,7 @@ inquiries.delete('/admin/inquiries/:id', async (c) => {
 // ── K-LONGEVITY Crew (파트너) 지원서 ──
 // - POST /api/partner-apply            지원서 저장 (공개)
 // - GET  /api/admin/partners           지원서 목록 (관리자 인증)
-const P_TYPES = ['creator', 'agency', 'travel', 'interpreter', 'clinic', 'community', 'other']
+const P_TYPES = ['creator', 'agency', 'travel', 'interpreter', 'clinic', 'community', 'other', 'model']
 const P_SCHEMA = `CREATE TABLE IF NOT EXISTS partner_applications (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   ts TEXT NOT NULL,
@@ -220,6 +220,65 @@ inquiries.post('/partner-apply', async (c) => {
       method: 'POST',
       headers: { Title: 'K-LONGEVITY: new Crew application', Tags: 'handshake', Priority: 'default' },
       body: 'New Crew (partner) application' + (where ? ' (' + where + ')' : '') + '.',
+    }).catch(() => {})
+    try { c.executionCtx.waitUntil(p) } catch { await p }
+  }
+  return c.json({ ok: true })
+})
+
+// ── K-LONGEVITY Model Casting 지원 ──
+// 별도 테이블을 만들지 않고 partner_applications 에 ptype='model' 로 저장합니다(관리자 화면의 Crew 목록에서 함께 확인).
+// channel = "플랫폼 · 계정 · 팔로워 구간", market = 관심 트랙
+const M_FOLLOWERS = ['<10k', '10k-50k', '50k-200k', '200k-1m', '1m+']
+const M_AREAS = ['skin', 'aesthetic', 'longevity', 'open']
+const M_WHEN = ['0-3m', '3-6m', '6-12m', 'unsure']
+const M_FACE = ['full', 'partial', 'undecided']
+inquiries.post('/model-apply', async (c) => {
+  let body: any
+  try { body = await c.req.json() } catch { return c.json({ ok: false, error: 'bad_request' }, 400) }
+  if (clean(body?.website, 200)) return c.json({ ok: true })
+
+  const followers = clean(body?.followers, 20)
+  const area = clean(body?.area, 20)
+  const handle = clean(body?.handle, 250)
+  const rec = {
+    name: clean(body?.name, 120),
+    email: clean(body?.email, 200),
+    country: clean(body?.country, 120),
+    channel: [clean(body?.platform, 40), handle, M_FOLLOWERS.includes(followers) ? followers : ''].filter(Boolean).join(' · ').slice(0, 300),
+    market: M_AREAS.includes(area) ? area : 'open',
+    msg: [
+      clean(body?.msg, 2500),
+      // 추가 항목은 별도 칼럼 없이 메시지 끝에 붙여 저장합니다.
+      '[' + ['travel: ' + (M_WHEN.includes(clean(body?.when, 12)) ? clean(body?.when, 12) : '-'), 'face: ' + (M_FACE.includes(clean(body?.face, 12)) ? clean(body?.face, 12) : '-'), 'consult-if-not-selected: ' + (body?.consult ? 'yes' : 'no'), 'messenger: ' + (clean(body?.contact, 120) || '-')].join(' | ') + ']',
+    ].filter(Boolean).join('\n').slice(0, 3000),
+    lang: clean(body?.lang, 8),
+    page: clean(body?.page, 300),
+  }
+  if (!rec.name || !EMAIL_RE.test(rec.email) || !handle || !body?.agree) return c.json({ ok: false, error: 'invalid' }, 400)
+
+  const db = c.env.DB
+  if (!db) return c.json({ ok: false, error: 'storage_unavailable' }, 503)
+  const ipCountry = clean(c.req.header('cf-ipcountry'), 4)
+  try {
+    await ensurePartnerSchema(db)
+    await db
+      .prepare('INSERT INTO partner_applications (ts,name,email,country,ptype,channel,market,msg,lang,page,ip_country) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(new Date().toISOString(), rec.name, rec.email, rec.country, 'model', rec.channel, rec.market, rec.msg, rec.lang, rec.page, ipCountry)
+      .run()
+  } catch (e) {
+    console.error('model insert failed', e)
+    return c.json({ ok: false, error: 'storage_failed' }, 500)
+  }
+
+  // 휴대폰 푸시: 이름·이메일·계정은 보내지 않고 국가·트랙·팔로워 구간만 보냅니다.
+  const topic = c.env.NOTIFY_NTFY_TOPIC
+  if (topic) {
+    const where = [rec.country || ipCountry, rec.market, M_FOLLOWERS.includes(followers) ? followers : '', rec.lang].filter(Boolean).join(' / ')
+    const p = fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
+      method: 'POST',
+      headers: { Title: 'K-LONGEVITY: new Model Casting application', Tags: 'star', Priority: 'default' },
+      body: 'New Model Casting application' + (where ? ' (' + where + ')' : '') + '.',
     }).catch(() => {})
     try { c.executionCtx.waitUntil(p) } catch { await p }
   }

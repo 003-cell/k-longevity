@@ -6,12 +6,13 @@ import indexHtml from '../public/index.html?raw'
 import { publishedArticles } from './content'
 import { getClinic } from './clinics'
 import { isLang } from './i18n'
+import { hasModelTr } from './models'
 import { hasPartnerTr } from './partners'
 import type { Lang } from './i18n'
 // @ts-ignore
 import uiJs from './client/ui.js?raw'
 import { inquiries } from './inquiries'
-import { partnersPage, clinicsListPage, clinicPage, klBootstrap, articlePage, listPage, notFoundPage, renderHome, hasTr, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
+import { partnersPage, modelsPage, clinicsListPage, clinicPage, klBootstrap, articlePage, listPage, notFoundPage, renderHome, hasTr, sitemapXml, rssXml, llmsTxt, robotsTxt } from './render'
 
 const app = new Hono()
 
@@ -199,6 +200,18 @@ app.get('/:lang/partners', (c) => {
   if (!isLang(l)) return c.html(notFoundPage(), 404)
   if (!hasPartnerTr(l)) return c.redirect('/partners', 302)
   return c.html(partnersPage(l), 200, { 'Cache-Control': CACHE })
+})
+
+// K-LONGEVITY Model Casting (인플루언서 모델 선발): 번역이 있는 언어만 해당 언어 주소, 나머지는 영어로 연결
+app.get('/model', (c) => c.html(modelsPage('en'), 200, { 'Cache-Control': CACHE }))
+app.get('/models', (c) => c.redirect('/model', 301))
+app.get('/casting', (c) => c.redirect('/model', 301))
+app.get('/:lang/model', (c) => {
+  const l = c.req.param('lang')
+  if (l === 'en') return c.redirect('/model', 301)
+  if (!isLang(l)) return c.html(notFoundPage(), 404)
+  if (!hasModelTr(l)) return c.redirect('/model', 302)
+  return c.html(modelsPage(l), 200, { 'Cache-Control': CACHE })
 })
 
 // 문의 위젯 스크립트 (언어별 문구 + 공개 연락처를 서버에서 주입)

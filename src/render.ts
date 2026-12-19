@@ -8,6 +8,7 @@ import HOME_T from './i18n/home.json'
 import { CONTACT } from './contact'
 import type { Lang } from './i18n'
 import { PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
+import { CASTINGS, MODEL_AREAS, MODEL_FACE, MODEL_FOLLOWERS, MODEL_LANGS, MODEL_PLATFORMS, MODEL_WHEN, hasModelTr, modelCopy, modelExtra } from './models'
 
 export const SITE = 'https://www.k-longevity.com'
 export const SITE_NAME = 'K-LONGEVITY'
@@ -244,7 +245,7 @@ const headerL = (lang: Lang, switchPath?: string) => `<header class="site"><div 
 
 const footerL = (lang: Lang, ctx = '') => `<footer class="site"><div class="wrap wide">
 <p class="reg"><b>${esc(t(lang, 'h_reg_short'))}</b> &middot; ${esc(t(lang, 'h_reg_no_l'))} ${REG.no} &middot; <a href="${REG.cert}" target="_blank" rel="noopener">${esc(t(lang, 'h_reg_cert'))}</a><br>${esc(t(lang, 'h_reg_co'))}${lang === 'ko' ? '' : ' ' + REG.companyKo} &middot; ${esc(t(lang, 'h_reg_rep_l'))} ${esc(t(lang, 'h_reg_rep'))} &middot; ${esc(t(lang, 'h_reg_addr'))}</p>
-&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="${langPath(lang, '/articles')}">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="${partnersPath(lang)}">${esc(partnerCopy(lang).nav)}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
+&copy; K-LONGEVITY by IDEAFIRST &middot; ${esc(t(lang, 'footer_note'))} &middot; <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'footer_partner'))}</a> &middot; <a href="${langPath(lang, '/articles')}">${esc(t(lang, 'footer_articles'))}</a> &middot; <a href="${partnersPath(lang)}">${esc(partnerCopy(lang).nav)}</a> &middot; <a href="${modelsPath(lang)}">${esc(modelCopy(lang).nav)}</a> &middot; <a href="/feed.xml">RSS</a></div></footer>
 <script src="/kl-ui.js" defer${ctx ? ` data-ctx="${esc(ctx)}"` : ''}></script>`
 
 const siteHeader = headerL('en')
@@ -447,6 +448,7 @@ ${LANGS.map((l) => `<url><loc>${SITE}${homePath(l)}</loc><lastmod>${homeLastmod}
 ${multi('/articles', list[0]?.date || homeLastmod, '0.9')}
 ${multi('/clinics', latest, '0.9')}
 ${partnersSitemap()}
+${modelsSitemap()}
 ${CLINICS.map((c) => multi('/clinics/' + c.slug, c.verified, '0.8')).join('\n')}
 ${list.map((a) => { const ls = aLangs(a); const al = [...ls.map((x) => `<xhtml:link rel="alternate" hreflang="${HL[x]}" href="${SITE}${langPath(x, '/articles/' + a.slug)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/articles/${a.slug}"/>`].join(''); return ls.map((l) => `<url><loc>${SITE}${langPath(l, '/articles/' + a.slug)}</loc><lastmod>${a.updated}</lastmod><changefreq>monthly</changefreq><priority>${l === 'en' ? '0.8' : '0.6'}</priority>${al}</url>`).join('\n') }).join('\n')}
 </urlset>`
@@ -483,6 +485,7 @@ ${list.map((a) => `- [${a.title}](${SITE}/articles/${a.slug}): ${a.description}`
 
 ## Other
 - [K-LONGEVITY Crew (partner programme)](${SITE}/partners): How creators, agencies, travel companies, interpreters and overseas clinics apply to work with K-LONGEVITY. No income is promised; terms are set by written agreement.
+- [K-LONGEVITY Model Casting](${SITE}/model): Open casting for creators and influencers. Selected models receive a sponsored programme at partner clinics in Seoul and a contracted fee; scope and fee are set only in a written agreement, treatment depends on a doctor's assessment, and all content must be disclosed as sponsored.
 - [Patient statistics (official annual data)](${SITE}/#news): Foreign patient statistics from Korea's Ministry of Health and Welfare and KHIDI.
 - [RSS feed](${SITE}/feed.xml)
 - [Sitemap](${SITE}/sitemap.xml)
@@ -1259,6 +1262,237 @@ ${headerL(L)}
 </form></section>
 </div></main>
 ${footerL(L, 'K-LONGEVITY Crew')}
+<script>${js}</script>
+</body></html>`
+}
+
+
+// ── K-LONGEVITY Model Casting (인플루언서 대상 모델 선발 랜딩) ──
+export const MODELS_UPDATED = '2026-12-19'
+// function 선언(호이스팅): 모듈 초기화 때 footerL 이 먼저 호출됩니다.
+export function modelsPath(lang: Lang): string {
+  return hasModelTr(lang) ? langPath(lang, '/model') : '/model'
+}
+function modelAlts() {
+  return [...MODEL_LANGS.map((l) => ({ hl: HL[l], href: langPath(l, '/model') })), { hl: 'x-default', href: '/model' }]
+}
+function modelsSitemap() {
+  return MODEL_LANGS.map(
+    (l) =>
+      `<url><loc>${SITE}${langPath(l, '/model')}</loc><lastmod>${MODELS_UPDATED}</lastmod><changefreq>monthly</changefreq><priority>${l === 'en' ? '0.8' : '0.6'}</priority>${modelAlts()
+        .map((a) => `<xhtml:link rel="alternate" hreflang="${a.hl}" href="${SITE}${a.href}"/>`)
+        .join('')}</url>`,
+  ).join('\n')
+}
+
+const MODEL_CSS = `<style>
+.mc h1,.mc h2,.mc h3,.mc p,.mc li,.mc span{word-break:keep-all}
+.mc{--gold:#C9A87C;padding:0!important;margin:0;max-width:none}
+.mhero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;background:#2A2420;overflow:hidden}
+.mhero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mhero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,36,32,.15) 0%,rgba(42,36,32,.35) 45%,rgba(42,36,32,.92) 100%)}
+.mhero .in{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:120px 24px 56px}
+.mk{font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--gold);margin:0 0 14px}
+.mhero h1{font-family:'Jost',Georgia,serif;font-weight:400;font-size:clamp(34px,6.2vw,68px);line-height:1.08;letter-spacing:-.01em;margin:0 0 20px;max-width:15em;color:#fff}
+.nl .mhero h1{font-family:inherit;font-weight:700;line-height:1.2}
+.mhero p.ld{font-size:clamp(16px,1.6vw,19px);line-height:1.65;max-width:620px;margin:0 0 28px;color:rgba(255,255,255,.9)}
+.mbtns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mbtn{display:inline-block;background:#fff;color:var(--ink)!important;padding:15px 32px;border-radius:99px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.mbtn:hover{background:var(--gold);transform:translateY(-1px)}
+.mbtn.ghost{background:transparent;color:#fff!important;border:1px solid rgba(255,255,255,.55);font-weight:600}
+.mbtn.ghost:hover{background:rgba(255,255,255,.12)}
+.mbtn.dark{background:var(--clay);color:#fff!important}
+.mbtn.dark:hover{background:var(--clay-deep)}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
+.mchips li{font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;color:rgba(255,255,255,.92);backdrop-filter:blur(4px)}
+.msec{max-width:1120px;margin:0 auto;padding:76px 24px 0}
+.msec h2{font-family:'Jost',Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 12px}
+.nl .msec h2{font-family:inherit;font-weight:700}
+.msec .sub{font-size:17px;color:#4E4540;margin:0 0 34px;max-width:640px}
+.moffer{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.moffer div{background:#fff;padding:30px 24px}
+.moffer div:first-child{background:var(--pine);color:#fff}
+.moffer i{display:block;font-style:normal;font-family:'Jost',serif;font-size:13px;letter-spacing:.14em;color:var(--clay);margin-bottom:22px}
+.moffer div:first-child i{color:var(--gold)}
+.moffer b{display:block;font-size:19px;line-height:1.3;margin-bottom:10px}
+.moffer span{display:block;font-size:14.5px;line-height:1.6;color:#4E4540}
+.moffer div:first-child span{color:rgba(255,255,255,.82)}
+.mwho{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mwho figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--paper)}
+.mwho img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.mwho figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 20px;color:#fff;background:linear-gradient(180deg,rgba(42,36,32,0),rgba(42,36,32,.88))}
+.mwho figcaption b{display:block;font-size:18px;margin-bottom:4px}
+.mwho figcaption span{display:block;font-size:14px;line-height:1.5;color:rgba(255,255,255,.88)}
+.msplit{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.msplit img{display:block;width:100%;height:auto;border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+.mareas{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.mareas li{padding:20px 0;border-top:1px solid var(--line)}
+.mareas li:last-child{border-bottom:1px solid var(--line)}
+.mareas b{display:block;font-family:'Jost',serif;font-weight:500;font-size:22px;letter-spacing:.02em;margin-bottom:4px}
+.mareas span{font-size:15.5px;color:#4E4540;line-height:1.6;display:block}
+.msteps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0;padding:0;list-style:none;counter-reset:s}
+.msteps li{counter-increment:s;padding:22px 18px 0 0;border-top:2px solid var(--ink);margin-right:14px}
+.msteps li:before{content:'0' counter(s);font-family:'Jost',serif;font-size:13px;letter-spacing:.14em;color:var(--clay)}
+.msteps b{display:block;font-size:17px;margin:10px 0 6px}
+.msteps span{display:block;font-size:14.5px;line-height:1.55;color:#4E4540}
+.mband{position:relative;margin:76px 0 0;color:#fff;background:#2A2420}
+.mband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.mband .in{position:relative;max-width:1120px;margin:0 auto;padding:70px 24px}
+.mband h2{font-family:'Jost',Georgia,serif;font-weight:400;font-size:clamp(26px,3.2vw,36px);margin:0 0 22px;color:#fff}
+.nl .mband h2{font-family:inherit;font-weight:700}
+.mband ul{margin:0;padding:0;list-style:none;columns:2;column-gap:44px}
+.mband li{font-size:15px;line-height:1.65;color:rgba(255,255,255,.9);padding-left:18px;position:relative;break-inside:avoid;margin:0 0 14px}
+.mband li:before{content:'';position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--gold)}
+.mfaq details{border-bottom:1px solid var(--line);padding:18px 0}
+.mfaq summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.mfaq summary::-webkit-details-marker{display:none}
+.mfaq summary:after{content:'+';font-family:'Jost',serif;font-size:22px;line-height:1;color:var(--clay)}
+.mfaq details[open] summary:after{content:'–'}
+.mfaq p{margin:10px 0 0;font-size:15.5px;color:#4E4540;max-width:720px}
+.mapply{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.mform{border:1px solid var(--line);border-radius:16px;padding:30px;background:#fff;box-shadow:0 20px 50px -30px rgba(42,36,32,.35)}
+.mform label{display:block;font-size:13px;font-weight:600;color:var(--pine);margin:16px 0 6px}
+.mform input,.mform select,.mform textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px 13px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.mform input:focus,.mform select:focus,.mform textarea:focus{outline:2px solid var(--clay);outline-offset:1px}
+.mform .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.mform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.55;margin:18px 0}
+.mform .chk input{width:auto;margin-top:4px}
+.mform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mform .mbtn{width:100%}
+.mmsg{margin:16px 0 0;font-size:15.5px;font-weight:600}
+.mmsg.err{color:#9A3324}
+.mcast{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mcast article{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:#fff;display:flex;flex-direction:column}
+.mcast em{font-style:normal;font-size:12px;font-weight:600;color:#2F6B4F;background:#E8F2EC;border-radius:99px;padding:4px 11px;align-self:flex-start}
+.mcast em:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#2F6B4F;margin-right:7px;vertical-align:middle}
+.mcast h3{font-family:'Jost',serif;font-weight:500;font-size:26px;margin:16px 0 8px}
+.mcast p{font-size:15px;line-height:1.6;color:#4E4540;margin:0 0 6px;flex:1}
+.mcast small{display:block;font-size:13px;color:var(--stone);margin:6px 0 0}
+.mcast a.go{margin-top:18px;font-weight:700;text-decoration:none;color:var(--clay-deep);border-top:1px solid var(--line);padding-top:14px}
+.mcast a.go:after{content:' →'}
+.mplan{display:grid;grid-template-columns:1fr 1fr;gap:44px;background:var(--paper);border-radius:20px;padding:44px}
+.mplan h2{margin-bottom:14px}.mplan p{font-size:16px;color:#4E4540;margin:0}
+.mplan ul{margin:0;padding:0;list-style:none}
+.mplan li{padding:14px 0 14px 30px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+.mplan li:before{content:'✓';position:absolute;left:0;color:#2F6B4F;font-weight:700}
+.mtrust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 20px;padding:0;list-style:none}
+.mtrust li{border-top:2px solid var(--ink);padding-top:16px;font-size:15.5px;line-height:1.6}
+.mlinks a{display:inline-block;margin:0 18px 8px 0;font-weight:600;font-size:15px}
+.mask{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.mask b{display:block;font-size:17px;margin-bottom:4px}.mask p{font-size:14.5px;color:#4E4540;margin:0 0 14px}
+.mask a,.mask button{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;margin:0 8px 8px 0;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+.mask a:hover,.mask button:hover{border-color:var(--clay)}
+.mclin{max-width:1120px;margin:56px auto 0;padding:0 24px;font-size:15px;color:#4E4540}
+@media(max-width:900px){.mcast,.mtrust{grid-template-columns:1fr}.mplan{grid-template-columns:1fr;gap:20px;padding:28px 22px}}
+.mnote{max-width:1120px;margin:40px auto 0;padding:0 24px 64px;font-size:12.5px;color:var(--stone)}
+.msticky{display:none}
+[dir=rtl] .mband li{padding-left:0;padding-right:18px}
+@media(max-width:900px){.moffer{grid-template-columns:1fr 1fr}.msteps{grid-template-columns:1fr 1fr}.msteps li{margin-bottom:26px}.msplit,.mapply{grid-template-columns:1fr;gap:28px}.mband ul{columns:1}}
+@media(max-width:600px){.mhero{display:block;min-height:0}.mhero img.bg{position:relative;display:block;height:auto;aspect-ratio:5/4;object-position:50% 25%}.mhero:after{inset:auto 0 auto 0;top:0;height:calc(100vw*.8);background:linear-gradient(180deg,rgba(42,36,32,0) 60%,#2A2420 100%)}.mhero .in{padding:6px 20px 40px}.msec{padding:56px 20px 0}.moffer{grid-template-columns:1fr}.mwho{grid-template-columns:1fr;gap:14px}.mwho img{aspect-ratio:5/4;object-position:50% 20%}.msteps{grid-template-columns:1fr}.msteps li{margin-right:0}.mform{padding:20px}.mform .row{grid-template-columns:1fr}.mband .in{padding:52px 20px}
+.msticky{display:block;transform:translateY(110%);transition:transform .25s;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+.msticky a{display:block;text-align:center;background:var(--clay);color:#fff;padding:13px;border-radius:99px;font-weight:700;text-decoration:none}
+.msticky.on{transform:none}.mnote{padding-bottom:110px}}
+</style>`
+
+export function modelsPage(lang: Lang = 'en'): string {
+  const L: Lang = hasModelTr(lang) ? lang : 'en'
+  const c = modelCopy(L)
+  const path = langPath(L, '/model')
+  const rules = c.rules.map((r) => r.split('{no}').join(REG.no))
+  const img = '/static/model/'
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: c.h1,
+      description: c.desc,
+      url: SITE + path,
+      inLanguage: HL[L],
+      dateModified: MODELS_UPDATED,
+      publisher,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [...c.faq, ...modelExtra(L).faq2].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t(L, 'crumb_home'), item: SITE + homePath(L) },
+        { '@type': 'ListItem', position: 2, name: c.nav, item: SITE + path },
+      ],
+    },
+  ]
+  const opt = (vals: readonly string[], labels: readonly string[]) => vals.map((v, i) => `<option value="${esc(v)}">${esc(labels[i] ?? v)}</option>`).join('')
+  const js = `(function(){var f=document.getElementById('mform');if(!f)return;var m=document.getElementById('mmsg');var OK=${JSON.stringify(c.ok)},FAIL=${JSON.stringify(c.fail.split('{email}').join(CONTACT.email))};
+document.querySelectorAll('[data-track]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('m-area');if(s)s.value=a.getAttribute('data-track')})});document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy');try{navigator.clipboard.writeText(v);b.textContent=v+' ✓'}catch(e){}})});var st=document.querySelector('.msticky');if(st){var tick=function(){var a=f.getBoundingClientRect();st.classList.toggle('on',window.scrollY>500&&a.top>window.innerHeight)};window.addEventListener('scroll',tick,{passive:true});tick()}
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.lang=${JSON.stringify(L)};d.page=location.pathname;
+fetch('/api/model-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})}).catch(function(){return false}).then(function(ok){m.hidden=false;m.className='mmsg'+(ok?'':' err');m.textContent=ok?OK:FAIL;if(ok){f.reset();f.querySelectorAll('input,select,textarea,button').forEach(function(x){x.disabled=true})}else{b.disabled=false}})})})();`
+  const whoImg = ['p-en', 'p-vi', 'p-zh']
+  const x = modelExtra(L)
+  const faqAll = [...c.faq, ...x.faq2]
+  // 모집 공고: 확정된 공고(CASTINGS)가 있으면 그것을, 없으면 트랙별 상시 접수 3건을 보여 줍니다.
+  const tracks = ['skin', 'aesthetic', 'longevity'] as const
+  const slots = CASTINGS.length ? CASTINGS.filter((k) => k.track !== 'open') : tracks.map((tk) => ({ track: tk } as { track: (typeof tracks)[number]; clinic?: string; deadline?: string }))
+  const castHtml = slots
+    .map((k) => {
+      const i = tracks.indexOf(k.track as (typeof tracks)[number])
+      const [name, blurb] = c.areas[i < 0 ? 0 : i]
+      const cl = k.clinic ? CLINICS.find((q) => q.slug === k.clinic) : undefined
+      return `<article><em>${esc(x.castOpen)}</em><h3>${esc(name)}</h3><p>${esc(blurb)}</p>${cl ? `<small>${esc(x.castClinic)}: <a href="${langPath(L, '/clinics/' + cl.slug)}">${esc(cl.name)}</a></small>` : ''}${k.deadline ? `<small>${esc(x.castDeadline.split('{d}').join(fmtDateL(k.deadline, L)))}</small>` : ''}<a class="go" href="#apply" data-track="${k.track}">${esc(x.castBtn)}</a></article>`
+    })
+    .join('')
+  const wa = CONTACT.whatsapp ? `<a href="https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hi K-LONGEVITY, I have a question about Model Casting.')}" target="_blank" rel="noopener">WhatsApp</a>` : ''
+  const wc = CONTACT.wechatId ? `<button type="button" data-copy="${esc(CONTACT.wechatId)}">WeChat: ${esc(CONTACT.wechatId)}</button>` : ''
+  const askHtml = `<div class="mask"><b>${esc(x.askH)}</b><p>${esc(x.askP)}</p>${wa}${wc}<a href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Model Casting')}">${esc(CONTACT.email)}</a></div>`
+  return `${head({ title: c.title, desc: c.desc, path, lang: L, alts: modelAlts(), image: img + 'hero.webp', extra: ld.map(jsonld).join('\n') + MODEL_CSS })}
+<body${bodyCls(L)}>
+${headerL(L)}
+<main class="mc">
+<section class="mhero"><img class="bg" src="${img}hero.webp" width="1600" height="900" alt="" fetchpriority="high">
+<div class="in"><p class="mk">${esc(c.kicker)}</p><h1>${esc(c.h1)}</h1><p class="ld">${esc(c.lead)}</p>
+<div class="mbtns"><a class="mbtn" href="#apply">${esc(c.cta)}</a><a class="mbtn ghost" href="#how">${esc(c.cta2)}</a></div>
+<ul class="mchips">${c.chips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
+<section class="msec"><h2>${esc(c.offerH)}</h2><p class="sub">${esc(c.offerP)}</p>
+<div class="moffer">${c.offer.map(([b, s], i) => `<div><i>0${i + 1}</i><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div></section>
+<section class="msec"><h2>${esc(c.whoH)}</h2><p class="sub">${esc(c.whoP)}</p>
+<div class="mwho">${c.who.map(([b, s], i) => `<figure><img src="${img}${whoImg[i]}.webp" width="800" height="1000" alt="" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(s)}</span></figcaption></figure>`).join('')}</div></section>
+<section class="msec" id="castings"><h2>${esc(x.castH)}</h2><p class="sub">${esc(x.castP)}</p><div class="mcast">${castHtml}</div></section>
+<section class="msec" id="how"><h2>${esc(c.stepH)}</h2><p class="sub"></p>
+<ol class="msteps">${c.steps.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ol></section>
+<section class="mband"><img src="${img}seoul.webp" width="1200" height="800" alt="" loading="lazy">
+<div class="in"><h2>${esc(c.ruleH)}</h2><ul>${rules.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
+<section class="msec"><div class="mplan"><div><h2>${esc(x.planH)}</h2><p>${esc(x.planP)}</p></div><ul>${x.planL.map((v) => `<li>${esc(v)}</li>`).join('')}</ul></div></section>
+<section class="msec"><div class="msplit"><img src="${img}creator.webp" width="1200" height="800" alt="" loading="lazy">
+<div><h2>${esc(x.trustH)}</h2><ul class="mareas">${x.trustL.map((v) => `<li><span>${esc(v.split('{no}').join(REG.no))}</span></li>`).join('')}</ul>
+<p class="mlinks" style="margin-top:18px"><a href="${REG.cert}" target="_blank" rel="noopener">${esc(x.trustCert)}</a><a href="${langPath(L, '/clinics')}">${esc(x.trustClinics)}</a></p></div></div></section>
+<section class="msec mfaq"><h2>${esc(c.faqH)}</h2>${faqAll.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="msec" id="apply"><div class="mapply"><div><p class="mk" style="color:var(--clay)">${esc(c.kicker)}</p><h2>${esc(c.formH)}</h2><p class="sub">${esc(c.formP)}</p>${askHtml}</div>
+<form class="mform" id="mform">
+<div class="row"><div><label for="m-name">${esc(c.fName)}</label><input id="m-name" name="name" required maxlength="120" autocomplete="name"></div>
+<div><label for="m-email">${esc(c.fEmail)}</label><input id="m-email" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>
+<div class="row"><div><label for="m-country">${esc(c.fCountry)}</label><input id="m-country" name="country" maxlength="120" autocomplete="country-name"></div>
+<div><label for="m-platform">${esc(c.fPlatform)}</label><select id="m-platform" name="platform" required>${opt(MODEL_PLATFORMS, MODEL_PLATFORMS)}</select></div></div>
+<label for="m-handle">${esc(c.fHandle)}</label><input id="m-handle" name="handle" required maxlength="250" placeholder="${esc(c.fHandlePh)}">
+<div class="row"><div><label for="m-fol">${esc(c.fFollowers)}</label><select id="m-fol" name="followers" required>${opt(MODEL_FOLLOWERS, c.followers)}</select></div>
+<div><label for="m-area">${esc(c.fArea)}</label><select id="m-area" name="area" required>${opt(MODEL_AREAS, c.areaOpts)}</select></div></div>
+<div class="row"><div><label for="m-when">${esc(x.fWhen)}</label><select id="m-when" name="when">${opt(MODEL_WHEN, x.whenOpts)}</select></div>
+<div><label for="m-face">${esc(x.fFace)}</label><select id="m-face" name="face">${opt(MODEL_FACE, x.faceOpts)}</select></div></div>
+<label for="m-contact">${esc(x.fContact)}</label><input id="m-contact" name="contact" maxlength="120" placeholder="${esc(x.fContactPh)}">
+<label for="m-msg">${esc(c.fMsg)}</label><textarea id="m-msg" name="msg" rows="4" maxlength="2500" placeholder="${esc(c.fMsgPh)}"></textarea>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk" style="margin-bottom:0"><input type="checkbox" name="consult" value="1" checked><span>${esc(x.fConsult)}</span></label>
+<label class="chk"><input type="checkbox" name="agree" value="1" required><span>${esc(c.agree)}</span></label>
+<button class="mbtn dark" type="submit">${esc(c.submit)}</button>
+<p class="mmsg" id="mmsg" role="status" hidden></p>
+</form></div></section>
+<p class="mclin">${esc(x.clinicLine)} <a href="${partnersPath(L)}">${esc(x.clinicLink)}</a></p>
+<p class="mnote">${esc(c.imgNote)}</p>
+<div class="msticky"><a href="#apply">${esc(c.cta)}</a></div>
+</main>
+${footerL(L, 'K-LONGEVITY Model Casting')}
 <script>${js}</script>
 </body></html>`
 }
