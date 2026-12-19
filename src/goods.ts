@@ -397,7 +397,7 @@ body.ella{--es:#241A15;--iv:#F4EADB;--kr:#B78B5A;--am:#C99864;--es2:#33261F;--mu
 .ella h1,.ella h2,.ella h3{font-family:var(--pf);font-weight:400;margin:0}
 .ella h2{font-size:clamp(30px,4.4vw,52px);line-height:1.18;letter-spacing:-.005em}
 .ella .in{max-width:1180px;margin:0 auto;padding:0 28px}
-.ebar{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--iv)}
+.ebar{position:absolute;top:0;left:0;right:0;z-index:20;color:var(--iv)}
 .ebar .in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
 .ebar a{color:var(--iv);text-decoration:none;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.82}
 .ebar a:hover{opacity:1;color:var(--am)}
@@ -427,7 +427,7 @@ body.ella{--es:#241A15;--iv:#F4EADB;--kr:#B78B5A;--am:#C99864;--es2:#33261F;--mu
 @keyframes ezoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 @keyframes esweep{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
 .egrain::before{content:"";position:absolute;inset:0;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;z-index:1}
-.ehero .in,.ebar{z-index:2}.ehero .in{position:relative}
+.ehero .in{position:relative;z-index:2}
 .ecamp{text-align:center;padding:clamp(84px,11vw,150px) 0}
 .ecamp .sc{font-family:'Mrs Saint Delafield',cursive;font-size:clamp(46px,6vw,78px);color:var(--kr);line-height:1;margin:0 0 6px}
 .ecamp h2{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(34px,5.6vw,72px);max-width:13em;margin:0 auto}

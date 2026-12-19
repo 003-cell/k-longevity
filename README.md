@@ -158,5 +158,6 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - **번역 구조**: 브랜드 고정 문구(로고, `A scent to remember.`, 캠페인 카피, 필름 제목, 에디션 이름, **향 노트**)는 `ELLA_FIX` 에 영어로 한 번만 두고, 번역이 필요한 문장만 언어별 `Copy` 객체에 둡니다. 언어 추가 = `Copy` 객체 하나 추가 + `ELLA_LANGS` 에 코드 추가.
 - **향 노트**: Top = Black Pepper · Mint · Pine Sap / Heart = Spices · Smoky Balsam · Pine / Base = Guaiacwood · Labdanum · Glowing Embers. 모든 언어에서 영어 표기(병·패키지와 동일). 단계 이름(톱/하트/베이스)만 번역. Product JSON-LD 의 `additionalProperty` 로도 발행.
 - **향 섹션**: `#scent` (`.escent`), 배경 이미지 `scent.webp` (Higgsfield 제작 연출 이미지).
+- **헤더 겹침 주의**: `.ebar` 는 `z-index:20`. 히어로 본문(`.ehero .in`)과 같은 값으로 두면 본문이 헤더를 덮어 언어 선택과 헤더 링크가 눌리지 않습니다 (2026-12-19 수정).
 - **RTL(ar)**: `<html dir="rtl">` + 논리 속성(`text-align:end`, `border-inline-start`, `padding-inline-start`). 영어 고정 문구와 `50 mL`, 향 노트 나열에는 `dir="ltr"` 을 넣어 문장부호 위치가 틀어지지 않게 했습니다.
 - **서체**: 제목은 Playfair Display + 언어별 Noto Serif(ko/ja/zh/th/ar). vi·mn 은 Playfair Display 가 직접 지원.
