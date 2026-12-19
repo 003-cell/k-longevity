@@ -161,6 +161,80 @@ M['medical-dispute-mediation-korea-foreign-patients-k-medi'] = f'''
 {''.join(f'<rect x="882" y="{252 + i * 34}" width="{146 - (i % 3) * 26}" height="10" rx="5" fill="{SAND}"/>' for i in range(5))}
 <path d="M900,424 q20,-26 40,0 t40,0" {S2}/></g>'''
 
+def syringe(x, y, s=1.0, rot=0):
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})"><rect x="-150" y="-26" width="230" height="52" rx="10" fill="#fff" stroke="{CLAY}" stroke-width="5"/>'
+            f'<rect x="-150" y="-26" width="120" height="52" rx="10" fill="{SAND}"/><rect x="-36" y="-26" width="12" height="52" fill="{PINE}"/>'
+            + ''.join(f'<line x1="{-10 + i * 24}" y1="-26" x2="{-10 + i * 24}" y2="-10" stroke="{STONE}" stroke-width="3"/>' for i in range(4))
+            + f'<rect x="-250" y="-7" width="100" height="14" rx="4" fill="{STONE}"/><rect x="-268" y="-34" width="18" height="68" rx="6" fill="{PINE}"/>'
+            f'<rect x="80" y="-12" width="26" height="24" rx="4" fill="{CLAY}"/><line x1="106" y1="0" x2="200" y2="0" stroke="{PINE}" stroke-width="4" stroke-linecap="round"/></g>')
+
+
+M['korean-botulinum-toxin-products-units-resistance-safety'] = f'''
+<rect x="300" y="250" width="170" height="250" rx="22" fill="#fff" stroke="{CLAY}" stroke-width="5"/>
+<path d="M303,380 h164 v98 a19,19 0 0 1 -19,19 h-126 a19,19 0 0 1 -19,-19 Z" fill="{SAND}"/>
+<rect x="328" y="300" width="114" height="62" rx="8" fill="{MIST}" stroke="{STONE}" stroke-width="3"/>
+<rect x="344" y="318" width="60" height="9" rx="4" fill="{STONE}"/><rect x="344" y="338" width="82" height="8" rx="4" fill="{SAND}"/>
+<rect x="330" y="206" width="110" height="48" rx="8" fill="{STONE}"/><rect x="318" y="176" width="134" height="38" rx="10" fill="{PINE}"/>
+{syringe(790, 300, 1.25, -32)}
+<circle cx="640" cy="470" r="9" fill="{SAND}"/><circle cx="700" cy="500" r="6" fill="{STONE}"/><circle cx="590" cy="520" r="5" fill="{SAND}"/>'''
+
+M['revision-rhinoplasty-korea-how-long-to-wait-risks'] = f'''
+<rect x="150" y="150" width="560" height="380" rx="20" fill="#fff" stroke="{CLAY}" stroke-width="5"/>
+<path d="M150,222 h560 v-52 a20,20 0 0 0 -20,-20 h-520 a20,20 0 0 0 -20,20 Z" fill="{CLAY}"/>
+<line x1="270" y1="122" x2="270" y2="182" stroke="{PINE}" stroke-width="12" stroke-linecap="round"/><line x1="590" y1="122" x2="590" y2="182" stroke="{PINE}" stroke-width="12" stroke-linecap="round"/>
+{''.join(f'<rect x="{186 + c * 126}" y="{252 + r * 88}" width="100" height="66" rx="10" fill="{PINE if (r * 4 + c) == 11 else (SAND if (r * 4 + c) < 11 else MIST)}"/>' for r in range(3) for c in range(4))}
+<path d="M860,170 h180 M860,490 h180" stroke="{PINE}" stroke-width="12" stroke-linecap="round"/>
+<path d="M878,182 h144 q0,90 -60,148 q60,58 60,148 h-144 q0,-90 60,-148 q-60,-58 -60,-148 Z" fill="#fff" stroke="{CLAY}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M902,210 h96 q-6,56 -48,96 q-42,-40 -48,-96 Z" fill="{SAND}"/><path d="M910,478 h80 q-4,-40 -40,-62 q-36,22 -40,62 Z" fill="{CLAY}"/>
+<line x1="950" y1="316" x2="950" y2="410" stroke="{CLAY}" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>'''
+
+M['sponsored-cosmetic-treatment-korea-ftc-disclosure-rules-creators'] = f'''
+<rect x="420" y="90" width="300" height="460" rx="40" fill="{PINE}"/><rect x="438" y="124" width="264" height="392" rx="18" fill="#fff"/>
+<rect x="540" y="102" width="60" height="10" rx="5" fill="{STONE}"/>
+<rect x="458" y="144" width="124" height="38" rx="19" fill="{CLAY}"/><rect x="476" y="158" width="88" height="10" rx="5" fill="{PAPER}"/>
+<rect x="458" y="200" width="224" height="170" rx="12" fill="{MIST}"/><circle cx="520" cy="262" r="26" fill="{SAND}"/><path d="M470,370 l70,-74 l54,48 l36,-30 l52,56 Z" fill="{SAND}"/>
+<rect x="458" y="392" width="200" height="10" rx="5" fill="{SAND}"/><rect x="458" y="416" width="150" height="10" rx="5" fill="{SAND}"/><rect x="458" y="440" width="176" height="10" rx="5" fill="{SAND}"/>
+<path d="M330,163 h70" stroke="{CLAY}" stroke-width="5" stroke-linecap="round"/><path d="M384,147 l18,16 l-18,16" {S}/>
+<circle cx="250" cy="163" r="58" {S2}/><path d="M224,165 l18,20 l38,-44" {S}/>
+<g transform="rotate(-10 900 380)"><rect x="800" y="320" width="210" height="130" rx="16" fill="#fff" stroke="{CLAY}" stroke-width="5"/><path d="M800,340 l105,62 l105,-62" {S2}/></g>'''
+
+M['laser-toning-melasma-korea-evidence-sessions-risks'] = f'''
+<circle cx="250" cy="170" r="62" fill="{CLAY}"/>
+{''.join(f'<line x1="{250 + 84 * math.cos(a * math.pi / 6):.0f}" y1="{170 + 84 * math.sin(a * math.pi / 6):.0f}" x2="{250 + 112 * math.cos(a * math.pi / 6):.0f}" y2="{170 + 112 * math.sin(a * math.pi / 6):.0f}" stroke="{CLAY}" stroke-width="7" stroke-linecap="round"/>' for a in range(12))}
+{skin(150, 1050, 330)}
+<ellipse cx="420" cy="352" rx="70" ry="13" fill="{CLAY}" opacity=".55"/><ellipse cx="640" cy="356" rx="96" ry="14" fill="{CLAY}" opacity=".55"/><ellipse cx="860" cy="350" rx="56" ry="11" fill="{CLAY}" opacity=".55"/>
+<rect x="780" y="110" width="150" height="56" rx="14" fill="{PINE}"/><rect x="838" y="166" width="34" height="42" rx="6" fill="{STONE}"/>
+<line x1="855" y1="212" x2="855" y2="322" stroke="{PINE}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+<path d="M300,250 l46,58 M380,214 l34,74" stroke="{STONE}" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>'''
+
+M['bringing-prescription-medication-to-korea-narcotics-permit'] = f'''
+<rect x="470" y="230" width="430" height="290" rx="26" fill="{CLAY}"/><rect x="600" y="180" width="170" height="60" rx="18" fill="none" stroke="{PINE}" stroke-width="12"/>
+<line x1="560" y1="230" x2="560" y2="520" stroke="{PINE}" stroke-width="8"/><line x1="810" y1="230" x2="810" y2="520" stroke="{PINE}" stroke-width="8"/>
+<rect x="640" y="330" width="90" height="60" rx="10" fill="{PAPER}"/><path d="M685,342 v36 M667,360 h36" stroke="{CLAY}" stroke-width="9" stroke-linecap="round"/>
+<rect x="250" y="300" width="150" height="220" rx="20" fill="#fff" stroke="{CLAY}" stroke-width="5"/><rect x="238" y="256" width="174" height="52" rx="12" fill="{PINE}"/>
+<rect x="270" y="360" width="110" height="84" rx="8" fill="{MIST}" stroke="{STONE}" stroke-width="3"/><rect x="286" y="380" width="60" height="9" rx="4" fill="{STONE}"/><rect x="286" y="402" width="78" height="8" rx="4" fill="{SAND}"/><rect x="286" y="420" width="50" height="8" rx="4" fill="{SAND}"/>
+<g transform="rotate(-28 180 500)"><rect x="140" y="482" width="80" height="36" rx="18" fill="{SAND}" stroke="{CLAY}" stroke-width="4"/><line x1="180" y1="482" x2="180" y2="518" stroke="{CLAY}" stroke-width="4"/></g>
+<path d="M900,200 Q960,150 1000,130" fill="none" stroke="{STONE}" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+{plane(1020, 120, 1.4, -30)}'''
+
+M['dermal-filler-korea-blood-vessel-risk-warning-signs'] = f'''
+<path d="M560,560 C560,430 610,400 640,330 C670,260 650,180 700,110" fill="none" stroke="{CLAY}" stroke-width="16" stroke-linecap="round"/>
+<path d="M640,330 C700,300 760,310 830,250 C870,216 880,170 930,140" fill="none" stroke="{CLAY}" stroke-width="10" stroke-linecap="round"/>
+<path d="M606,410 C540,380 500,330 470,250 C456,214 430,190 400,170" fill="none" stroke="{CLAY}" stroke-width="10" stroke-linecap="round"/>
+<path d="M830,250 C880,270 930,262 980,290 M470,250 C420,262 380,300 330,300" fill="none" stroke="{STONE}" stroke-width="6" stroke-linecap="round"/>
+<path d="M700,110 C690,90 700,70 716,60 M930,140 q30,-6 46,-30 M400,170 q-30,-4 -50,-28" fill="none" stroke="{STONE}" stroke-width="5" stroke-linecap="round"/>
+{syringe(330, 450, 1.0, 24)}
+<path d="M930,380 l96,166 h-192 Z" fill="#fff" stroke="{PINE}" stroke-width="8" stroke-linejoin="round"/><line x1="930" y1="440" x2="930" y2="494" stroke="{PINE}" stroke-width="10" stroke-linecap="round"/><circle cx="930" cy="518" r="7" fill="{PINE}"/>'''
+
+M['korea-medical-advertising-law-patient-testimonials-article-56'] = f'''
+<path d="M250,290 l250,-110 v300 l-250,-110 Z" fill="{CLAY}"/><rect x="190" y="290" width="70" height="80" rx="12" fill="{PINE}"/>
+<path d="M290,378 l24,96 h52 l-22,-76 Z" fill="{STONE}"/><rect x="500" y="160" width="26" height="340" rx="13" fill="{PINE}"/>
+<path d="M566,270 q40,60 0,120 M604,236 q66,94 0,188" {S2}/>
+<path d="M740,170 h280 a26,26 0 0 1 26,26 v170 a26,26 0 0 1 -26,26 h-150 l-56,56 v-56 h-74 a26,26 0 0 1 -26,-26 v-170 a26,26 0 0 1 26,-26 Z" fill="#fff" stroke="{CLAY}" stroke-width="5" stroke-linejoin="round"/>
+{''.join(f'<path d="M{790 + i * 62},228 l8,17 l19,2 l-14,13 l4,19 l-17,-10 l-17,10 l4,-19 l-14,-13 l19,-2 Z" fill="{SAND}"/>' for i in range(4))}
+<rect x="776" y="300" width="196" height="10" rx="5" fill="{SAND}"/><rect x="776" y="326" width="140" height="10" rx="5" fill="{SAND}"/>
+<line x1="730" y1="440" x2="1050" y2="140" stroke="{PINE}" stroke-width="10" stroke-linecap="round"/>'''
+
 
 def svg(slug):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
