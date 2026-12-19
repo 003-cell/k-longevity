@@ -1286,7 +1286,8 @@ function modelsSitemap() {
 }
 
 const MODEL_CSS = `<style>
-.mc h1,.mc h2,.mc h3,.mc p,.mc li,.mc span{word-break:keep-all}
+.mc:lang(ko) h1,.mc:lang(ko) h2,.mc:lang(ko) h3,.mc:lang(ko) p,.mc:lang(ko) li,.mc:lang(ko) span{word-break:keep-all}
+.mc h1,.mc h2,.mc p,.mc li,.mc span,.mc b{overflow-wrap:anywhere}
 .mc{--gold:#C9A87C;padding:0!important;margin:0;max-width:none}
 .mhero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;background:#2A2420;overflow:hidden}
 .mhero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -1357,7 +1358,7 @@ const MODEL_CSS = `<style>
 .mform .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .mform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.55;margin:18px 0}
 .mform .chk input{width:auto;margin-top:4px}
-.mform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mform{position:relative}.mform .hp{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;clip:rect(0 0 0 0);overflow:hidden}
 .mform .mbtn{width:100%}
 .mmsg{margin:16px 0 0;font-size:15.5px;font-weight:600}
 .mmsg.err{color:#9A3324}
@@ -1387,6 +1388,7 @@ const MODEL_CSS = `<style>
 .mnote{max-width:1120px;margin:40px auto 0;padding:0 24px 64px;font-size:12.5px;color:var(--stone)}
 .msticky{display:none}
 [dir=rtl] .mband li{padding-left:0;padding-right:18px}
+[dir=rtl] .mband li:before{left:auto;right:0}[dir=rtl] .mplan li{padding:14px 30px 14px 0}[dir=rtl] .mplan li:before{left:auto;right:0}[dir=rtl] .msteps li{padding:22px 0 0 18px;margin-right:0;margin-left:14px}[dir=rtl] .mcast a.go:after{content:' ←'}[dir=rtl] .mlinks a{margin:0 0 8px 18px}[dir=rtl] .mask a,[dir=rtl] .mask button{margin:0 0 8px 8px}
 @media(max-width:900px){.moffer{grid-template-columns:1fr 1fr}.msteps{grid-template-columns:1fr 1fr}.msteps li{margin-bottom:26px}.msplit,.mapply{grid-template-columns:1fr;gap:28px}.mband ul{columns:1}}
 @media(max-width:600px){.mhero{display:block;min-height:0}.mhero img.bg{position:relative;display:block;height:auto;aspect-ratio:5/4;object-position:50% 25%}.mhero:after{inset:auto 0 auto 0;top:0;height:calc(100vw*.8);background:linear-gradient(180deg,rgba(42,36,32,0) 60%,#2A2420 100%)}.mhero .in{padding:6px 20px 40px}.msec{padding:56px 20px 0}.moffer{grid-template-columns:1fr}.mwho{grid-template-columns:1fr;gap:14px}.mwho img{aspect-ratio:5/4;object-position:50% 20%}.msteps{grid-template-columns:1fr}.msteps li{margin-right:0}.mform{padding:20px}.mform .row{grid-template-columns:1fr}.mband .in{padding:52px 20px}
 .msticky{display:block;transform:translateY(110%);transition:transform .25s;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
@@ -1449,7 +1451,7 @@ fetch('/api/model-apply',{method:'POST',headers:{'Content-Type':'application/jso
   const askHtml = `<div class="mask"><b>${esc(x.askH)}</b><p>${esc(x.askP)}</p>${wa}${wc}<a href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Model Casting')}">${esc(CONTACT.email)}</a></div>`
   return `${head({ title: c.title, desc: c.desc, path, lang: L, alts: modelAlts(), image: img + 'hero.webp', extra: ld.map(jsonld).join('\n') + MODEL_CSS })}
 <body${bodyCls(L)}>
-${headerL(L)}
+${headerL(L, '/model')}
 <main class="mc">
 <section class="mhero"><img class="bg" src="${img}hero.webp" width="1600" height="900" alt="" fetchpriority="high">
 <div class="in"><p class="mk">${esc(c.kicker)}</p><h1>${esc(c.h1)}</h1><p class="ld">${esc(c.lead)}</p>

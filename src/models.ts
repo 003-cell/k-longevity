@@ -5,6 +5,7 @@
 // - 결과 보장, 전후 비교를 증거로 쓰는 표현, 대본에 의한 후기를 요구하지 않습니다. 협찬 표기는 필수입니다.
 // - 사진은 연출 이미지이며 실제 참가자·시술 결과가 아님을 페이지에 표기합니다.
 import type { Lang } from './i18n'
+import { MORE_COPY, MORE_EXTRA } from './models_more'
 
 export type ModelCopy = {
   title: string
@@ -51,7 +52,7 @@ export type ModelCopy = {
   imgNote: string
 }
 
-export const MODEL_LANGS: Lang[] = ['en', 'vi', 'zh', 'ko']
+export const MODEL_LANGS: Lang[] = ['en', 'ko', 'ja', 'zh', 'mn', 'vi', 'ar', 'th']
 export const hasModelTr = (l: Lang) => MODEL_LANGS.includes(l)
 /** 서버 저장용 값(언어 무관) — 각 언어의 followers / areaOpts 배열과 같은 순서 */
 export const MODEL_FOLLOWERS = ['<10k', '10k-50k', '50k-200k', '200k-1m', '1m+'] as const
@@ -366,7 +367,7 @@ const ko: ModelCopy = {
   imgNote: '연출 이미지입니다. 실제 프로그램 참가자나 시술 결과가 아닙니다.',
 }
 
-const COPY: Partial<Record<Lang, ModelCopy>> = { en, vi, zh, ko }
+const COPY: Partial<Record<Lang, ModelCopy>> = { en, vi, zh, ko, ...MORE_COPY }
 export const modelCopy = (l: Lang): ModelCopy => COPY[l] || en
 
 // ── 2차 보완 (2026-12-19): 모집 공고, 미선발 시 일반 상담 동선, 신뢰 블록, 사전 문의, 추가 지원 항목 ──
@@ -553,5 +554,5 @@ const xKo: ModelExtra = {
   clinicLink: '파트너팀에 문의',
 }
 
-const EXTRA: Partial<Record<Lang, ModelExtra>> = { en: xEn, vi: xVi, zh: xZh, ko: xKo }
+const EXTRA: Partial<Record<Lang, ModelExtra>> = { en: xEn, vi: xVi, zh: xZh, ko: xKo, ...MORE_EXTRA }
 export const modelExtra = (l: Lang): ModelExtra => EXTRA[l] || xEn
