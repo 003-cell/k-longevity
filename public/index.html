@@ -28,7 +28,8 @@ html[lang="vi"] body{--sans:'Noto Sans','Figtree',sans-serif;--serif:'Jost','Not
 html[lang="ar"] body{--sans:'Noto Sans Arabic','Noto Sans',sans-serif;--serif:'Noto Sans Arabic',serif}
 html[lang="th"] body{--sans:'Noto Sans Thai','Noto Sans',sans-serif;--serif:'Noto Sans Thai',serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* 부드러운 스크롤은 페이지가 다 열린 뒤에만 켭니다. 다른 페이지에서 /#consult 로 들어올 때 긴 홈 화면을 몇 초 동안 훑지 않고 바로 폼에 도착하도록 */
+html.kl-smooth{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -1344,6 +1345,8 @@ setLang(T[initial]?initial:'en');
 
 /* ═══ 상담 폼 → 서버(D1) 저장. 서버 저장 실패 시에만 메일 앱(mailto)으로 폴백 ═══ */
 let submitting = false;
+// 홈에 오기 전 마지막으로 본 페이지(아티클·병원 등). kl-ui.js 가 sessionStorage 에 적어 둔 경로만 읽습니다(사이트 안 경로, 개인정보 아님).
+function srcPage(){ try{ const f = sessionStorage.getItem('kl_from') || ''; return /^\/[^\s<>]{1,200}$/.test(f) ? ' <- ' + f : ''; }catch(err){ return ''; } }
 async function submitForm(e){
   e.preventDefault();
   if(submitting) return false;
@@ -1357,7 +1360,7 @@ async function submitForm(e){
     msg: document.getElementById('f_msg').value,
     website: document.getElementById('f_website').value,
     lang: l,
-    page: location.pathname + location.search
+    page: location.pathname + location.search + srcPage()
   };
   const msgs = {en:'Thank you. Our coordinator will reply within 24 hours.', ko:'감사합니다. 전담 코디네이터가 24시간 이내에 답변드립니다.', ja:'ありがとうございます。専任担当者が24時間以内にご返信します。', zh:'感谢您的咨询。专属协调员将在24小时内回复您。', mn:'Баярлалаа. Манай зохицуулагч 24 цагийн дотор хариулна.', vi:'Cảm ơn bạn. Điều phối viên của chúng tôi sẽ phản hồi trong 24 giờ.', ar:'شكرًا لك. سيرد منسّقنا خلال 24 ساعة.', th:'ขอบคุณค่ะ ผู้ประสานงานจะตอบกลับภายใน 24 ชั่วโมง'};
   const btn = form.querySelector('button[type=submit]');
@@ -1645,6 +1648,8 @@ if(rm||c.saveData||window.innerWidth<760)return;
 v.addEventListener('playing',function(){v.classList.add('on')});v.src='/static/brand/hero.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}})();
 </script>
 <script>
+/* 첫 도착(주소의 #위치)은 즉시 이동, 그 뒤 페이지 안 이동만 부드럽게 */
+window.addEventListener('load', function(){ setTimeout(function(){ document.documentElement.classList.add('kl-smooth'); }, 300); });
 (function(){var v=document.getElementById('rideVideo');if(v){try{
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,c=navigator.connection||{};
 if(!rm&&!c.saveData&&'IntersectionObserver' in window){var stop=false;v.addEventListener('pause',function(){if(!v.dataset.auto)stop=true});
