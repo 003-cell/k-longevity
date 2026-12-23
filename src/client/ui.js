@@ -58,7 +58,7 @@
     if (C.whatsapp) list.push({ ic: 'WA', bg: '#25D366', label: T('w_whatsapp'), href: 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(m), ext: 1 });
     if (C.wechatId) list.push({ ic: 'WC', bg: '#07C160', label: T('w_wechat'), sub: C.wechatId + ' · ' + T('w_wechat_hint'), copy: C.wechatId });
     if (C.kakaoUrl) list.push({ ic: 'KT', bg: '#FEE500', fg: '#3B1E1E', label: T('w_kakao'), href: C.kakaoUrl, ext: 1 });
-    if (C.lineId) list.push({ ic: 'LN', bg: '#06C755', label: T('w_line'), href: 'https://line.me/R/ti/p/' + encodeURIComponent(C.lineId), ext: 1 });
+    if (C.lineUrl || C.lineId) list.push({ ic: 'LN', bg: '#06C755', label: T('w_line'), href: C.lineUrl || ('https://line.me/R/ti/p/' + encodeURIComponent(C.lineId)), ext: 1 });
     if (C.phone) list.push({ ic: 'TEL', bg: '#3A312C', label: T('w_phone'), sub: C.phone, href: 'tel:' + C.phone.replace(/[^+\d]/g, '') });
     if (C.email) list.push({ ic: '@', bg: '#8C7F77', label: T('w_email'), sub: C.email, href: 'mailto:' + C.email + '?subject=' + encodeURIComponent('K-LONGEVITY') + '&body=' + encodeURIComponent(m) });
     list.push({ ic: '✎', bg: '#726055', label: T('w_form'), href: home() + '#consult' });
