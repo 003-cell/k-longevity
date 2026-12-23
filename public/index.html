@@ -828,6 +828,7 @@ html[lang="ko"] .ride h3,html[lang="ko"] .ride p{word-break:keep-all}
         <button onclick="admTab(1,this)">✏️ 콘텐츠 편집</button>
         <button onclick="admTab(2,this)">📞 연락처 설정</button>
         <button onclick="admTab(3,this)">💾 백업 / 복원</button>
+        <button onclick="admTab(4,this)">🤝 크루·모델 지원 <span id="paBadge"></span></button>
       </div>
 
       <!-- Tab 0: DB -->
@@ -893,6 +894,28 @@ html[lang="ko"] .ride h3,html[lang="ko"] .ride p{word-break:keep-all}
           <p class="hint">다른 브라우저/PC에서 내보낸 JSON을 불러와 동일한 수정 상태를 복원합니다.</p>
           <input type="file" id="impFile" accept=".json">
           <button class="abtn" onclick="importJSON()" style="margin-top:10px">가져오기 실행</button>
+        </div>
+      </div>
+
+      <!-- Tab 4: Crew / Model applications -->
+      <div class="adm-panel" id="tab4">
+        <div class="stat-mini">
+          <div><b id="paTotal">0</b><span>전체 지원</span></div>
+          <div><b id="paCrew">0</b><span>크루(파트너) 지원</span></div>
+          <div><b id="paModel">0</b><span>모델 지원</span></div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-row">
+            <h3 style="margin:0;flex:1">크루·모델 지원서 목록</h3>
+            <select id="paFilter" onchange="renderPA()">
+              <option value="">전체 유형</option>
+              <option value="crew">크루(파트너)만</option>
+              <option value="model">모델만</option>
+            </select>
+            <button class="abtn" onclick="exportPACSV()">CSV 다운로드</button>
+          </div>
+          <p class="hint">/partners 와 /model 의 지원서입니다(서버 저장, 최근 2,000건). 이 화면은 조회 전용입니다. 조건·보상은 이 화면이나 메신저로 약속하지 않고 서면 계약으로만 정합니다.</p>
+          <div id="paTableWrap"></div>
         </div>
       </div>
 
@@ -1412,11 +1435,11 @@ async function admLogin(){
     else alert('비밀번호가 올바르지 않습니다.');
   }
 }
-function admLogout(){ admToken=''; admItems=[]; closeAdmin(); }
+function admLogout(){ admToken=''; admItems=[]; paItems=[]; paState=''; closeAdmin(); }
 function showAdmBody(){
   document.getElementById('loginBox').style.display='none';
   document.getElementById('admBody').style.display='block';
-  renderDB(); loadDB(); renderEditor();
+  renderDB(); loadDB(); renderEditor(); loadPA();
   document.getElementById('cfgEmail').value = cfgEmail();
 }
 function admTab(i,btn){
@@ -1424,6 +1447,7 @@ function admTab(i,btn){
   btn.classList.add('on');
   document.querySelectorAll('.adm-panel').forEach((p,j)=>p.classList.toggle('on', i===j));
   if(i===0) loadDB();
+  if(i===4) loadPA();
 }
 if(location.hash==='#admin') openAdmin();
 window.addEventListener('hashchange',()=>{ if(location.hash==='#admin') openAdmin(); });
@@ -1468,6 +1492,47 @@ function exportCSV(){
   const cell = c=>{ let v=String(c||''); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
   const csv = '\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\n');
   dl(csv,'k-longevity_inquiries.csv','text/csv');
+}
+/* ── Tab 4: Crew / Model applications (조회 전용) ── */
+let paItems = [];
+let paState = ''; // '' = 정상, 'error' = 불러오지 못함
+const PA_TYPE = {creator:'크리에이터',agency:'에이전시',travel:'여행사',interpreter:'통역·코디',clinic:'해외 클리닉',community:'커뮤니티',other:'기타',model:'모델'};
+async function loadPA(){
+  try{
+    const r = await admFetch('/api/admin/partners');
+    if(r.status===401){ alert('로그인이 만료되었습니다. 다시 로그인하세요.'); admLogout(); return; }
+    if(r.ok){ paItems = (await r.json()).items || []; paState=''; } else { paState='error'; }
+  }catch(e){ paState='error'; }
+  renderPA();
+}
+function paRows(){
+  const f = (document.getElementById('paFilter')||{}).value || '';
+  return paItems.filter(r=> f==='model' ? r.ptype==='model' : f==='crew' ? r.ptype!=='model' : true);
+}
+function renderPA(){
+  const all = paItems;
+  const nModel = all.filter(r=>r.ptype==='model').length;
+  document.getElementById('paTotal').textContent = all.length;
+  document.getElementById('paCrew').textContent = all.length - nModel;
+  document.getElementById('paModel').textContent = nModel;
+  document.getElementById('paBadge').textContent = all.length ? '('+all.length+')' : '';
+  const w = document.getElementById('paTableWrap');
+  if(paState==='error'){ w.innerHTML = '<div class="db-empty">지원서 목록을 불러오지 못했습니다. 잠시 후 탭을 다시 눌러 주세요.</div>'; return; }
+  const rows = paRows();
+  if(!rows.length){ w.innerHTML = '<div class="db-empty">'+(all.length ? '이 유형의 지원서가 없습니다.' : '아직 지원서가 없습니다. /partners 또는 /model 에서 지원서가 제출되면 이곳에 기록됩니다.')+'<br><span style="font-size:12px">(일시는 UTC 기준)</span></div>'; return; }
+  let h = '<div style="overflow-x:auto"><table class="db"><tr><th>일시(UTC)</th><th>유형</th><th>이름</th><th>국가</th><th>이메일</th><th>채널</th><th>시장·트랙</th><th>언어</th><th>접속국</th><th>내용</th></tr>';
+  rows.forEach(r=>{
+    h += '<tr><td style="white-space:nowrap">'+esc(String(r.ts||'').slice(0,16).replace('T',' '))+'</td><td style="white-space:nowrap">'+esc(PA_TYPE[r.ptype]||r.ptype)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.country)+'</td><td>'+esc(r.email)+'</td><td style="max-width:220px;word-break:break-all">'+esc(r.channel)+'</td><td>'+esc(r.market)+'</td><td>'+esc(r.lang)+'</td><td>'+esc(r.ip_country)+'</td><td style="max-width:280px;white-space:pre-wrap">'+esc(r.msg)+'</td></tr>';
+  });
+  w.innerHTML = h+'</table></div>';
+}
+function exportPACSV(){
+  const rows = [['datetime_utc','type','name','country','email','channel','market','lang','ip_country','page','status','message']].concat(
+    paRows().map(r=>[r.ts,r.ptype,r.name,r.country,r.email,r.channel,r.market,r.lang,r.ip_country,r.page,r.status,r.msg]));
+  // 수식 주입 방지: = + - @ 로 시작하는 셀 앞에 작은따옴표
+  const cell = c=>{ let v=String(c||''); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+  const csv = '\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\n');
+  dl(csv,'k-longevity_crew_applications.csv','text/csv');
 }
 function dl(content,name,type){
   const a=document.createElement('a');
