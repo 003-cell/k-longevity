@@ -303,6 +303,24 @@ html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
 .prog .num,.prog h4,.prog p{padding:0 22px}
 .prog .num{margin-top:20px;font-style:normal;letter-spacing:.12em}
 .img-note{margin-top:18px;font-size:12px;color:var(--stone)}
+/* ── Premium ride (#ride) ── */
+.ride{background:var(--ink);color:#fff}
+/* 데스크톱 메뉴는 폭이 남는 한국어·중국어에서만 차량 메뉴 표시 */
+@media(min-width:1181px){html:not([lang="ko"]):not([lang^="zh"]) .nav-links a[href="#ride"]{display:none}}
+.ride h2{max-width:none;text-wrap:balance}
+.ride .sec-eyebrow{color:var(--accent-dark)}
+.ride .sec-sub{color:rgba(255,255,255,.74)}
+.ride-film{position:relative;margin-top:44px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.ride-film video{width:100%;height:100%;object-fit:cover;display:block}
+.ride-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px;list-style:none}
+.ride-steps img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.ride-steps h3{margin-top:16px;font-size:16.5px;font-weight:600;line-height:1.35}
+.ride-steps p{margin-top:6px;font-size:14px;color:rgba(255,255,255,.7)}
+.ride-foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:40px}
+.ride-foot p{flex:1 1 320px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.62)}
+html[lang="ko"] .ride h3,html[lang="ko"] .ride p{word-break:keep-all}
+@media(max-width:900px){.ride-steps{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media(max-width:560px){.ride-steps{gap:24px 12px}.ride-steps h3{font-size:15px}.ride-steps p{font-size:13.5px}.ride-film{margin-inline:-28px;border-radius:0}.ride .btn{width:100%}}
 .best-home{background:#fff;padding:96px 0 88px;border-bottom:1px solid var(--line)}
 .best-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:44px}
 .best-card{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 0 18px;overflow:hidden;transition:.2s}
@@ -445,6 +463,7 @@ html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
       <a href="#why" data-i18n="nav_why"></a>
       <a href="#programs" data-i18n="nav_programs"></a>
       <a href="#journey" data-i18n="nav_journey"></a>
+      <a href="#ride" data-i18n="nav_ride"></a>
       <a href="#network" data-i18n="nav_network"></a>
       <a href="#news" data-i18n="nav_news"></a>
       <a href="/clinics" data-lp="/clinics" data-wi18n="nav_clinics">Clinics</a>
@@ -584,7 +603,26 @@ html[lang="ko"] .hero h1,html[lang="ko"] h2{word-break:keep-all}
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="ride" id="ride">
+  <div class="wrap">
+    <div class="sec-eyebrow" data-i18n="rd_eyebrow"></div>
+    <h2 data-i18n="rd_h2"></h2>
+    <p class="sec-sub" data-i18n="rd_sub"></p>
+    <div class="ride-film"><video id="rideVideo" muted loop playsinline controls preload="none" poster="/static/ride/poster.webp" aria-label="Toyota Alphard transfer film (illustrative)"><source src="/static/ride/ride.mp4" type="video/mp4"></video></div>
+    <ul class="ride-steps">
+      <li><img src="/static/ride/airport.webp" width="960" height="600" loading="lazy" decoding="async" alt="Chauffeur meeting a traveller beside a Toyota Alphard at the airport (illustrative)"><h3 data-i18n="rd1_h"></h3><p data-i18n="rd1_p"></p></li>
+      <li><img src="/static/ride/cabin.webp" width="960" height="600" loading="lazy" decoding="async" alt="Second-row seats of a Toyota Alphard (illustrative)"><h3 data-i18n="rd2_h"></h3><p data-i18n="rd2_p"></p></li>
+      <li><img src="/static/ride/clinic.webp" width="960" height="600" loading="lazy" decoding="async" alt="Coordinator greeting a guest beside a Toyota Alphard (illustrative)"><h3 data-i18n="rd3_h"></h3><p data-i18n="rd3_p"></p></li>
+      <li><img src="/static/ride/drive.webp" width="960" height="600" loading="lazy" decoding="async" alt="Toyota Alphard driving along the Han River at dusk (illustrative)"><h3 data-i18n="rd4_h"></h3><p data-i18n="rd4_p"></p></li>
+    </ul>
+    <div class="ride-foot">
+      <a class="btn solid" href="#consult" data-ride data-i18n="rd_cta"></a>
+      <p data-i18n="rd_note"></p>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <div class="sec-eyebrow" data-i18n="s_eyebrow"></div>
     <h2 data-i18n="s_h2"></h2>
@@ -863,6 +901,7 @@ const RTL_LANGS = ['ar'];
 /* ═══ 번역 데이터 ═══ */
 const T = {
 en:{
+  nav_ride:"Private Car", rd_eyebrow:"Premium service · Toyota Alphard", rd_h2:"One car, from landing to departure", rd_sub:"A chauffeured Toyota Alphard for the whole of your stay: airport, hotel, clinic and the way home. Your coordinator plans every ride around your appointments.", rd1_h:"Airport pickup", rd1_p:"Your driver waits for your flight and takes your luggage to the car.", rd2_h:"A cabin to rest in", rd2_p:"Separate second-row seats with room to recline between appointments.", rd3_h:"To the clinic door", rd3_p:"Rides are timed to your visits, and your coordinator is told when you arrive.", rd4_h:"Hotel and departure", rd4_p:"Back to your hotel after treatment, and to the airport on the day you fly.", rd_cta:"Ask about the private car", rd_note:"Available on advance request and subject to vehicle availability. Vehicle, schedule and cost are confirmed in writing before you book. This is not an ambulance or medical transport service; ask your clinic when it is safe to travel. Images and film are illustrative. K-LONGEVITY is not affiliated with Toyota.", rd_msg:"I would like to ask about the private car service (Toyota Alphard).",
   nav_why:"Why K-Longevity", nav_programs:"Programs", nav_journey:"Your Journey", nav_network:"Global Network", nav_cta:"Free Consultation",
   hero_eyebrow:"Korea Medical & Longevity Platform",
   hero_h1:"Your trusted <em>medical partner</em> in Korea.",
@@ -909,6 +948,7 @@ en:{
   ft_tag:"Engineered for Results — 결과를 설계합니다."
 },
 ko:{
+  nav_ride:"전용 차량", rd_eyebrow:"프리미엄 서비스 · 토요타 알파드", rd_h2:"도착부터 출국까지, 한 대의 차로", rd_sub:"공항, 호텔, 병원, 그리고 돌아가는 길까지. 기사가 운전하는 토요타 알파드가 체류 기간 내내 함께합니다. 모든 이동은 코디네이터가 진료 일정에 맞춰 준비합니다.", rd1_h:"공항 픽업", rd1_p:"항공편 도착에 맞춰 기사가 기다리고, 짐을 차까지 옮겨 드립니다.", rd2_h:"쉬어 가는 실내", rd2_p:"독립된 2열 좌석에 기대어 일정 사이에 편히 쉬실 수 있습니다.", rd3_h:"병원 문 앞까지", rd3_p:"진료 시간에 맞춰 이동하고, 도착하면 코디네이터에게 바로 알립니다.", rd4_h:"호텔과 공항 샌딩", rd4_p:"진료 후에는 호텔로, 출국일에는 공항까지 모셔다 드립니다.", rd_cta:"전용 차량 문의하기", rd_note:"사전 예약제이며 차량 상황에 따라 제공됩니다. 차량, 일정, 비용은 예약 전에 서면으로 확정합니다. 구급차나 의료 이송 서비스가 아니며, 이동 가능 시점은 병원에 확인하시기 바랍니다. 이미지와 영상은 연출된 것입니다. K-LONGEVITY는 토요타와 제휴 관계가 아닙니다.", rd_msg:"전용 차량(토요타 알파드) 서비스를 문의합니다.",
   nav_why:"케이롱제비티", nav_programs:"프로그램", nav_journey:"이용 절차", nav_network:"글로벌 네트워크", nav_cta:"무료 상담",
   hero_eyebrow:"코리아 메디컬 & 롱제비티 플랫폼",
   hero_h1:"한국에서 믿을 수 있는<br><em>의료 파트너</em>.",
@@ -955,6 +995,7 @@ ko:{
   ft_tag:"Engineered for Results — 결과를 설계합니다."
 },
 ja:{
+  nav_ride:"専用車", rd_eyebrow:"プレミアムサービス · トヨタ アルファード", rd_h2:"到着から出国まで、一台で", rd_sub:"空港、ホテル、クリニック、そして帰り道まで。運転手付きのトヨタ アルファードがご滞在中ずっとお供します。移動はすべて、担当コーディネーターが診療予定に合わせて手配します。", rd1_h:"空港でのお出迎え", rd1_p:"到着便に合わせて運転手がお待ちし、お荷物を車までお運びします。", rd2_h:"くつろげる車内", rd2_p:"独立した2列目シートで、予定の合間にゆっくりお休みいただけます。", rd3_h:"クリニックの前まで", rd3_p:"診療時間に合わせて移動し、到着をコーディネーターに知らせます。", rd4_h:"ホテルと空港へのお送り", rd4_p:"診療後はホテルへ、ご出国の日は空港までお送りします。", rd_cta:"専用車について問い合わせる", rd_note:"事前予約制で、車両の空き状況により提供します。車両・日程・費用はご予約前に書面で確定します。救急車や医療搬送サービスではありません。移動できる時期はクリニックにご確認ください。画像と映像はイメージです。K-LONGEVITYはトヨタと提携関係にありません。", rd_msg:"専用車（トヨタ アルファード）サービスについて問い合わせます。",
   nav_why:"K-Longevityとは", nav_programs:"プログラム", nav_journey:"ご利用の流れ", nav_network:"グローバルネットワーク", nav_cta:"無料相談",
   hero_eyebrow:"韓国メディカル＆ロンジェビティ・プラットフォーム",
   hero_h1:"韓国で信頼できる、<br>あなたの<em>医療パートナー</em>。",
@@ -1001,6 +1042,7 @@ ja:{
   ft_tag:"Engineered for Results — 結果を設計します。"
 },
 zh:{
+  nav_ride:"专车服务", rd_eyebrow:"尊享服务 · 丰田埃尔法", rd_h2:"从落地到离境，一车相伴", rd_sub:"机场、酒店、诊所，直到返程。配备司机的丰田埃尔法在您停留期间全程相随，每一段行程都由协调员按就诊时间安排。", rd1_h:"机场接机", rd1_p:"司机按航班到达时间等候，并将行李送上车。", rd2_h:"安心休息的车厢", rd2_p:"独立的第二排座椅，让您在行程之间放松休息。", rd3_h:"直达诊所门口", rd3_p:"按就诊时间出发，抵达后立即通知协调员。", rd4_h:"酒店与送机", rd4_p:"诊疗后送您回酒店，离境当天送您到机场。", rd_cta:"咨询专车服务", rd_note:"需提前预约，并视车辆情况提供。车辆、日程与费用在预订前以书面确认。本服务并非救护车或医疗转运，何时适合出行请向诊所确认。图片与影片均为演绎。K-LONGEVITY 与丰田无关联关系。", rd_msg:"我想咨询专车服务（丰田埃尔法）。",
   nav_why:"为何选择我们", nav_programs:"项目", nav_journey:"服务流程", nav_network:"全球网络", nav_cta:"免费咨询",
   hero_eyebrow:"韩国医疗与长寿健康平台",
   hero_h1:"您在韩国值得信赖的<br><em>医疗伙伴</em>。",
@@ -1047,6 +1089,7 @@ zh:{
   ft_tag:"Engineered for Results — 设计结果。"
 },
 mn:{
+  nav_ride:"Хувийн машин", rd_eyebrow:"Премиум үйлчилгээ · Toyota Alphard", rd_h2:"Газардсанаас буцах хүртэл нэг машин", rd_sub:"Онгоцны буудал, зочид буудал, эмнэлэг, буцах зам хүртэл. Жолоочтой Toyota Alphard таны байх хугацаанд хамт байна. Бүх зорчилтыг зохицуулагч үзлэгийн цагт тааруулан төлөвлөнө.", rd1_h:"Буудлаас тосох", rd1_p:"Жолооч таны нислэгийг хүлээж, ачааг машинд хүргэнэ.", rd2_h:"Амрах орон зай", rd2_p:"Хоёрдугаар эгнээний тусдаа суудалд үзлэгийн хооронд тухлан амарна.", rd3_h:"Эмнэлгийн үүд хүртэл", rd3_p:"Үзлэгийн цагт тааруулан хүргэж, ирснийг тань зохицуулагчид мэдэгдэнэ.", rd4_h:"Зочид буудал ба буцах өдөр", rd4_p:"Эмчилгээний дараа буудалд, нисэх өдөр онгоцны буудалд хүргэнэ.", rd_cta:"Хувийн машины талаар асуух", rd_note:"Урьдчилан захиалах бөгөөд машины боломжоос хамаарна. Машин, хуваарь, зардлыг захиалахаас өмнө бичгээр баталгаажуулна. Энэ нь түргэн тусламж эсвэл эмнэлгийн тээвэр биш; хэзээ зорчиж болохыг эмнэлгээсээ асууна уу. Зураг, бичлэг нь жишээ дүрслэл. K-LONGEVITY нь Toyota-тай хамааралгүй.", rd_msg:"Хувийн машины үйлчилгээний (Toyota Alphard) талаар асуумаар байна.",
   nav_why:"Яагаад K-Longevity", nav_programs:"Хөтөлбөр", nav_journey:"Үйлчилгээний дараалал", nav_network:"Олон улсын сүлжээ", nav_cta:"Үнэгүй зөвлөгөө",
   hero_eyebrow:"Солонгосын эмнэлэг ба урт наслалтын платформ",
   hero_h1:"Солонгос дахь таны итгэлт <em>эмнэлгийн түнш</em>.",
@@ -1093,6 +1136,7 @@ mn:{
   ft_tag:"Engineered for Results — Үр дүнг төлөвлөнө."
 },
 vi:{
+  nav_ride:"Xe riêng", rd_eyebrow:"Dịch vụ cao cấp · Toyota Alphard", rd_h2:"Một chiếc xe, từ lúc hạ cánh đến khi về nước", rd_sub:"Sân bay, khách sạn, phòng khám và cả đường về. Toyota Alphard có tài xế đồng hành suốt thời gian bạn lưu trú. Mọi chuyến đi được điều phối viên sắp xếp theo lịch khám.", rd1_h:"Đón tại sân bay", rd1_p:"Tài xế chờ theo giờ chuyến bay và đưa hành lý ra xe.", rd2_h:"Khoang xe để nghỉ ngơi", rd2_p:"Ghế riêng ở hàng thứ hai, thoải mái ngả lưng giữa các lịch hẹn.", rd3_h:"Đến tận cửa phòng khám", rd3_p:"Xe đi đúng giờ hẹn và điều phối viên được báo khi bạn đến nơi.", rd4_h:"Về khách sạn và ra sân bay", rd4_p:"Đưa bạn về khách sạn sau điều trị và ra sân bay vào ngày bay.", rd_cta:"Hỏi về xe riêng", rd_note:"Cần đặt trước và tùy tình trạng xe. Loại xe, lịch trình và chi phí được xác nhận bằng văn bản trước khi đặt. Đây không phải xe cứu thương hay dịch vụ vận chuyển y tế; hãy hỏi phòng khám khi nào bạn có thể di chuyển. Hình ảnh và phim mang tính minh họa. K-LONGEVITY không liên kết với Toyota.", rd_msg:"Tôi muốn hỏi về dịch vụ xe riêng (Toyota Alphard).",
   nav_why:"Vì sao K-Longevity", nav_programs:"Chương trình", nav_journey:"Quy trình", nav_network:"Mạng lưới toàn cầu", nav_cta:"Tư vấn miễn phí",
   hero_eyebrow:"Nền tảng Y tế & Trường thọ Hàn Quốc",
   hero_h1:"Đối tác <em>y tế đáng tin cậy</em> của bạn tại Hàn Quốc.",
@@ -1139,6 +1183,7 @@ vi:{
   ft_tag:"Engineered for Results — Thiết kế nên kết quả."
 },
 ar:{
+  nav_ride:"سيارة خاصة", rd_eyebrow:"خدمة مميزة · تويوتا ألفارد", rd_h2:"سيارة واحدة من الوصول حتى المغادرة", rd_sub:"المطار والفندق والعيادة وطريق العودة. ترافقك سيارة تويوتا ألفارد مع سائق طوال إقامتك، ويرتّب منسّقك كل رحلة وفق مواعيدك.", rd1_h:"الاستقبال في المطار", rd1_p:"ينتظر السائق وصول رحلتك وينقل أمتعتك إلى السيارة.", rd2_h:"مقصورة للراحة", rd2_p:"مقاعد منفصلة في الصف الثاني تتيح لك الاسترخاء بين المواعيد.", rd3_h:"حتى باب العيادة", rd3_p:"تنطلق الرحلات حسب مواعيدك، ويُبلَّغ منسّقك عند وصولك.", rd4_h:"الفندق والمغادرة", rd4_p:"نعيدك إلى الفندق بعد العلاج، وإلى المطار يوم سفرك.", rd_cta:"استفسر عن السيارة الخاصة", rd_note:"الخدمة متاحة بالحجز المسبق وبحسب توفر السيارة. تُؤكَّد السيارة والمواعيد والتكلفة كتابيًا قبل الحجز. هذه ليست خدمة إسعاف أو نقل طبي؛ اسأل عيادتك متى يمكنك التنقل بأمان. الصور والفيلم توضيحية. لا توجد علاقة بين K-LONGEVITY وتويوتا.", rd_msg:"أودّ الاستفسار عن خدمة السيارة الخاصة (تويوتا ألفارد).",
   nav_why:"لماذا K-Longevity", nav_programs:"البرامج", nav_journey:"رحلتك", nav_network:"الشبكة العالمية", nav_cta:"استشارة مجانية",
   hero_eyebrow:"منصة كوريا للرعاية الطبية وطول العمر",
   hero_h1:"شريكك <em>الطبي الموثوق</em> في كوريا.",
@@ -1185,6 +1230,7 @@ ar:{
   ft_tag:"Engineered for Results — نُصمِّم النتائج."
 },
 th:{
+  nav_ride:"รถส่วนตัว", rd_eyebrow:"บริการพรีเมียม · Toyota Alphard", rd_h2:"รถคันเดียว ตั้งแต่ลงเครื่องจนเดินทางกลับ", rd_sub:"สนามบิน โรงแรม คลินิก และเส้นทางกลับบ้าน Toyota Alphard พร้อมคนขับดูแลคุณตลอดการพำนัก ผู้ประสานงานจัดทุกการเดินทางให้ตรงกับนัดหมาย", rd1_h:"รับที่สนามบิน", rd1_p:"คนขับรอตามเวลาเที่ยวบินและนำสัมภาระขึ้นรถให้คุณ", rd2_h:"ห้องโดยสารที่ได้พักจริง", rd2_p:"เบาะแถวสองแยกอิสระ เอนพักได้ระหว่างนัดหมาย", rd3_h:"ส่งถึงหน้าคลินิก", rd3_p:"ออกเดินทางตามเวลานัด และแจ้งผู้ประสานงานเมื่อคุณมาถึง", rd4_h:"โรงแรมและวันเดินทางกลับ", rd4_p:"ส่งกลับโรงแรมหลังการรักษา และส่งสนามบินในวันบิน", rd_cta:"สอบถามบริการรถส่วนตัว", rd_note:"ต้องจองล่วงหน้าและขึ้นอยู่กับรถที่ว่าง รถ กำหนดการ และค่าใช้จ่ายจะยืนยันเป็นลายลักษณ์อักษรก่อนจอง บริการนี้ไม่ใช่รถพยาบาลหรือการขนส่งทางการแพทย์ โปรดถามคลินิกว่าเดินทางได้เมื่อใด ภาพและวิดีโอเป็นภาพประกอบ K-LONGEVITY ไม่มีความเกี่ยวข้องกับ Toyota", rd_msg:"ฉันต้องการสอบถามบริการรถส่วนตัว (Toyota Alphard)",
   nav_why:"ทำไมต้อง K-Longevity", nav_programs:"โปรแกรม", nav_journey:"ขั้นตอนการใช้บริการ", nav_network:"เครือข่ายทั่วโลก", nav_cta:"ปรึกษาฟรี",
   hero_eyebrow:"แพลตฟอร์มการแพทย์และการมีอายุยืนแห่งเกาหลี",
   hero_h1:"<em>พันธมิตรทางการแพทย์</em>ที่คุณไว้วางใจได้ในเกาหลี",
@@ -1582,6 +1628,14 @@ function importJSON(){
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var c=navigator.connection||{};
 if(rm||c.saveData||window.innerWidth<760)return;
 v.addEventListener('playing',function(){v.classList.add('on')});v.src='/static/brand/hero.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}})();
+</script>
+<script>
+(function(){var v=document.getElementById('rideVideo');if(v){try{
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,c=navigator.connection||{};
+if(!rm&&!c.saveData&&'IntersectionObserver' in window){var stop=false;v.addEventListener('pause',function(){if(!v.dataset.auto)stop=true});
+new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!stop){delete v.dataset.auto;var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v.dataset.auto='1';v.pause()}},{threshold:.4}).observe(v)}}catch(e){}}
+var a=document.querySelector('[data-ride]'),m=document.getElementById('f_msg');
+if(a&&m)a.addEventListener('click',function(){if(m.value.trim())return;var l=document.documentElement.lang.slice(0,2);m.value=((T[l]||T.en).rd_msg||T.en.rd_msg)+'\n'});})();
 </script>
 <script src="/kl-ui.js" defer></script>
 </body>
