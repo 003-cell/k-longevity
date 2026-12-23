@@ -160,3 +160,10 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - **향 섹션**: `#scent` (`.escent`), 배경 이미지 `scent.webp` (Higgsfield 제작 연출 이미지).
 - **RTL(ar)**: `<html dir="rtl">` + 논리 속성(`text-align:end`, `border-inline-start`, `padding-inline-start`). 영어 고정 문구와 `50 mL`, 향 노트 나열에는 `dir="ltr"` 을 넣어 문장부호 위치가 틀어지지 않게 했습니다.
 - **서체**: 제목은 Playfair Display + 언어별 Noto Serif(ko/ja/zh/th/ar). vi·mn 은 Playfair Display 가 직접 지원.
+
+## 프리미엄 전용 차량 섹션 (2026-12-23)
+- **위치**: 홈 `#ride` (Programs → Journey → 차량 → 서울 갤러리·지도 순), 상단 메뉴 `nav_ride`, 첫 화면 한 줄 링크 `rd_hero`. 메뉴는 환자가 궁금해하는 순서(병원 → 프로그램 → 차량 → 절차). 문구는 `public/index.html` 의 `const T` 안 `rd_*` 키(8개 언어).
+- **파일** (`public/static/ride/`): `ride.mp4`(무음, 화면에 들어올 때만 재생), `poster`, `airport`, `cabin`, `clinic`, `drive`. 모두 Higgsfield 연출 이미지·영상. 실제 차량 사진을 받으면 같은 파일명으로 교체.
+- **문의 버튼**: 상담 폼(`#consult`)으로 이동하며 메시지가 비어 있을 때만 `rd_msg` 를 미리 입력.
+- **요금(2026-12-23 결정)**: 프리미엄 서비스 이용 고객 전원에게 픽업·샌딩을 추가 요금 없이 제공(`rd_eyebrow`, `rd_book`). 운행 자격 확인 전에는 사이트에 "직접 운행"이라고 쓰지 않음.
+- **원칙(수정 시 유지)**: 금액·상시 운행을 약속하지 않음(사전 예약). 구급·의료 이송이 아님을 명시. 토요타 제휴 아님을 명시. 유상 운송은 여객자동차운수사업법상 자격이 있는 방식으로만 운영.
