@@ -236,6 +236,78 @@ M['korea-medical-advertising-law-patient-testimonials-article-56'] = f'''
 <line x1="730" y1="440" x2="1050" y2="140" stroke="{PINE}" stroke-width="10" stroke-linecap="round"/>'''
 
 
+def calendar(x, y, w=300, h=250, mark=7):
+    cw, ch = (w - 60) / 4, (h - 110) / 3
+    cells = ''.join(f'<rect x="{x + 24 + c * (cw + 4):.0f}" y="{y + 86 + r * (ch + 4):.0f}" width="{cw:.0f}" height="{ch:.0f}" rx="8" fill="{PINE if (r * 4 + c) == mark else (SAND if (r * 4 + c) < mark else MIST)}"/>' for r in range(3) for c in range(4))
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#fff" stroke="{CLAY}" stroke-width="5"/>'
+            f'<path d="M{x},{y + 62} h{w} v-44 a18,18 0 0 0 -18,-18 h-{w - 36} a18,18 0 0 0 -18,18 Z" fill="{CLAY}"/>'
+            f'<line x1="{x + 70}" y1="{y - 22}" x2="{x + 70}" y2="{y + 26}" stroke="{PINE}" stroke-width="11" stroke-linecap="round"/><line x1="{x + w - 70}" y1="{y - 22}" x2="{x + w - 70}" y2="{y + 26}" stroke="{PINE}" stroke-width="11" stroke-linecap="round"/>' + cells)
+
+
+def handpiece(x, y, beam=110):
+    return (f'<rect x="{x - 75}" y="{y}" width="150" height="56" rx="14" fill="{PINE}"/><rect x="{x - 17}" y="{y + 56}" width="34" height="42" rx="6" fill="{STONE}"/>'
+            f'<line x1="{x}" y1="{y + 102}" x2="{x}" y2="{y + 102 + beam}" stroke="{PINE}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>')
+
+
+M['juvelook-pdlla-collagen-stimulator-injections-korea-evidence-risks'] = f'''
+{skin(150, 1050, 330)}
+{syringe(560, 210, 1.1, 38)}
+{''.join(f'<circle cx="{330 + i * 82}" cy="{420 + (i % 2) * 22}" r="17" fill="#fff" stroke="{CLAY}" stroke-width="5"/><circle cx="{324 + i * 82}" cy="{415 + (i % 2) * 22}" r="4" fill="{CLAY}"/><circle cx="{337 + i * 82}" cy="{426 + (i % 2) * 22}" r="3" fill="{STONE}"/>' for i in range(8))}
+<path d="M300,470 q40,-26 80,0 t80,0 M720,474 q40,-26 80,0 t80,0" {S2}/>'''
+
+M['double-eyelid-surgery-korea-incisional-vs-non-incisional-risks'] = f'''
+<path d="M210,330 Q440,150 670,330" {S}/><path d="M250,300 Q440,170 630,300" {S2}/>
+<path d="M210,330 Q440,400 670,330" fill="none" stroke="{PINE}" stroke-width="7" stroke-linecap="round"/>
+{''.join(f'<line x1="{290 + i * 50}" y1="{372 - abs(3 - i) * 7}" x2="{282 + i * 50 + (i - 3) * 5}" y2="{410 - abs(3 - i) * 7}" stroke="{PINE}" stroke-width="5" stroke-linecap="round"/>' for i in range(7))}
+<line x1="770" y1="170" x2="940" y2="340" stroke="{STONE}" stroke-width="7" stroke-linecap="round"/><ellipse cx="785" cy="185" rx="5" ry="12" transform="rotate(-45 785 185)" fill="{PAPER}"/>
+<path d="M780,180 C700,120 880,90 900,200 S760,330 860,420" fill="none" stroke="{CLAY}" stroke-width="4" stroke-dasharray="6 10" stroke-linecap="round"/>
+<g transform="rotate(35 980 400)"><rect x="960" y="380" width="26" height="150" rx="10" fill="{PINE}"/><path d="M960,380 q13,-90 26,-0 Z" fill="#fff" stroke="{CLAY}" stroke-width="5" stroke-linejoin="round"/></g>
+<line x1="720" y1="120" x2="720" y2="520" stroke="{LINE}" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>'''
+
+M['uk-asa-cap-rules-sponsored-cosmetic-treatment-content-creators'] = f'''
+<rect x="450" y="90" width="300" height="460" rx="40" fill="{PINE}"/><rect x="468" y="124" width="264" height="392" rx="18" fill="#fff"/>
+<rect x="570" y="102" width="60" height="10" rx="5" fill="{STONE}"/>
+<rect x="488" y="144" width="96" height="40" rx="20" fill="{CLAY}"/><rect x="506" y="159" width="60" height="10" rx="5" fill="{PAPER}"/>
+<rect x="488" y="202" width="224" height="160" rx="12" fill="{MIST}"/><circle cx="548" cy="258" r="24" fill="{SAND}"/><path d="M500,362 l66,-70 l52,46 l36,-30 l50,54 Z" fill="{SAND}"/>
+<rect x="488" y="386" width="200" height="10" rx="5" fill="{SAND}"/><rect x="488" y="410" width="150" height="10" rx="5" fill="{SAND}"/><rect x="488" y="434" width="176" height="10" rx="5" fill="{SAND}"/>
+<path d="M250,180 l90,34 v96 q0,90 -90,130 q-90,-40 -90,-130 v-96 Z" fill="#fff" stroke="{CLAY}" stroke-width="5" stroke-linejoin="round"/><path d="M212,306 l28,30 l52,-62" {S}/>
+{calendar(840, 220, 230, 210, 4)}
+<path d="M360,164 h70" stroke="{CLAY}" stroke-width="5" stroke-linecap="round"/><path d="M414,148 l18,16 l-18,16" {S}/>'''
+
+M['isotretinoin-accutane-laser-skin-procedures-korea-waiting-time'] = f'''
+{skin(520, 1080, 380)}
+{handpiece(820, 150, 120)}
+<rect x="130" y="150" width="300" height="190" rx="18" fill="#fff" stroke="{CLAY}" stroke-width="5"/>
+{''.join(f'<g transform="rotate(-25 {186 + c * 64} {206 + r * 78})"><rect x="{162 + c * 64}" y="{194 + r * 78}" width="48" height="24" rx="12" fill="{SAND if (r + c) % 2 else CLAY}"/><rect x="{186 + c * 64}" y="{194 + r * 78}" width="24" height="24" rx="0" fill="{PINE}" opacity=".25"/></g>' for r in range(2) for c in range(4))}
+{calendar(150, 390, 250, 190, 5)}'''
+
+M['health-check-up-korea-visitors-whole-body-ct-thyroid-ultrasound'] = f'''
+<rect x="170" y="130" width="330" height="410" rx="20" fill="#fff" stroke="{CLAY}" stroke-width="5"/><rect x="270" y="104" width="130" height="56" rx="14" fill="{PINE}"/>
+{''.join(f'<rect x="210" y="{208 + i * 76}" width="44" height="44" rx="10" fill="none" stroke="{STONE}" stroke-width="4"/><rect x="278" y="{216 + i * 76}" width="{180 - (i % 2) * 40}" height="11" rx="5" fill="{SAND}"/><rect x="278" y="{238 + i * 76}" width="{120 + (i % 2) * 30}" height="9" rx="4" fill="{MIST}"/>' for i in range(4))}
+<path d="M219,228 l10,12 l18,-22 M219,304 l10,12 l18,-22 M219,456 l10,12 l18,-22" {S}/>
+<circle cx="800" cy="320" r="150" fill="{CLAY}"/><circle cx="800" cy="320" r="92" fill="{PAPER}"/><circle cx="800" cy="320" r="92" {S2}/>
+<rect x="620" y="330" width="360" height="26" rx="13" fill="{PINE}"/><rect x="700" y="470" width="200" height="50" rx="10" fill="{STONE}"/>
+<circle cx="1010" cy="470" r="46" fill="#fff" stroke="{PINE}" stroke-width="8"/><line x1="1044" y1="504" x2="1086" y2="546" stroke="{PINE}" stroke-width="12" stroke-linecap="round"/>'''
+
+M['laser-treatment-darker-skin-tones-korea-pigmentation-risk'] = f'''
+{''.join(f'<rect x="{170 + i * 96}" y="120" width="80" height="80" rx="16" fill="{c}"/>' for i, c in enumerate(['#EBD9CC', '#D9BFA9', '#BF9A7D', '#9C7557', '#74523B', '#4A3326']))}
+<path d="M150,330 q75,-10 150,0 t150,0 t150,0 t150,0 t150,0 t150,0 L1050,570 L150,570 Z" fill="#8A654A"/>
+<path d="M150,364 q75,-10 150,0 t150,0 t150,0 t150,0 t150,0 t150,0 L1050,570 L150,570 Z" fill="#B89A85"/>
+<path d="M150,460 q75,-10 150,0 t150,0 t150,0 t150,0 t150,0 t150,0 L1050,570 L150,570 Z" fill="{MIST}"/>
+<path d="M150,330 q75,-10 150,0 t150,0 t150,0 t150,0 t150,0 t150,0" {S}/>
+{handpiece(900, 110, 110)}
+<circle cx="900" cy="346" r="26" fill="{PAPER}" opacity=".55"/>
+<circle cx="1000" cy="250" r="30" fill="{CLAY}"/>
+{''.join(f'<line x1="{1000 + 42 * math.cos(a * math.pi / 4):.0f}" y1="{250 + 42 * math.sin(a * math.pi / 4):.0f}" x2="{1000 + 58 * math.cos(a * math.pi / 4):.0f}" y2="{250 + 58 * math.sin(a * math.pi / 4):.0f}" stroke="{CLAY}" stroke-width="6" stroke-linecap="round"/>' for a in range(8))}'''
+
+M['makeup-filming-after-skin-treatment-seoul-trip-timing'] = f'''
+<circle cx="300" cy="400" r="120" fill="#fff" stroke="{CLAY}" stroke-width="5"/><circle cx="300" cy="400" r="84" fill="{SAND}"/><circle cx="270" cy="376" r="30" fill="{PAPER}" opacity=".6"/>
+<g transform="rotate(28 330 210)"><rect x="318" y="110" width="24" height="170" rx="10" fill="{PINE}"/><rect x="312" y="96" width="36" height="30" rx="6" fill="{STONE}"/><path d="M308,98 q22,-110 44,0 Z" fill="{CLAY}"/></g>
+{calendar(500, 200, 260, 230, 6)}
+<rect x="860" y="170" width="190" height="130" rx="18" fill="{PINE}"/><circle cx="955" cy="235" r="42" fill="{PAPER}"/><circle cx="955" cy="235" r="26" fill="{CLAY}"/><rect x="890" y="150" width="56" height="26" rx="8" fill="{STONE}"/>
+<path d="M955,300 v60 M955,360 l-80,190 M955,360 l80,190 M955,360 v190" fill="none" stroke="{STONE}" stroke-width="8" stroke-linecap="round"/>'''
+
+
 def svg(slug):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
             f'<rect width="{W}" height="{H}" fill="{PAPER}"/><circle cx="1010" cy="80" r="260" fill="{MIST}"/><circle cx="140" cy="600" r="200" fill="{MIST}"/>'

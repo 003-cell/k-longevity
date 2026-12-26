@@ -17,9 +17,16 @@ import { melasma } from './melasma'
 import { meds } from './meds'
 import { filler } from './filler'
 import { adlaw } from './adlaw'
+import { skinb } from './skinb'
+import { eyelid } from './eyelid'
+import { ukad } from './ukad'
+import { iso } from './iso'
+import { checkup } from './checkup'
+import { skintone } from './skintone'
+import { makeup } from './makeup'
 
 // 새 아티클은 여기에 추가하세요. date가 미래이면 해당 날짜(KST)가 되기 전까지 노출되지 않습니다.
-export const ALL_ARTICLES: Article[] = [visa, vat, regen, kahf, rejuran, exosome, lifting, rfmn, cctv, flying, dispute, toxin, revnose, ftc, melasma, meds, filler, adlaw]
+export const ALL_ARTICLES: Article[] = [visa, vat, regen, kahf, rejuran, exosome, lifting, rfmn, cctv, flying, dispute, toxin, revnose, ftc, melasma, meds, filler, adlaw, skinb, eyelid, ukad, iso, checkup, skintone, makeup]
 
 // 한국시간(KST) 기준 오늘 날짜 YYYY-MM-DD
 export const todayKST = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
