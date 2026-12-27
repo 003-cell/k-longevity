@@ -144,6 +144,11 @@ app.get('/naverfc7fc983d5795dbe9fac3db667e4de87.html', (c) => {
     'Content-Type': 'text/html; charset=UTF-8',
   })
 })
+app.get('/navera8b61a82891f5b206513eb4c392bb350.html', (c) => {
+  return c.text('naver-site-verification: navera8b61a82891f5b206513eb4c392bb350.html', 200, {
+    'Content-Type': 'text/html; charset=UTF-8',
+  })
+})
 
 const CACHE = 'public, max-age=300, s-maxage=600'
 
