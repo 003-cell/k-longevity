@@ -13,6 +13,16 @@
     var l = lang();
     return (l === 'en' ? '' : '/' + l) + path;
   }
+  // 홈 주소: 영어는 '/', 그 외는 '/<lang>' (상담 폼은 홈에만 있음)
+  function home() {
+    var l = lang();
+    return l === 'en' ? '/' : '/' + l;
+  }
+  // 홈이 아닌 페이지를 볼 때마다 그 경로를 적어 둡니다. 홈의 상담 폼이 저장할 때 함께 보내, 어느 글·병원 페이지를 보고 문의했는지 알 수 있게 합니다.
+  try {
+    var here = location.pathname;
+    if (!/^\/(?:[a-z]{2}\/?|index\.html)?$/.test(here)) sessionStorage.setItem('kl_from', here.slice(0, 200));
+  } catch (e) {}
   var ctx = '';
   try { var s = document.querySelector('script[data-ctx]'); if (s) ctx = s.getAttribute('data-ctx') || ''; } catch (e) {}
 
@@ -51,7 +61,7 @@
     if (C.lineUrl || C.lineId) list.push({ ic: 'LN', bg: '#06C755', label: T('w_line'), href: C.lineUrl || ('https://line.me/R/ti/p/' + encodeURIComponent(C.lineId)), ext: 1 });
     if (C.phone) list.push({ ic: 'TEL', bg: '#3A312C', label: T('w_phone'), sub: C.phone, href: 'tel:' + C.phone.replace(/[^+\d]/g, '') });
     if (C.email) list.push({ ic: '@', bg: '#8C7F77', label: T('w_email'), sub: C.email, href: 'mailto:' + C.email + '?subject=' + encodeURIComponent('K-LONGEVITY') + '&body=' + encodeURIComponent(m) });
-    list.push({ ic: '✎', bg: '#726055', label: T('w_form'), href: '/#consult' });
+    list.push({ ic: '✎', bg: '#726055', label: T('w_form'), href: home() + '#consult' });
     return list;
   }
   function copyText(txt, cb) {
