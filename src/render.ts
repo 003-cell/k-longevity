@@ -732,7 +732,7 @@ export function clinicsListPage(lang: Lang = 'en'): string {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t(lang, 'crumb_home'), item: SITE + '/' },
+        { '@type': 'ListItem', position: 1, name: t(lang, 'crumb_home'), item: SITE + homePath(lang) },
         { '@type': 'ListItem', position: 2, name: t(lang, 'nav_clinics'), item: url },
       ],
     },
@@ -751,7 +751,7 @@ export function clinicsListPage(lang: Lang = 'en'): string {
 <body${bodyCls(lang)}>
 ${headerL(lang, '/clinics')}
 <main><div class="wrap wide">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(t(lang, 'crumb_home'))}</a> / ${esc(t(lang, 'nav_clinics'))}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="${homePath(lang)}">${esc(t(lang, 'crumb_home'))}</a> / ${esc(t(lang, 'nav_clinics'))}</nav>
 <h1>${esc(t(lang, 'l_title'))}</h1>
 <p class="meta">${esc(t(lang, 'cy_l_meta', { n: CLINICS.length, date }))}</p>
 ${aiNote(lang)}
@@ -823,7 +823,7 @@ export function clinicPage(c: Clinic, lang: Lang = 'en'): string {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t(lang, 'crumb_home'), item: SITE + '/' },
+        { '@type': 'ListItem', position: 1, name: t(lang, 'crumb_home'), item: SITE + homePath(lang) },
         { '@type': 'ListItem', position: 2, name: t(lang, 'nav_clinics'), item: SITE + langPath(lang, '/clinics') },
         { '@type': 'ListItem', position: 3, name, item: url },
       ],
@@ -846,7 +846,7 @@ const sameArea = CLINICS.filter((x) => x.slug !== c.slug && (x.rk || '') === (c.
 <body${bodyCls(lang)}>
 ${headerL(lang, '/clinics/' + c.slug)}
 <main><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${esc(t(lang, 'crumb_home'))}</a> / <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a> / ${esc(name)}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="${homePath(lang)}">${esc(t(lang, 'crumb_home'))}</a> / <a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a> / ${esc(name)}</nav>
 <article>
 <span class="cat">${esc(v.type)}</span>${bestBadge(c, lang)}
 <h1>${esc(name)}${cAlt(c, lang) ? ` <span lang="${lang === 'ko' ? 'en' : 'ko'}" class="alt">${esc(cAlt(c, lang))}</span>` : ''}</h1>
