@@ -143,7 +143,7 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - **경로**: `/partners` (영어), `/ko/partners` `/zh/partners` `/ja/partners` `/vi/partners`. 번역이 없는 언어(mn, ar, th)는 `/partners` 로 302. `/crew` → `/partners` 301. 사이트맵·llms.txt·모든 페이지 푸터에 연결.
 - **문구**: `src/partners.ts` (언어별 한 묶음). 언어를 추가하려면 같은 모양으로 한 묶음을 더하고 `PARTNER_LANGS` 에 넣습니다.
 - **원칙(수정 시 유지)**: 수수료율·수익·환자 수를 약속하지 않음. 환자 상담·병원 소개·계약은 등록 유치사업자인 (주)아이디어퍼스트가 수행한다고 명시. 크루는 의료 상담·결과 약속·전후 사진·후기 게시를 하지 않음. 조건은 서면 계약으로만 정함.
-- **지원서 저장**: `POST /api/partner-apply` → D1 `partner_applications` (첫 저장 시 자동 생성). 조회는 `GET /api/admin/partners` (관리자 인증). 관리자 화면 표에는 아직 연결하지 않았습니다.
+- **지원서 저장**: `POST /api/partner-apply` → D1 `partner_applications` (첫 저장 시 자동 생성). 조회는 `GET /api/admin/partners` (관리자 인증). 관리자 화면의 **🤝 크루·모델 지원** 탭에서 목록 조회·유형 필터·CSV 내려받기(조회 전용, 2026-12-21 연결). 모델 지원(`/model`)도 같은 표에 `모델` 유형으로 함께 나옵니다.
 - **알림**: `NOTIFY_NTFY_TOPIC` 이 있으면 유형·국가만 담은 푸시가 갑니다(이름·이메일·내용 제외).
 
 ## Goods: ELLA by K-LONGEVITY (added 2026-12-19)
