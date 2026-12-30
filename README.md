@@ -140,7 +140,8 @@ npx wrangler dev --port 3000                         # 로컬 D1 사용
 - 주의: 홈에 블록을 끼워 넣을 때는 `String.replace(자리, () => 블록)` 처럼 함수로 넣습니다(블록 안의 `$'` 가 특수 패턴으로 해석되는 문제 방지).
 
 ## K-LONGEVITY Crew · 파트너 모집 페이지 (2026-12-19)
-- **경로**: `/partners` (영어), `/ko/partners` `/zh/partners` `/ja/partners` `/vi/partners`. 번역이 없는 언어(mn, ar, th)는 `/partners` 로 302. `/crew` → `/partners` 301. 사이트맵·llms.txt·모든 페이지 푸터에 연결.
+- **경로**: `/partners` (영어), `/ko/partners` `/zh/partners` `/ja/partners` `/vi/partners` `/mn/partners` `/ar/partners` `/th/partners`. `/crew` → `/partners` 301. 사이트맵·llms.txt·모든 페이지 푸터에 연결.
+- **mn·ar·th (2026-12-31 추가)**: AI 번역이며 원어민 검수를 받지 않았습니다(`PARTNER_AI_LANGS`). 이 세 언어 페이지 상단에는 "영어 원문을 번역했고 다르면 영어가 우선"이라는 안내가 붙습니다. 검수를 마친 언어는 `PARTNER_AI_LANGS` 에서 빼면 안내가 사라집니다. 아랍어는 RTL.
 - **문구**: `src/partners.ts` (언어별 한 묶음). 언어를 추가하려면 같은 모양으로 한 묶음을 더하고 `PARTNER_LANGS` 에 넣습니다.
 - **원칙(수정 시 유지)**: 수수료율·수익·환자 수를 약속하지 않음. 환자 상담·병원 소개·계약은 등록 유치사업자인 (주)아이디어퍼스트가 수행한다고 명시. 크루는 의료 상담·결과 약속·전후 사진·후기 게시를 하지 않음. 조건은 서면 계약으로만 정함.
 - **지원서 저장**: `POST /api/partner-apply` → D1 `partner_applications` (첫 저장 시 자동 생성). 조회는 `GET /api/admin/partners` (관리자 인증). 관리자 화면의 **🤝 크루·모델 지원** 탭에서 목록 조회·유형 필터·CSV 내려받기(조회 전용, 2026-12-21 연결). 모델 지원(`/model`)도 같은 표에 `모델` 유형으로 함께 나옵니다.

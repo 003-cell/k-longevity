@@ -7,7 +7,7 @@ import { HL, LANGS, LANG_NAMES, clinicTr, fmtDateL, isLang, langPath, t, widgetD
 import HOME_T from './i18n/home.json'
 import { CONTACT } from './contact'
 import type { Lang } from './i18n'
-import { PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
+import { PARTNER_AI_LANGS, PARTNER_LANGS, PARTNER_TYPES, hasPartnerTr, partnerCopy } from './partners'
 import { CREATOR_CATEGORY, PLAN_SLUG_HINTS, creatorCopy } from './creators'
 import { ELLA_FIX, ELLA_IMG, ELLA_LANGS, ELLA_UPDATED, FILMS, ellaCopy, ellaCss, hasEllaTr } from './goods'
 import { CASTINGS, MODEL_AREAS, MODEL_FACE, MODEL_FOLLOWERS, MODEL_LANGS, MODEL_PLATFORMS, MODEL_WHEN, hasModelTr, modelCopy, modelExtra } from './models'
@@ -1165,7 +1165,7 @@ export function klBootstrap(): string {
 
 // ───────── K-LONGEVITY Crew (파트너 모집) ─────────
 // 번역이 있는 언어(PARTNER_LANGS)만 해당 언어 주소가 있고, 나머지는 영어(/partners)로 연결됩니다.
-export const PARTNERS_UPDATED = '2026-12-19'
+export const PARTNERS_UPDATED = '2026-12-31'
 // function 선언(호이스팅): 모듈 초기화 때 footerL 이 먼저 호출됩니다.
 export function partnersPath(lang: Lang): string {
   return hasPartnerTr(lang) ? langPath(lang, '/partners') : '/partners'
@@ -1204,10 +1204,11 @@ h1,.plead,.pwho span{word-break:keep-all}
 .pform .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .pform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;margin:18px 0}
 .pform .chk input{width:auto;margin-top:5px}
-.pform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pform{position:relative}.pform .hp{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;clip:rect(0 0 0 0);overflow:hidden}
 .pmsg{margin:16px 0 0;font-size:15.5px;font-weight:600}
 .pmsg.err{color:#9A3324}
 [dir=rtl] .prule{border-left:0;border-right:4px solid var(--clay)}
+[dir=rtl] .psec ul,[dir=rtl] .psec ol{margin:0 20px 0 0}
 @media(max-width:600px){.pform{padding:20px}.pform .row{grid-template-columns:1fr}}
 </style>`
 
@@ -1244,6 +1245,7 @@ fetch('/api/partner-apply',{method:'POST',headers:{'Content-Type':'application/j
 ${headerL(L)}
 <main><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="${homePath(L)}">${esc(t(L, 'crumb_home'))}</a> / ${esc(c.nav)}</nav>
+${PARTNER_AI_LANGS.includes(L) ? `<p class="ainote">${esc(t(L, 'a_translated'))}</p>` : ''}
 <p class="pk">${esc(c.kicker)}</p>
 <h1>${esc(c.h1)}</h1>
 <p class="plead">${esc(c.lead)}</p>
