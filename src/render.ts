@@ -44,6 +44,8 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .logo{font-weight:700;letter-spacing:.14em;font-size:15px;text-decoration:none;color:var(--ink)}
 .logo span{color:var(--clay)}
 header.site nav a{font-size:14px;margin-left:22px;text-decoration:none;color:var(--ink);opacity:.8}
+header.site nav{margin-inline-start:auto}
+header.site .wrap>.cta{font-size:14px;line-height:1.25;margin-inline-start:22px;text-decoration:none;flex:0 0 auto}
 .cta{background:var(--clay);color:#fff!important;padding:9px 18px;border-radius:99px;opacity:1!important;font-weight:600}
 main{padding:44px 0 72px}
 .crumbs{font-size:13px;color:var(--stone);margin-bottom:18px}
@@ -141,14 +143,18 @@ body.nl h1{line-height:1.3}
 [dir=rtl] header.site nav a{margin-left:0;margin-right:22px}
 @media(max-width:760px){
 header.site .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0}
-header.site nav{flex:0 0 100%;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:8px;padding:9px 0 10px;border-top:1px solid var(--line)}
+header.site nav{flex:1 1 0;min-width:0;margin-inline-start:0;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:9px 0 10px}
 header.site nav::-webkit-scrollbar{display:none}
 header.site nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 [dir=rtl] header.site nav{-webkit-mask-image:linear-gradient(270deg,#000 88%,transparent);mask-image:linear-gradient(270deg,#000 88%,transparent)}
 header.site nav a{margin-left:0;margin-right:20px;flex:0 0 auto;opacity:.9}
 [dir=rtl] header.site nav a{margin-right:0;margin-left:20px}
-header.site nav .cta{margin-right:0;padding:7px 14px}
 .lsw{margin-left:0;margin-right:14px;flex:0 0 auto}
+header.site .logo{order:1}
+header.site .lsw{order:2;margin:0;margin-inline-start:auto;flex:0 0 auto}
+header.site .wrap::after{content:"";order:3;flex:0 0 100%;border-top:1px solid var(--line);margin-top:8px}
+header.site .wrap>.cta{order:4;margin:9px 0 10px;margin-inline-end:16px;padding:9px 14px}
+header.site nav{order:5}
 dl.facts{grid-template-columns:1fr}
 }
 footer.site{border-top:1px solid var(--line);padding:30px 0 34px;font-size:13px;color:var(--stone);text-align:center;background:var(--paper)}
@@ -171,6 +177,8 @@ h1,article h2,.card h3,.more h2{font-family:'Jost','Figtree',system-ui,sans-seri
 h1{font-weight:300}
 .logo{display:flex;align-items:center;gap:12px}.logo img{display:block;height:34px;width:auto}
 .logo span{font-family:'Jost','Figtree',sans-serif;font-weight:400;font-size:14px;letter-spacing:.4em;color:var(--clay);white-space:nowrap}
+@media(max-width:420px){header.site .logo span{font-size:12px;letter-spacing:.3em}}
+@media(max-width:340px){header.site .logo span{font-size:11px;letter-spacing:.16em}}
 
 .cat{letter-spacing:.14em}
 .takeaways{border-left-color:var(--clay)}
@@ -242,7 +250,7 @@ const langSwitch = (lang: Lang, path: string) =>
 
 const headerL = (lang: Lang, switchPath?: string) => `<header class="site"><div class="wrap">
 <a class="logo" href="${homePath(lang)}" aria-label="K-LONGEVITY"><img src="/static/brand/mark.svg" width="292" height="356" alt=""><span>K - LONGEVITY</span></a>
-<nav><a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a><a class="hide-m" href="${langPath(lang, '/articles')}">${esc(t(lang, 'nav_articles'))}</a><a class="hide-m" href="${homePath(lang)}#news">${esc(t(lang, 'nav_stats'))}</a>${switchPath ? langSwitch(lang, switchPath) : ''}<a class="cta" href="${homePath(lang)}#consult">${esc(t(lang, 'nav_consult'))}</a></nav>
+<nav><a href="${langPath(lang, '/clinics')}">${esc(t(lang, 'nav_clinics'))}</a><a class="hide-m" href="${langPath(lang, '/articles')}">${esc(t(lang, 'nav_articles'))}</a><a class="hide-m" href="${homePath(lang)}#news">${esc(t(lang, 'nav_stats'))}</a></nav>${switchPath ? langSwitch(lang, switchPath) : ''}<a class="cta" href="${homePath(lang)}#consult">${esc(t(lang, 'nav_consult'))}</a>
 </div></header>`
 
 const footerL = (lang: Lang, ctx = '') => `<footer class="site"><div class="wrap wide">
