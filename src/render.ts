@@ -336,6 +336,7 @@ ${v.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></d
 <p class="disclaimer">${esc(t(lang, 'a_disc', { date: upd }))}</p>
 </article>
 <div class="cta-box"><p>${esc(t(lang, 'a_cta'))}</p><a href="${homePath(lang)}#consult">${esc(t(lang, 'btn_consult'))}</a></div>
+<section class="klw-quick" data-quick></section>
 ${others.length ? `<section class="more"><h2>${esc(t(lang, 'a_more'))}</h2>${others.map((x) => card(x, lang)).join('')}</section>` : ''}
 </div></main>
 ${footerL(lang, a.title)}
