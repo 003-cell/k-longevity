@@ -307,6 +307,75 @@ M['makeup-filming-after-skin-treatment-seoul-trip-timing'] = f'''
 <rect x="860" y="170" width="190" height="130" rx="18" fill="{PINE}"/><circle cx="955" cy="235" r="42" fill="{PAPER}"/><circle cx="955" cy="235" r="26" fill="{CLAY}"/><rect x="890" y="150" width="56" height="26" rx="8" fill="{STONE}"/>
 <path d="M955,300 v60 M955,360 l-80,190 M955,360 l80,190 M955,360 v190" fill="none" stroke="{STONE}" stroke-width="8" stroke-linecap="round"/>'''
 
+M['fat-dissolving-injections-korea-deoxycholic-acid-safety-risks'] = f'''
+{syringe(430, 230, 1.15, 24)}
+<rect x="170" y="330" width="120" height="180" rx="16" fill="#fff" stroke="{CLAY}" stroke-width="5"/><rect x="170" y="420" width="120" height="90" rx="16" fill="{SAND}"/><rect x="190" y="290" width="80" height="44" rx="8" fill="{PINE}"/><rect x="196" y="372" width="68" height="30" rx="6" fill="{MIST}"/>
+<path d="M520,470 Q700,560 860,430 Q900,395 905,330" {S}/>
+<path d="M545,505 Q705,600 880,462" {S2} stroke-dasharray="4 12"/>
+{''.join(f'<circle cx="{640 + i * 62}" cy="{470 - abs(i - 1) * 14 + (8 if i == 1 else 0)}" r="9" fill="{CLAY}"/>' for i in range(3))}
+{calendar(860, 120, 230, 200, 5)}'''
+
+M['korea-registered-medical-tourism-agency-law-how-to-check-creators'] = f'''
+<rect x="180" y="120" width="420" height="400" rx="14" fill="#fff" stroke="{CLAY}" stroke-width="5"/>
+<rect x="204" y="144" width="372" height="352" rx="8" fill="none" stroke="{SAND}" stroke-width="3"/>
+<rect x="290" y="184" width="200" height="16" rx="8" fill="{CLAY}"/>
+{''.join(f'<rect x="{250 + (i % 2) * 20}" y="{236 + i * 34}" width="{280 - (i % 2) * 40}" height="10" rx="5" fill="{SAND}"/>' for i in range(4))}
+<circle cx="480" cy="420" r="46" fill="{CLAY}"/><circle cx="480" cy="420" r="32" fill="none" stroke="{PAPER}" stroke-width="3" stroke-dasharray="5 6"/><path d="M462,420 l13,14 l24,-28" fill="none" stroke="{PAPER}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M455,458 l-14,58 l26,-16 l14,26 l8,-62 Z" fill="{PINE}"/>
+<rect x="250" y="400" width="130" height="10" rx="5" fill="{STONE}"/><rect x="250" y="426" width="90" height="10" rx="5" fill="{MIST}"/>
+<circle cx="720" cy="250" r="84" fill="{PAPER}" stroke="{PINE}" stroke-width="12"/><circle cx="720" cy="250" r="58" fill="none" stroke="{SAND}" stroke-width="4"/><line x1="782" y1="312" x2="850" y2="380" stroke="{PINE}" stroke-width="20" stroke-linecap="round"/>
+<path d="M960,300 l100,36 v80 q0,88 -100,132 q-100,-44 -100,-132 v-80 Z" fill="{CLAY}"/><path d="M918,420 l30,32 l58,-66" fill="none" stroke="{PAPER}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'''
+
+M['thread-lift-korea-how-long-it-lasts-complications-who-it-suits'] = f'''
+<path d="M150,470 C330,470 380,200 560,200 S760,400 900,330" {S}/>
+{''.join(f'<path d="M{x},{y} l{dx},{dy}" stroke="{CLAY}" stroke-width="5" stroke-linecap="round"/>' for x, y, dx, dy in [(215,462,-4,-26),(268,436,-14,-22),(312,392,-20,-14),(350,340,-24,-6),(392,284,-24,2),(440,236,-20,12),(500,208,-12,20),(600,206,10,22),(660,244,18,16),(712,296,22,8),(770,336,18,-10),(830,344,10,-20)])}
+<path d="M900,330 L1040,236" stroke="{PINE}" stroke-width="7" stroke-linecap="round"/><ellipse cx="1010" cy="256" rx="16" ry="6" transform="rotate(-34 1010 256)" fill="{PAPER}" stroke="{PINE}" stroke-width="4"/>
+<path d="{wave(540, 9, 7, 150, 780)}" {S2}/>
+<rect x="838" y="392" width="164" height="16" rx="8" fill="{PINE}"/><rect x="838" y="552" width="164" height="16" rx="8" fill="{PINE}"/>
+<path d="M856,408 h128 q0,52 -64,72 q-64,-20 -64,-72 Z" fill="#fff" stroke="{CLAY}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M856,552 h128 q0,-52 -64,-72 q-64,20 -64,72 Z" fill="#fff" stroke="{CLAY}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M880,424 h80 q-6,30 -40,44 q-34,-14 -40,-44 Z" fill="{SAND}"/><path d="M872,550 q48,-46 96,0 Z" fill="{CLAY}"/><line x1="920" y1="470" x2="920" y2="520" stroke="{CLAY}" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/>'''
+
+M['facelift-korea-deep-plane-smas-risks-recovery-timeline'] = f'''
+{calendar(160, 170, 300, 250, 6)}
+<g transform="rotate(-32 620 250)"><rect x="500" y="236" width="170" height="28" rx="12" fill="{PINE}"/><rect x="664" y="240" width="40" height="20" rx="4" fill="{STONE}"/><path d="M704,240 h64 q34,4 44,20 h-108 Z" fill="#fff" stroke="{CLAY}" stroke-width="4" stroke-linejoin="round"/></g>
+<circle cx="610" cy="440" r="78" fill="#fff" stroke="{CLAY}" stroke-width="5"/><circle cx="610" cy="440" r="52" fill="none" stroke="{SAND}" stroke-width="8"/><circle cx="610" cy="440" r="24" fill="{SAND}"/>
+<path d="M686,440 q40,10 52,70 q6,30 50,34" fill="none" stroke="{CLAY}" stroke-width="30" stroke-linecap="round"/><path d="M686,440 q40,10 52,70 q6,30 50,34" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+<rect x="850" y="260" width="220" height="250" rx="22" fill="{CLAY}"/><rect x="920" y="214" width="80" height="54" rx="14" fill="none" stroke="{PINE}" stroke-width="10"/>
+<rect x="850" y="340" width="220" height="16" fill="{PINE}"/><rect x="940" y="328" width="40" height="40" rx="8" fill="{SAND}"/>
+<circle cx="890" cy="522" r="16" fill="{PINE}"/><circle cx="1030" cy="522" r="16" fill="{PINE}"/>'''
+
+M['mole-removal-korea-laser-vs-excision-skin-cancer-check'] = f'''
+{skin(120, 720, 340)}
+<ellipse cx="400" cy="334" rx="46" ry="22" fill="{PINE}"/><ellipse cx="400" cy="362" rx="34" ry="20" fill="{PINE}" opacity=".55"/>
+<circle cx="400" cy="300" r="120" fill="{PAPER}" fill-opacity=".35" stroke="{PINE}" stroke-width="12"/><line x1="488" y1="386" x2="580" y2="476" stroke="{PINE}" stroke-width="22" stroke-linecap="round"/>
+<rect x="830" y="500" width="250" height="26" rx="10" fill="{PINE}"/><rect x="872" y="440" width="170" height="14" rx="6" fill="{STONE}"/><rect x="930" y="428" width="56" height="12" rx="4" fill="{SAND}"/>
+<path d="M1040,500 V300 q0,-90 -90,-110" fill="none" stroke="{CLAY}" stroke-width="22" stroke-linecap="round"/>
+<g transform="rotate(24 930 250)"><rect x="896" y="130" width="68" height="190" rx="14" fill="{CLAY}"/><rect x="884" y="104" width="92" height="34" rx="10" fill="{PINE}"/><rect x="908" y="320" width="44" height="52" rx="8" fill="{STONE}"/><rect x="916" y="372" width="28" height="26" rx="5" fill="{PINE}"/></g>'''
+
+M['glutathione-whitening-iv-drip-korea-evidence-safety'] = f'''
+<line x1="330" y1="90" x2="330" y2="540" stroke="{STONE}" stroke-width="10" stroke-linecap="round"/><path d="M250,540 h160 M330,110 h-70 q-20,0 -20,20" fill="none" stroke="{STONE}" stroke-width="10" stroke-linecap="round"/>
+<rect x="170" y="150" width="140" height="210" rx="26" fill="#fff" stroke="{CLAY}" stroke-width="5"/><path d="M175,250 q65,-18 130,0 v84 a26,26 0 0 1 -26,26 h-78 a26,26 0 0 1 -26,-26 Z" fill="{SAND}"/>
+<rect x="222" y="134" width="36" height="22" rx="6" fill="{PINE}"/>{''.join(f'<line x1="196" y1="{196 + i * 34}" x2="216" y2="{196 + i * 34}" stroke="{STONE}" stroke-width="4" stroke-linecap="round"/>' for i in range(4))}
+<rect x="226" y="360" width="28" height="22" rx="4" fill="{STONE}"/><rect x="222" y="382" width="36" height="58" rx="10" fill="#fff" stroke="{CLAY}" stroke-width="4"/><circle cx="240" cy="420" r="7" fill="{CLAY}"/>
+<path d="M240,440 v50 q0,50 60,50 h120" fill="none" stroke="{CLAY}" stroke-width="5" stroke-linecap="round"/>
+<line x1="640" y1="270" x2="800" y2="200" stroke="{STONE}" stroke-width="8"/><line x1="800" y1="200" x2="960" y2="290" stroke="{STONE}" stroke-width="8"/>
+<line x1="640" y1="270" x2="600" y2="390" stroke="{STONE}" stroke-width="6"/><line x1="960" y1="290" x2="1010" y2="400" stroke="{STONE}" stroke-width="6"/><line x1="800" y1="200" x2="800" y2="110" stroke="{STONE}" stroke-width="6"/>
+<circle cx="640" cy="270" r="58" fill="{CLAY}"/><circle cx="800" cy="200" r="66" fill="{PINE}"/><circle cx="960" cy="290" r="58" fill="{SAND}" stroke="{CLAY}" stroke-width="5"/>
+<circle cx="600" cy="390" r="24" fill="{SAND}"/><circle cx="1010" cy="400" r="24" fill="{STONE}"/><circle cx="800" cy="110" r="22" fill="{SAND}"/>
+<path d="M800,400 C850,470 862,500 862,526 a62,62 0 0 1 -124,0 C738,500 750,470 800,400 Z" fill="#fff" stroke="{CLAY}" stroke-width="5" stroke-linejoin="round"/><path d="M770,530 a32,32 0 0 0 28,30" fill="none" stroke="{SAND}" stroke-width="7" stroke-linecap="round"/>'''
+
+M['winter-seoul-trip-skin-treatment-aftercare-cold-dry-air-sun'] = f'''
+<circle cx="930" cy="190" r="70" fill="{SAND}"/><circle cx="930" cy="190" r="46" fill="{CLAY}"/>
+{''.join(f'<line x1="{930 + 84 * math.cos(a * math.pi / 6):.0f}" y1="{190 + 84 * math.sin(a * math.pi / 6):.0f}" x2="{930 + 104 * math.cos(a * math.pi / 6):.0f}" y2="{190 + 104 * math.sin(a * math.pi / 6):.0f}" stroke="{CLAY}" stroke-width="6" stroke-linecap="round"/>' for a in range(12))}
+<g transform="translate(270,220)">{''.join(f'<g transform="rotate({a * 60})"><line x1="0" y1="0" x2="0" y2="-120" stroke="{PINE}" stroke-width="8" stroke-linecap="round"/><path d="M-26,-92 L0,-66 L26,-92 M-20,-46 L0,-26 L20,-46" fill="none" stroke="{PINE}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>' for a in range(6))}<circle r="12" fill="{PINE}"/></g>
+<circle cx="520" cy="130" r="9" fill="{STONE}"/><circle cx="610" cy="210" r="6" fill="{SAND}"/><circle cx="470" cy="300" r="7" fill="{SAND}"/><circle cx="700" cy="120" r="7" fill="{STONE}"/>
+<rect x="470" y="400" width="220" height="140" rx="22" fill="#fff" stroke="{CLAY}" stroke-width="5"/><rect x="452" y="352" width="256" height="62" rx="16" fill="{CLAY}"/><rect x="510" y="448" width="140" height="48" rx="10" fill="{MIST}"/><path d="M548,472 q32,-22 64,0" {S2}/>
+<rect x="830" y="400" width="200" height="140" rx="34" fill="{PINE}"/><rect x="880" y="366" width="100" height="40" rx="12" fill="{STONE}"/><circle cx="930" cy="474" r="22" fill="{PAPER}"/>
+<path d="M906,356 q-16,-30 6,-52 M936,352 q-14,-34 10,-62 M964,356 q-10,-26 10,-48" {S2}/>
+<path d="M150,470 q70,-44 150,-6 q50,24 80,70" fill="none" stroke="{CLAY}" stroke-width="44" stroke-linecap="round"/><path d="M150,470 q70,-44 150,-6 q50,24 80,70" fill="none" stroke="{SAND}" stroke-width="10" stroke-dasharray="4 26" stroke-linecap="round"/>
+<path d="M376,520 v50 M352,522 v44 M400,528 v40" stroke="{CLAY}" stroke-width="7" stroke-linecap="round"/>'''
+
 
 def svg(slug):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
